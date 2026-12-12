@@ -79,6 +79,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - Revenue and price
 - ¥50,000
 - per store per month (¥600k a year). Benchmark ¥40–80k; ForecastLab charges ¥60k. Year one: the Next Table contract, up to ¥15m. From year 3: a 15% take rate on marketplace orders (MottaiNow takes 35%).
+- **Willingness to pay:** stores already pay ¥40–80k a month for forecasting software (Exh. 8), and each store gets back about 4× our fee. **Price test:** after the pilot, the first outside chains get ¥40k or ¥60k; we keep the price where value stays at least 3×. **Growth:** more stores → more categories (in-store bakery: ¥553m shrink, Exh. 7) → more revenue streams (supplier forecasts in year 2, marketplace in year 3).
 - Our assumptions, per store a year: 20% less deli food binned (¥8.8m at cost), 15% fewer markdowns (¥15.1m) counted at half, the same cut in disposal fees, 25% lost to cannibalisation, staff at ¥1,400 an hour, 15% take rate from year 3, before 3.2–3.6% payment fees. Benchmarks: Case 02, Exh. 8.
 
 > **Speaker notes:** About 25 seconds. One price, easy to understand: ¥50k per store per month. The store gets back about ¥2.6m a year, about four times what it pays, even after we subtract the full-price sales it loses. Later, the marketplace adds a second revenue stream.
@@ -92,7 +93,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - By 2 p.m. · pre-order
 - Shoppers scan a QR code and reserve tomorrow’s bento at the normal price, locked. Tonight’s plan includes them.
 - 6–9 p.m. · price what’s left
-- Batch labels; the tablet suggests a price per batch. Never above the normal price or below 50% off; when stock runs low, no discount.
+- Batch labels; the tablet suggests a price from what’s left, sales pace and today’s weather. Never above the normal price or below 50% off; when stock runs low, no discount.
 - Close · learn
 - One-tap weigh of what’s binned and when items sold out. The dashboard compares with control stores; tomorrow’s plan improves.
 - **Commercial value:** every store plans like its experienced chiefs (3.2% disposal, not 6.3%) and clears the rest in one tap, in 30 minutes a day or less.
@@ -130,7 +131,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 | Staff minutes on deli planning and pricing | 50–70 (markdowns alone) | 30 or less |
 | Full-price sales and 6 p.m. sell-outs | Control stores | No worse |
 | Stores still using it each week | 3 of 12 (2023 device) | 5 of 5 |
-| Deli sales from pre-orders | 0% (none today) | 5% |
+| Deli sales from pre-orders | 0% (none today) | 2% |
 
 > **Speaker notes:** About 25 seconds. This is the case requirement: within Next Table’s limits, KPIs against the case baselines, and a net value that already subtracts lost full-price sales. Be ready for the margin question: most of the value is food we no longer cook and throw away, not smaller discounts. Control stores answer the CFO’s ¥398 bento question with data, and the weekly-use KPI answers the 2023 failure.
 
@@ -139,6 +140,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - 5 · Financial viability
 - **Sales formula:** paying stores × ¥50,000 × 12 months. FY2028: 200 × ¥50k × 12 = ¥120m. From year 3, plus marketplace orders × average order × 15% (not included).
 - *Year one: Yamabuki’s Next Table contract (up to ¥15m = 25 stores × ¥600k). FY2028: all 85 Yamabuki stores plus 115 at other chains. Costs: 4 → 7 → 10 staff, cloud, sales and onboarding, plus ≈¥100k a year to serve each store.
+- **Key assumption, store growth:** with half the stores in FY2028 (100), we lose ¥5m and break even in FY2029; the ¥40m seed still covers it.
 - Unit economics, per store
 - LTV = ¥500k gross profit a year (¥600k − ¥100k to serve) × 3 years = ¥1.5m. CAC up to ¥200k. **LTV ÷ CAC ≈ 7.5×**, above the 3× rule; payback in about 5 months.
 - Raise ¥40m seed
@@ -170,6 +172,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - KPIs
 - **Commercial:** deli disposal −20%, toward experienced chiefs’ 3.2%
 - **Environmental:** tonnes of edible food kept out of the incinerator (Yamabuki burns 2,876 t a year)
+- **How we measure:** closing weigh-in vs control stores. **Go/no-go:** grow to 25 stores only if disposal falls 15%+ and 5 of 5 stores still use it.
 - Risks and answers
 - **Cannibalisation:** floor at 50% off, control stores
 - **Price trust (food prices +6.8% in 2025):** never above the normal price; pre-orders lock it

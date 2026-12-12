@@ -7,10 +7,10 @@ Tick an item when it is done. 終わったらチェックしてください。
 
 ### 16:00の提出までに決めること・やること
 
-- [ ] **1. 予約比率の目標：5%のままか、2%にするか**
+- [x] **1. 予約比率の目標：5%のままか、2%にするか** → **2%に決定（デッキ反映済み）**
   意味：惣菜の売上のうち、QR予約が占める割合の目標。
   問題：1店の惣菜売上は1日約52万円（161.98億円 ÷ 85店 ÷ 365日）。5%だと**1日約65個の予約**が必要で、新しいQRページには多すぎると審査員に言われるかもしれません。2%なら約26個。`counter-review.md` は1〜2%を提案。
-- [ ] **2. 4枚目（ビジネスモデル）に「成長の3つの道」と「真似されない理由」を1行ずつ足すか**
+- [x] **2. 4枚目（ビジネスモデル）に「成長の3つの道」と「真似されない理由」を1行ずつ足すか** → **「成長の3つの道」を追加。「真似されない理由」はQ&Aで話す（`SIMPLE.md`）**
   審査員の助言「審査員を引きつけるビジネスモデルを考える」への答え。案：
   - 売上は3つの道で伸びる：店舗が増える → 扱う品目が増える（店内ベーカリーの値引き＋廃棄は5.53億円、Exh. 7）→ 収入源が増える（2年目に仕入れ先への需要予測、3年目にマーケットプレイス）
   - 真似されない理由：誰も記録していないデータ（作った数、チーフが計画を変えた理由、品目ごとの廃棄）
@@ -40,10 +40,10 @@ Tick an item when it is done. 終わったらチェックしてください。
 
 ### Before the 16:00 submission
 
-- [ ] **1. Pre-order target: keep 5% or change to 2%?**
+- [x] **1. Pre-order target: keep 5% or change to 2%?** → **2% (done in the deck)**
   Meaning: the share of deli sales that comes from QR pre-orders.
   Problem: one store sells about ¥522k of deli food a day (¥16,198m ÷ 85 stores ÷ 365 days). 5% means about **65 pre-orders per store per day**, which judges may call too high for a new QR page. 2% is about 26. `counter-review.md` suggests 1–2%.
-- [ ] **2. Add two lines to slide 4 (business model): "3 ways revenue grows" and "why no one can copy us"?**
+- [x] **2. Add two lines to slide 4 (business model): "3 ways revenue grows" and "why no one can copy us"?** → **Growth line added; "why no one can copy us" is a Q&A answer (`SIMPLE.md`)**
   This answers the judge's tip to make the business model attractive. Draft:
   - Revenue grows 3 ways: more stores → more food categories (in-store bakery: ¥553m of markdowns + waste, Exh. 7) → more revenue streams (demand forecasts for suppliers in year 2, marketplace in year 3)
   - Why no one can copy us: data nobody records today (how much was cooked, why chiefs changed the plan, item-level waste)

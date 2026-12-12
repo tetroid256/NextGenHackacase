@@ -66,7 +66,7 @@ Every idea must pass **4 tests from the case**:
 | **Team name** | Our team's name on the cover slide. | — | ✅ **Team FreshFlow** |
 | **Peak price cap** | When a bento is almost sold out at a busy time, the AI may raise its price a little. The cap is the **most** it may go up. Example: a ¥400 bento with a +10% cap can cost at most ¥440. | +10% | ✅ **0%**: never above the normal price |
 | **Take rate in year 3** | In year 3, shoppers can buy surplus food from many stores in our app. The take rate is the **cut we keep from each sale**. Example: a ¥400 bento with a 15% take rate means we keep ¥60 and the store gets ¥340. The competitor MottaiNow takes 35% (case). | 15% | ✅ **15%** |
-| **Pre-order target in the pilot** | Shoppers can reserve tomorrow's bento with a QR code. The target is **what share of deli sales comes from pre-orders**. Example: a store sells ¥1,000,000 of deli food a week; with 5%, ¥50,000 of it is pre-ordered. Today it is 0%. | 5% of deli sales | ✅ **5%** |
+| **Pre-order target in the pilot** | Shoppers can reserve tomorrow's bento with a QR code. The target is **what share of deli sales comes from pre-orders**. Example: a store sells ¥1,000,000 of deli food a week; with 2%, ¥20,000 of it is pre-ordered. Today it is 0%. | 5% of deli sales | ✅ **2%** (changed from 5% on 12 Dec: 5% meant about 65 pre-orders per store a day, too many for a new QR page; 2% is about 26) |
 
 The case gives no numbers for these; they are our choices. If you have no strong opinion, keep the suggestion.
 
@@ -143,7 +143,7 @@ Links: [Pitch deck](https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ) · [Live 
 | **チーム名** | 表紙に書くチームの名前。 | — | ✅ **Team FreshFlow** |
 | **ピーク時の値上げ上限** | 混んでいる時間に弁当が売り切れそうなとき、AIが少しだけ値上げできます。上限は、**最大でどこまで上げてよいか**です。例：400円の弁当で上限+10%なら、最高でも440円。 | +10% | ✅ **0%**：通常価格より上げない |
 | **3年目の手数料率** | 3年目には、客がアプリで複数の店の余剰品を買えるようにします。手数料率は、**1回の売上から私たちが受け取る割合**です。例：400円の弁当で手数料15%なら、私たちが60円、店が340円を受け取ります。競合のMottaiNowは35%（ケース）。 | 15% | ✅ **15%** |
-| **パイロットでの予約比率の目標** | 客はQRコードで翌日の弁当を予約できます。目標は、**惣菜の売上のうち何%を予約が占めるか**です。例：1週間の惣菜売上が100万円の店で5%なら、そのうち5万円が予約。今は0%です。 | 惣菜売上の5% | ✅ **5%** |
+| **パイロットでの予約比率の目標** | 客はQRコードで翌日の弁当を予約できます。目標は、**惣菜の売上のうち何%を予約が占めるか**です。例：1週間の惣菜売上が100万円の店で2%なら、そのうち2万円が予約。今は0%です。 | 惣菜売上の5% | ✅ **2%**（12月12日に5%から変更：5%だと1店1日約65個の予約が必要で、新しいQRページには多すぎる。2%なら約26個） |
 
 ケースにはこれらの数字がないので、私たちが決めます。こだわりがなければ提案のままでOKです。
 

@@ -153,7 +153,7 @@ Fictional company and data.
 - Decided and confirmed by the team: a floating price may go above the normal price at peak demand, as long as the AI judges how high. The AI tunes the rise within a cap ([+__%], still to set) so price-sensitive shoppers don't leave: cheap basics stay fixed, pre-orders lock the normal price, and the AI lowers the price if units sold or returning loyalty members drop.
 - Numbers: the deck's set is the team's single set (FreshFlow v2's numbers are not used). Full slide text: `docs/pitch-deck.md`; decision log: `docs/progress.md`.
 - Decided (team, 12 Dec): **never above the normal price (cap 0%).** An earlier draft allowed a capped rise at peak demand; it was dropped because food prices rose 6.8% and rice 67.5% in 2025, shoppers buy fewer items, and customer transactions fell from 55.2m to 54.2m (Exh. 6). When stock is low, the AI simply doesn't discount.
-- Decided: product **FreshFlow**, team **Team FreshFlow**, take rate **15%** in year 3, pre-order target **5%** of deli sales in the pilot.
+- Decided: product **FreshFlow**, team **Team FreshFlow**, take rate **15%** in year 3, pre-order target **2%** of deli sales in the pilot (changed from 5%: about 26 pre-orders per store a day instead of 65).
 - **Settled with `docs/alternatives.md`:**
   - No above-normal prices (the team agreed with alternatives.md in the end).
   - The evening cooking plan is now the core product; prices handle what's left.

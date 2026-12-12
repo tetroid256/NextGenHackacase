@@ -46,8 +46,10 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 
 **当日 19:00〜21:00：残った分に値段をつける（約10分）**
 タブレットが提案します：
-> 唐揚げ 残り8パック → **20%引き**（いまの売れ方なら閉店までに売り切れる）
+> 唐揚げ 残り8パック → **20%引き**（いまの売れ方と、夕方から雨が降ってきたことを考えて。少し早めに値引き）
 > 寿司 残り3パック → **値引きなし**（もうすぐ売り切れる）
+
+☔ **天気は2回使います：** 前の日は「天気予報」で作る数を決め、当日の夜は「実際の天気」で値段を調整します。予報が外れても、夜の値付けで取り戻せます。
 
 ボタン1つでシールを印刷して貼るだけ。50%引きより下げず、**通常価格より高くはしません。**
 
@@ -90,6 +92,32 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 | 🛒 お客さん | 半額を待って夜8時に来る | 夕方6時に通常価格で予約できる |
 | 💴 お店のお金 | 値引き＋廃棄で毎年20億円の損 | 1店あたり年約260万円の得 |
 | 🌍 地球 | 食べられる食品を焼却 | 作りすぎが減り、捨てる量も減る |
+
+### 🗂️ 商品マスター（元の値段のデータベース）
+
+AIは必ず「元の値段」から計算します。そのための表が**商品マスター**です（例）：
+
+| 商品 | 通常価格 | 原価（約52%） | 売れる期限 |
+|---|---|---|---|
+| 唐揚げ弁当 | ¥398 | ¥207 | 当日 |
+| 寿司パック | ¥598 | ¥311 | 当日 |
+
+ゼロから作る必要はありません。山吹のレジがすでに全商品の通常価格を知っています。原価は惣菜の粗利48%（Exh. 7）から計算。値段は例です。2日目のプロトタイプでは、この表を模擬データで作り、シミュレーターに「雨」スイッチを付けます。
+
+### 🏆 審査カードでの点の取り方（6項目×5点＝30点）
+
+公式の1日目審査カードの「5点」の条件と、私たちのデッキのどこで答えているか：
+
+| 項目 | 5点の条件（要約） | 私たちの答え（スライド） |
+|---|---|---|
+| 01 問題と市場 | ケースの証拠で市場規模を出し、なぜこの層が見過ごされているか説明 | 20億円の損、3.2%対6.3%、関西約2,900店・約130億円、大手向けツールは地方チェーンに合わない（2・3枚目） |
+| 02 プロダクト | 機能がどうつながり、使う人と払う人の両方に価値があるか | 計画→予約→値付け→記録のループ。チーフは30分以内、会社は1店年約260万円（5枚目） |
+| 03 ビジネスモデル | 価値と支払い意欲の証拠、**価格の仮説をテストする** | 月5万円、同類ツールは月4〜8万円、価値は約4倍。**パイロット後に¥4万と¥6万を試す**（4枚目） |
+| 04 商業戦略 | 獲得・提供・拡大をケースの証拠で。パートナー依存も | Next Table→山吹85店→他の地方チェーン。配送はパートナー（6枚目） |
+| 05 財務 | ユニットエコノミクス・3年計画・資金がつながり、**主要な仮定がどう影響するか** | 売上の式、LTV÷CAC約7.5倍、110店で黒字。**店舗数が半分なら？** → 2年目は500万円の赤字、3年目に黒字、シード4,000万円で足りる（7枚目） |
+| 06 実行と効果 | 資源とリスク対策がマイルストーンにつながり、KPIが成長の判断に使われる | KPIの測り方（閉店時の計量を対照店と比較）。**続ける条件：廃棄15%以上減＋5店中5店が使い続ける**なら25店へ（8枚目） |
+
+**真似されない理由（Q&A用）：** 誰も記録していないデータを持つから。作った数、チーフが計画を変えた理由、品目ごとの廃棄。
 
 ### 💰 お金
 - 店は**月5万円**払います
@@ -161,8 +189,10 @@ A worker types in how many of the top 10 items are left.
 
 **7:00–9:00 p.m.: price what's left (about 10 minutes)**
 The tablet suggests:
-> Karaage, 8 packs left → **20% off** (at today's pace, they sell out by closing)
+> Karaage, 8 packs left → **20% off** (today's sales pace, and it started raining at 4 p.m., so discount a little earlier)
 > Sushi, 3 packs left → **no discount** (selling out soon anyway)
+
+☔ **Weather is used twice:** the forecast decides how much to cook the evening before, and the real weather adjusts prices that evening. If the forecast was wrong, evening pricing catches it.
 
 One button prints the stickers. Never below 50% off, and **never above the normal price.**
 
@@ -205,6 +235,32 @@ The dashboard shows, for example, "Yesterday: −2.1 kg waste, −¥4,800 in dis
 | 🛒 Shoppers | Wait until 8 p.m. for half price | Pre-order at 6 p.m. at the normal price |
 | 💴 Store's money | ¥2bn lost a year on discounts + waste | About ¥2.6m saved per store a year |
 | 🌍 Planet | Edible food gets burned | Less overcooking, less waste |
+
+### 🗂️ Item master (the "original price" database)
+
+The AI always starts from the normal price. That list is called the **item master** (example):
+
+| Item | Normal price | Cost (≈52%) | Sells until |
+|---|---|---|---|
+| Karaage bento | ¥398 | ¥207 | Same day |
+| Sushi pack | ¥598 | ¥311 | Same day |
+
+We don't build it from scratch: Yamabuki's tills already know every item's normal price, and cost comes from the 48% deli margin (Exh. 7). Prices are examples. In the Day 2 prototype we fill it with simulated data and add a "rain" switch to the simulator.
+
+### 🏆 How we score on the judging card (6 criteria × 5 points = 30)
+
+What the official Day 1 judging card wants for 5 points, and where our deck answers it:
+
+| Criterion | 5 points means (short) | Our answer (slide) |
+|---|---|---|
+| 01 Problem & market | A market estimate from case evidence, and why this segment is underserved | ¥2bn loss, 3.2% vs 6.3%, ~2,900 Kansai stores ≈ ¥13bn, big-chain tools don't fit regional chains (slides 2–3) |
+| 02 Product & user value | How the functions work together, valuable to both user and customer | Plan → pre-order → price → learn loop; ≤30 min for the chief, ≈¥2.6m a year per store for the company (slide 5) |
+| 03 Business model & pricing | Evidence of value and willingness to pay, and **tests a key pricing assumption** | ¥50k a month; similar tools charge ¥40–80k; value ≈4×. **After the pilot we test ¥40k vs ¥60k** (slide 4) |
+| 04 Commercial strategy | Acquisition, delivery and expansion from case evidence, incl. partner dependencies | Next Table → all 85 Yamabuki stores → other regional chains; delivery through partners (slide 6) |
+| 05 Financial viability | Unit economics, projections and funding reconcile, and **how a key assumption affects viability** | Sales formula, LTV ÷ CAC ≈ 7.5×, break-even at 110 stores. **Half the stores?** → −¥5m in year 2, break-even in year 3, the ¥40m seed still covers it (slide 7) |
+| 06 Implementation & impact | Resources and risk fixes tied to milestones; KPI targets guide growth decisions | How KPIs are measured (closing weigh-in vs control stores). **Go/no-go: grow to 25 stores only if disposal falls 15%+ and 5 of 5 stores still use it** (slide 8) |
+
+**Why no one can copy us (for Q&A):** we hold data nobody records today: how much was cooked, why chiefs changed the plan, and item-level waste.
 
 ### 💰 The money
 - Each store pays **¥50,000 a month**

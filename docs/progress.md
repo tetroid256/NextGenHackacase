@@ -22,6 +22,7 @@ What we decided, when and why. Newest first. Read this to catch up in 3 minutes.
 | ~15:00 | **Two deck fixes from `docs/counter-review.md`:** "experienced chiefs' 3.2%" (not "best"); year 1 = 25 paying stores (¥15m contract ÷ ¥600k), all 85 Yamabuki stores in year 2 | Factual accuracy (Exh. 5, 9) |
 | ~14:45 | **Sales formula and LTV/CAC on the finance slide**: stores × ¥50,000 × 12; LTV ¥1.5m ÷ CAC ≤¥200k ≈ 7.5× | Workshop advice: show how revenue is calculated; investors check LTV ≥ 3 × CAC |
 | ~14:40 | **Price cap 0%: never above the normal price** | Food +6.8%, rice +67.5% in 2025; customer transactions 55.2m → 54.2m (Exh. 6). A rise invites "you'll lose customers" |
+| ~15:40 | **Deck checked against the official Day 1 judging card** (6 criteria × 5 points). Added: willingness to pay + a ¥40k/¥60k price test + 3 growth paths (slide 4); today's weather in evening pricing (slide 5); a store-growth sensitivity (slide 7); how KPIs are measured + a go/no-go rule (slide 8). Pre-order target changed **5% → 2%**. | Judging card PDF; see `SIMPLE.md` |
 | ~14:35 | **FreshFlow / Team FreshFlow / 15% take rate / 5% pre-order target** | Team vote on the 5 open questions |
 | ~14:30 | **Business model type: Subscription now, Marketplace from year 3** | Matched against the "17 business models" list (`docs/ideas/business-model-types.md`) |
 | ~14:20 | **Team agreement: 4 case tests decide every idea; ideas are moved, never deleted** | Meetings kept going in circles |
@@ -61,6 +62,7 @@ What we decided, when and why. Newest first. Read this to catch up in 3 minutes.
 | 15:00ごろ | **`docs/counter-review.md` を受けたデッキの修正2点：** 3.2%は「経験のあるチーフ」の平均（「最良」ではない）。1年目の有料店舗は25店（契約1,500万円 ÷ 60万円）、山吹85店すべては2年目 | 事実の正確さ（Exh. 5、9） |
 | 14:45ごろ | **財務スライドに売上の式とLTV/CACを追加**：店舗数×5万円×12、LTV 150万円 ÷ CAC 最大20万円 ≈ 7.5倍 | ワークショップの助言：売上の計算方法を見せる。投資家はLTV ≥ 3×CACを確認する |
 | 14:40ごろ | **値上げ上限0%：通常価格より上げない** | 2025年に食品+6.8%、米+67.5%、客数5,520万→5,420万（Exh. 6）。値上げは「客離れ」と突っ込まれる |
+| 15:40ごろ | **公式の1日目審査カード（6項目×5点）でデッキを確認。** 追加：支払い意欲＋¥4万/¥6万の価格テスト＋成長の3つの道（4枚目）、夜の値付けに当日の天気（5枚目）、店舗数の感度分析（7枚目）、KPIの測り方と続ける／やめるの基準（8枚目）。予約比率目標を**5%→2%**に変更。 | 審査カードPDF、`SIMPLE.md` |
 | 14:35ごろ | **FreshFlow／Team FreshFlow／手数料15%／予約比率目標5%** | 5つの質問へのチームの回答 |
 | 14:30ごろ | **ビジネスモデルの型：今はサブスク、3年目からマーケットプレイス** | 「17のビジネスモデル」と照合（`docs/ideas/business-model-types.md`） |
 | 14:20ごろ | **チームの合意：4つのテストで決める。アイデアは消さずに置き場所を変える** | 会議が堂々めぐりになっていた |
