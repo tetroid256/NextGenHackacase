@@ -5,6 +5,28 @@ About 2:55 in total. Speak slowly; the numbers are on the slides, so you don't n
 
 ---
 
+## Short version: say only one number per page / 短い版：1ページに数字は1つだけ
+
+The slides hold every number and calculation for the judges to read later. When speaking, say only these.
+スライドには全部の数字と計算があり、審査員は後でPDFで読む。話すときはこれだけ言う。
+
+| Page | Say this number / 言う数字 |
+|---|---|
+| 1 | up to 5 pilot stores / 最大5店 |
+| 2 | ¥2 billion a year, 2× the profit / 年20億円、利益の2倍 |
+| 3 | (no number: the loop) / 数字なし：ループ |
+| 4 | 3.2% vs 6.3% / 3.2%と6.3% |
+| 5 | ¥2.7m in 12 weeks / 12週間で270万円 |
+| 6 | ¥50k a month, 4× back / 月5万円、4倍戻る |
+| 7 | 22,000 supermarkets / 全国2万2千店 |
+| 8 | break-even at 110 stores / 110店で黒字 |
+| 9 | (no number: next steps) / 数字なし：次の一歩 |
+
+If a judge asks "where does that come from?", point at the calculation on the slide.
+審査員に「その数字はどこから？」と聞かれたら、スライドの計算を指す。
+
+---
+
 ## English
 
 **Page 1 · Cover (10 s)**

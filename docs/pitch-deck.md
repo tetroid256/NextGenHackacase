@@ -73,11 +73,11 @@ Copied from the live deck so teammates and any Claude can read it without openin
 ### Slide 4: Cook the right amount. Price what’s left.
 
 - Product
-- **Users:** the deli chief and deli worker (tablet), shoppers (QR pre-order page, no app), the store manager and head office (dashboard)
+- **Users:** the deli chief and deli worker (tablet), shoppers (pre-order web app, nothing to install), the store manager and head office (dashboard)
 - Evening · plan
 - Tomorrow’s number per item: the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don’t count as demand. The chief decides; one tap records why they changed it.
 - By 2 p.m. · pre-order
-- Shoppers scan a QR code and reserve tomorrow’s bento at the normal price, locked. Tonight’s plan includes them.
+- Shoppers open our web app (shelf QR code or link) and reserve tomorrow’s bento at the normal price, locked. Tonight’s plan includes them.
 - 6–9 p.m. · price what’s left
 - Batch labels; the tablet suggests a price from the 6:30 p.m. count of what’s left and today’s weather. Never above the normal price or below 50% off; when stock runs low, no discount.
 - Close · learn
@@ -186,6 +186,6 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - **Staff don’t use it (2023: 3 of 12 kept it):** the chief plans in the evening and decides; 30 minutes or less; weekly use is a KPI
 - **Delivery losses (¥640m before):** no own fleet; partners from year 3
 - **Food safety:** nothing is priced past its use-by or best-before date
-- Day 2: the chief’s cooking-plan screen and a net-value simulator (+ QR pre-orders if time allows). Sources (Case 02): 2,876 t, 3 of 12: Exh. 5 · +6.8%, ¥640m: p.2 · ¥15m: Exh. 8.
+- Day 2: the chief’s cooking-plan screen and a net-value simulator (+ the pre-order web app if time allows). Sources (Case 02): 2,876 t, 3 of 12: Exh. 5 · +6.8%, ¥640m: p.2 · ¥15m: Exh. 8.
 
 > **Speaker notes:** About 15 seconds. Growth beyond Yamabuki is built in from year two, and the marketplace comes once we have proof. Close with what we build tomorrow. Note: Yamabuki asks for a 6-month first right to negotiate in Kansai, so early outside customers may come from outside Kansai.
