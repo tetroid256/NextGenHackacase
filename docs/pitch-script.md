@@ -33,19 +33,19 @@ If a judge asks "where does that come from?", point at the calculation on the sl
 "Hi, we're Team FreshFlow, a startup. Through Yamabuki's Next Table program, we can get up to five pilot stores. Our job is to make those five stores more profitable."
 
 **Page 2 · Problem (20 s)**
-"Here's what a store loses today. Every evening, the deli chief plans tomorrow's cooking in a spreadsheet, and the forecast is off by about 27 percent. After 7 p.m., one worker clears the leftovers with half-price stickers, for up to an hour. Across Yamabuki, that costs 2 billion yen a year, about 24 million yen per store. That's more than twice the company's profit."
+"Here's what a store loses today. Every evening, the deli chief plans tomorrow's cooking in a spreadsheet, and the forecast is off by about 27 percent. After 7 p.m., one worker clears the leftovers with half-price stickers, for about an hour. A 2023 device was dropped because it ignored the weather. Across Yamabuki, that costs 2 billion yen a year, more than twice its operating profit."
 
 **Page 3 · Root cause (15 s)**
 "Why does it keep happening? It's a loop. They cook too much, food is left over, it goes in the bin, and selling out at half price looks like demand. So the next day, they cook too much again."
 
 **Page 4 · Our solution (25 s)**
-"Our fix is FreshFlow. Each evening, a tablet suggests how much of each item to cook tomorrow, using the last four same weekdays, the weather and pre-orders. The chief decides, and if they change the number, one tap records why. That's how experienced chiefs' know-how spreads to every store: they bin 3.2 percent, others up to 6.3. In the evening, the tablet suggests a discount for leftovers, somewhere between full price and half price."
+"Our fix is FreshFlow. Each evening, a tablet suggests how much of each item to cook tomorrow, from the last four same weekdays, the weather and pre-orders. It doesn't count half-price sales as demand, so the loop breaks. The chief decides; one tap records why they changed it. That spreads the best chiefs' know-how: they bin 3.2 percent, others up to 6.3. From 6:30 p.m., it suggests discounts for leftovers, between full and half price."
 
 **Page 5 · Proof in the 5 stores (25 s)**
-"Now the proof in the five stores. Over twelve weeks, we expect about 2.7 million yen more profit, after subtracting lost full-price sales. We measure it against control stores, with KPIs set against today's numbers: 20 percent less waste, and FreshFlow adding 30 staff minutes a day or less. Across all 85 stores, that's about 200 million yen a year, 23 percent of operating profit."
+"Now the proof. In five stores over twelve weeks, we expect about 2.7 million yen more profit, counted carefully: we subtract sales lost by cooking less. We measure against control stores: 20 percent less waste, and no more than 30 extra staff minutes a day. Across all 85 stores for a year, that's about 200 million yen, 23 percent of operating profit."
 
 **Page 6 · Business model (25 s)**
-"That value is why stores pay us: 50,000 yen per store per month. Each store gets back about 2.6 million yen a year, around four times the fee. Stores already pay 40 to 80 thousand yen a month for forecasting software, and after the pilot we'll test the price."
+"That's why stores pay us 50,000 yen a month. One store saves about 2.6 million yen a year, about four times our fee. Stores already pay 40 to 80 thousand yen a month for forecasting software, and we'll test the price after the pilot."
 
 **Page 7 · Strategy (20 s)**
 "Others sell leftovers after the waste already exists. We act before cooking. After Yamabuki, we sell to other regional chains. 22,000 supermarkets in Japan have this problem, and every new store makes our data and our suggestions better."
@@ -68,19 +68,19 @@ If a judge asks "where does that come from?", point at the calculation on the sl
 「私たちはスタートアップのTeam FreshFlowです。山吹のNext Tableで、最大5つのパイロット店舗をお借りします。私たちの仕事は、その5店をもっと儲かるようにすることです。」
 
 **2枚目・問題（20秒）**
-「今、店で何が起きているか。惣菜チーフは毎日夕方、明日作る数をスプレッドシートで決めますが、予測は約27%ずれます。夜7時以降は1人の担当者が、最大1時間かけて半額シールを貼ります。山吹全体で年20億円、1店あたり約2,400万円の損。会社の利益の2倍以上です。」
+「今、店で何が起きているか。惣菜チーフは毎日夕方、明日作る数をスプレッドシートで決めますが、予測は約27%ずれます。夜7時以降は1人の担当者が、約1時間かけて半額シールを貼ります。2023年の機械は、天気を無視したので使われなくなりました。山吹全体で年20億円の損。営業利益の2倍以上です。」
 
 **3枚目・原因（15秒）**
 「なぜ続くのか。ループになっているからです。作りすぎて、残って、捨てて、半額で売り切れると需要があったように見える。だから次の日も、また作りすぎます。」
 
 **4枚目・解決策（25秒）**
-「解決策はFreshFlowです。毎日夕方、タブレットが明日作る数を品目ごとに提案します。直近4週の同じ曜日、天気、予約を使います。決めるのはチーフで、数を変えたら1タップで理由を記録します。こうして経験のあるチーフの技を全店に広げます。経験のあるチーフの廃棄は3.2%、他は最大6.3%です。夜は、残った分の値引きをタブレットが提案します。定価と半額の間です。」
+「解決策はFreshFlowです。毎日夕方、タブレットが明日作る数を品目ごとに提案します。直近4週の同じ曜日、天気、予約を使います。半額で売れた分は需要に数えないので、ループが止まります。決めるのはチーフで、数を変えたら1タップで理由を記録します。こうして経験のあるチーフの技を全店に広げます。経験のあるチーフの廃棄は3.2%、他は最大6.3%です。夕方6時半からは、残った分の値引きを提案します。定価と半額の間です。」
 
 **5枚目・5店での証拠（25秒）**
-「5店での証拠です。12週間で、定価で売れなくなる分を引いても、約270万円の利益を見込みます。対照店と比べて、今の数字を基準にしたKPIで測ります。廃棄20%減、FreshFlowで増える作業は1日30分以内。85店すべてなら年約2億円、営業利益の23%です。」
+「5店での証拠です。5店で12週間、約270万円の利益を見込みます。作る数を減らして売れなくなる分も引いた、控えめな数字です。対照店と比べて測ります。廃棄20%減、増える作業は1日30分以内。85店で1年なら約2億円、営業利益の23%です。」
 
 **6枚目・ビジネスモデル（25秒）**
-「その価値があるから、店は私たちに1店月5万円払います。店には年約260万円、料金の約4倍が戻ります。店はすでに予測ソフトに月4〜8万円払っていて、パイロットの後に価格をテストします。」
+「だから店は私たちに月5万円払います。1店で年約260万円の得、料金の約4倍です。店はすでに予測ソフトに月4〜8万円払っていて、パイロットの後に価格をテストします。」
 
 **7枚目・戦略（20秒）**
 「他社は、捨てる前に残りを売るだけです。私たちは作る前に動きます。山吹の次は他の地方チェーンへ。全国2万2千店が同じ問題を持っていて、店が増えるほどデータと提案が良くなります。」
