@@ -29,6 +29,8 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 
 数字はイメージのための例です。
 
+> 🍱 **ポイント：** 弁当は**その日に作って、その日に売ります**（翌日には売れません）。前の日の夕方に決めるのは「**いくつ作るか**」という計画だけです（ケースp.5）。だから、作る前の計画を正しくするのが一番効きます。
+
 **前の日の夕方 17:00：作る数を決める（約10分）**
 惣菜チーフがキッチンのタブレットを開きます。画面にはこう出ます：
 > 明日の唐揚げ：**40パック**（いつもは55）
@@ -119,6 +121,8 @@ For anything still left over, it suggests a discount. **It never charges more th
 ### 🏪 How it's really used: one day at the Toyonaka store (example)
 
 The numbers are examples to make it concrete.
+
+> 🍱 **Key point:** bento are **cooked and sold on the same day** (they can't be sold tomorrow). Only the **plan, how many to cook,** is made the evening before (case p.5). That's why getting the plan right, before anything is cooked, works best.
 
 **The evening before, 5:00 p.m.: decide how much to cook (about 10 minutes)**
 The deli chief opens the tablet in the kitchen. It shows:
