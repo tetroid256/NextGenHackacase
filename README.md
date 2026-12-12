@@ -2,7 +2,10 @@
 
 関西のスーパー「山吹リテールHD」（架空）の食品ロス問題に取り組むスタートアップ提案と、2日目のプロトタイプの置き場です。
 
-> **まず [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) を読んでください（1枚・日英）。** Read [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) first: one page, Japanese + English.
+> **いちばん簡単な説明は [SIMPLE.md](SIMPLE.md)（2分・日英）。** Simplest explanation: [SIMPLE.md](SIMPLE.md) (2 minutes).
+>
+> **まず [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) を読んでください（1枚・日英）。** 追いつくには [docs/progress.md](docs/progress.md)、スライド全文は [docs/pitch-deck.md](docs/pitch-deck.md)。
+> Read [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) first. To catch up: [docs/progress.md](docs/progress.md). Full slide text: [docs/pitch-deck.md](docs/pitch-deck.md).
 
 ## 方針（12月12日にチームで合意。詳しくは TEAM-AGREEMENT.md）
 
@@ -21,9 +24,13 @@ docs/
   brainstorm.md  チームのブレスト・まとめ（Docからの転記）
   context.md     全体の文脈まとめ（英語。ケース数値はPDFで確認済み）
   context.ja.md  同じ内容の日本語版
+  pitch-deck.md  ピッチデッキの全文（日本語の要約つき）
+  progress.md    進捗ログ：いつ何をなぜ決めたか（日英）
+  open-issues.md 残っている課題のチェックリスト（日英）
   ideas/        検討中のアイデア（日英。例：電子棚札）
   review-notes.md ケースPDFとの照合メモ
   alternatives.md 別アプローチの敵対的検討と統合案
+  problem-analysis.md / .ja.md 問題の洗い出しと本質（英語・日本語）
   counter-review.md / .ja.md 問題分析と解決策への敵対的検討（英語・日本語）
   frameworks.md / .ja.md 思考法（問題の見つけ方、4P/4C・STP・価格設定）での点検（英語・日本語）
 app/             2日目のプロトタイプ（未着手）

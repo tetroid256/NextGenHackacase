@@ -18,14 +18,13 @@ Good idea, but for **year 3, not the pilot**. In the pilot, keep the tablet and 
 
 - No more sticker work, which helps us stay under the 30-minute limit.
 - It looks great in a demo, because the judges can see the price change.
-- It suits peak prices: a price can go up without anyone printing new labels.
 
 ### Why it is risky in the pilot
 
 1. **Cost.** Electronic shelf labels cost **¥6–10m per store** (Exh. 8). Five pilot stores would cost **¥30–50m**. The pilot is unpaid, and the best possible contract afterwards is **¥15m** (Exh. 8).
 2. **The data isn't there.** Yamabuki's tills (2017) record **sales only, with no live stock** (Exh. 5). Every shelf price has to match the till, and IT says the data doesn't exist yet.
 3. **Labels and batches don't line up.** A digital label belongs to a shelf spot, not a batch. Karaage cooked at 3 p.m. and karaage cooked at 6 p.m. share one spot but should get different prices. Printed batch labels handle that; one digital label can't.
-4. **Trust.** A price that changes every few minutes, and sometimes goes up, can feel like surge pricing. 27% of shoppers (39% of over-65s) already say a separate surplus brand would make the store seem less fresh (Exh. 3), so frequent changes are a risk too.
+4. **Trust.** A price that changes every few minutes can feel unfair or confusing. 27% of shoppers (39% of over-65s) already say a separate surplus brand would make the store seem less fresh (Exh. 3), so frequent changes are a risk too.
 
 ### Suggested plan
 
@@ -57,14 +56,13 @@ Good idea, but for **year 3, not the pilot**. In the pilot, keep the tablet and 
 
 - シール貼りの作業がなくなり、1日30分以内の条件を守りやすくなる。
 - デモで映える。審査員が価格の変化を目で見られる。
-- ピーク時の値上げに合っている。ラベルを印刷し直さなくても価格を上げられる。
 
 ### パイロットでは危ない理由
 
 1. **費用。** 電子棚札は**1店600〜1,000万円**（Exh. 8）。パイロット5店で**3,000〜5,000万円**になります。パイロットは無償で、その後の契約も最大**1,500万円**です（Exh. 8）。
 2. **データがない。** 山吹のレジ（2017年）は**売上だけで、リアルタイム在庫がありません**（Exh. 5）。棚の価格はレジと一致させる必要がありますが、IT部門はそのデータがまだないと言っています。
 3. **ラベルとバッチが合わない。** 電子棚札は棚の場所ごとに1枚で、バッチごとではありません。15時に作った唐揚げと18時に作った唐揚げは同じ場所に並びますが、本来は違う価格にすべきです。印刷のバッチラベルならできますが、1枚の電子棚札ではできません。
-4. **信頼。** 数分ごとに変わり、ときには上がる価格は「便乗値上げ」に見えるおそれがあります。すでに27%（65歳以上では39%）が「余剰品の別ブランドがあると、店の鮮度が落ちて見える」と答えています（Exh. 3）。頻繁な価格変更も同じリスクがあります。
+4. **信頼。** 数分ごとに変わる価格は、不公平でわかりにくく見えるおそれがあります。すでに27%（65歳以上では39%）が「余剰品の別ブランドがあると、店の鮮度が落ちて見える」と答えています（Exh. 3）。頻繁な価格変更も同じリスクがあります。
 
 ### 提案
 
