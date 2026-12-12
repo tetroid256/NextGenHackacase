@@ -2,6 +2,8 @@
 
 関西のスーパー「山吹リテールHD」（架空）の食品ロス問題に取り組むスタートアップ提案と、2日目のプロトタイプの置き場です。
 
+> **まず [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) を読んでください（1枚・日英）。** Read [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) first: one page, Japanese + English.
+
 ## 方針（暫定）
 
 - 対象：19時以降の惣菜売場。1人の担当が勘で値引きしている（惣菜ロス年20億円）
