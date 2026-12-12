@@ -110,6 +110,7 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 | 質問 | 答え |
 |---|---|
 | AIはどうやって作る数を決めるの？ | 直近4週の同じ曜日の平均に、天気・イベント・予約を足し引き。半額で売れた分は需要と数えない。最後はチーフが決める。 |
+| 他に良くなることは？ | 作る数が前の日の夕方に決まるので、材料（鶏肉・米・野菜）の発注も合わせられます。材料の無駄も減るおまけ。ケースに数字がないので、金額には入れていません。 |
 | なぜ値上げしないの？ | 食品価格が上がり、客数も減っているから。通常価格より高くしません。 |
 | 2023年の端末は失敗したのに、なぜうまくいく？ | 夜に1人で使うのではなく、夕方にチーフが計画で使うから。決めるのはチーフです。 |
 | 本当に30分以内？ | パイロットは上位10品目だけ。始める前に2店で時間を測ります。 |
@@ -224,6 +225,7 @@ What we don't know yet, the pilot is designed to measure. That's not a weak answ
 | Question | Answer |
 |---|---|
 | How does the AI decide the number? | The average of the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don't count as demand. The chief makes the final call. |
+| What else does it improve? | The cooking plan is set the evening before, so ingredient orders (chicken, rice, vegetables) can follow it. Less ingredient waste is a bonus. The case has no numbers for it, so we don't count it in the money. |
 | Why not raise prices? | Food prices went up and customer numbers are falling. We never charge more than the normal price. |
 | The 2023 device failed. Why will this work? | It's used for planning in the evening by the chief, not by one tired worker at night. The chief decides. |
 | Is it really ≤30 minutes? | The pilot covers the top 10 items only, and we time the work in 2 stores before starting. |
