@@ -27,10 +27,10 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 - NextGen Hackacase 2026 · Case 02 · Yamabuki Next Table
 - Cook the right amount. Price what’s left.
-- Yamabuki lends us 5 stores. We make them more profitable.
+- Next Table offers up to 5 pilot stores. We make them more profitable.
 - Team FreshFlow
 
-> **Speaker notes:** About 10 seconds. “We’re Team FreshFlow, a startup. Through Next Table, Yamabuki is lending us 5 stores to see if we can make them more profitable. We’ll show what those stores lose today, why, our fix, the proof in the 5 stores, and the business behind it.”
+> **Speaker notes:** About 10 seconds. “We’re Team FreshFlow, a startup. Through Next Table, Yamabuki offers up to 5 pilot stores to see if we can make them more profitable. We’ll show what those stores lose today, why, our fix, the proof in the 5 stores, and the business behind it.”
 
 ### Slide 2: Cooked by guesswork, cleared by sticker gun: ¥2.0bn a year
 
@@ -56,7 +56,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - Leftovers at night: same-day food can’t wait
 - →
 - 3
-- Stickers and the bin: 50–70 minutes, 119 kg of food waste a day
+- Stickers and the bin: 50–70 minutes; 119 kg of food waste per store a day (all food)
 - →
 - 4
 - “Sold out” at half price looks like demand, so they make too much again ↺
@@ -79,13 +79,13 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - By 2 p.m. · pre-order
 - Shoppers scan a QR code and reserve tomorrow’s bento at the normal price, locked. Tonight’s plan includes them.
 - 6–9 p.m. · price what’s left
-- Batch labels; the tablet suggests a price from what’s left, sales pace and today’s weather. Never above the normal price or below 50% off; when stock runs low, no discount.
+- Batch labels; the tablet suggests a price from the 6:30 p.m. count of what’s left and today’s weather. Never above the normal price or below 50% off; when stock runs low, no discount.
 - Close · learn
 - One-tap weigh of what’s binned and when items sold out. The dashboard compares with control stores; tomorrow’s plan improves.
-- **Commercial value:** every store plans like its experienced chiefs (3.2% disposal, not 6.3%) and clears the rest in one tap, in 30 minutes a day or less.
+- **Commercial value:** every store moves toward its experienced chiefs’ 3.2% disposal (from up to 6.3%), and FreshFlow adds 30 staff minutes a day or less.
 - Sources (Case 02): 3.2% vs 6.3%: Exh. 5 · 12 months of daily item-level sales: Exh. 9 · 30-minute limit: p.8. The weekday average, weather and event factors are our method; the pilot measures them.
 
-> **Speaker notes:** About 30 seconds. “Here is our fix for those stores.” Four beats, and the first one matters most: planning. How the number is made: average of the last 4 same weekdays, times weather and events, plus pre-orders. Example: 50 karaage on recent Saturdays, rain forecast (×0.85) gives 42, plus 3 pre-orders gives 45; the chief can change it. Food that only sold at half price counts as overcooking, not demand. Bonus if asked: because the plan is set the evening before, ingredient orders can follow it too; we don’t count that saving. Food not cooked can’t be wasted, and this happens in the calm of the evening with the chief, not with one tired worker at 8 p.m., which is why the 2023 device failed. Pre-orders add demand we know for sure. Prices only handle what’s left, and never above the normal price, which matters while food prices are rising. This is what we build tomorrow.
+> **Speaker notes:** About 30 seconds. “Here is our fix for those stores.” Four beats, and the first one matters most: planning. How the number is made: average of the last 4 same weekdays, times weather and events, plus pre-orders. Example: 50 karaage on recent Saturdays, rain forecast (×0.85) gives 42, and the chief, who knows about a school sports day, changes it to 45. Food that only sold at half price counts as overcooking, not demand. Bonus if asked: because the plan is set the evening before, ingredient orders can follow it too; we don’t count that saving. Food not cooked can’t be wasted, and this happens in the calm of the evening with the chief, not with one tired worker at 8 p.m., which is why the 2023 device failed. Pre-orders add demand we know for sure. Prices only handle what’s left, and never above the normal price, which matters while food prices are rising. This is what we build tomorrow.
 
 ### Slide 5: 5 stores, 12 weeks: ≈¥2.7m more profit
 
@@ -101,7 +101,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 |---|---|---|
 | Deli disposal rate | 3.2–6.3% | −20%, toward 3.2% |
 | Deli markdowns, % of deli sales | 7.9% | −15% |
-| Staff minutes on deli planning and pricing | 50–70 (markdowns alone) | 30 or less |
+| Staff minutes FreshFlow adds (evening stickers today: 50–70) | Pilot limit 30 | 30 or less; stickers fall as we cook less |
 | Full-price sales and 6 p.m. sell-outs | Control stores | No worse |
 | Stores still using it each week | 3 of 12 (2023 device) | 5 of 5 |
 | Deli sales from pre-orders | 0% (none today) | 2% |
@@ -145,7 +145,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 - Financial viability
 - **Sales formula:** paying stores × ¥50,000 × 12 months. FY2028: 200 × ¥50k × 12 = ¥120m. From year 3, plus marketplace orders × average order × 15% (not included).
-- *Year one: Yamabuki’s Next Table contract (up to ¥15m = 25 stores × ¥600k). FY2028: all 85 Yamabuki stores plus 115 at other chains. Costs: 4 → 7 → 10 staff, cloud, sales and onboarding, plus ≈¥100k a year to serve each store.
+- *Year one: Yamabuki’s Next Table contract, up to ¥15m (the same as 25 stores at ¥600k a year; stores run from H2). FY2028: all 85 Yamabuki stores plus 115 at other chains. Costs: 4 → 7 → 10 staff, cloud, sales and onboarding, plus ≈¥100k a year to serve each store.
 - **Key assumption, store growth:** with half the stores in FY2028 (100), we lose ¥5m and break even in FY2029; the ¥40m seed still covers it. Even if every new store cost the full ¥200k to win (¥35m in FY2028), FY2028 still makes +¥10m.
 - Unit economics, per store
 - LTV = ¥500k gross profit a year (¥600k − ¥100k to serve) × 3 years = ¥1.5m. CAC up to ¥200k. **LTV ÷ CAC ≈ 7.5×**, above the 3× rule; payback in about 5 months.

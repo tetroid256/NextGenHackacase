@@ -343,13 +343,13 @@ Only 3 kinds: **📄 case PDF (official)** · **🎓 workshops** · **🧮 our a
 
 **Full script (serifu):** `docs/pitch-script.md`
 
-The slides are detailed because judges read the PDF afterwards. **You only need to say the one line.** Total time is about 3:05 → cut 5 seconds each from slides 2 and 4 to get under 3:00.
+The slides are detailed because judges read the PDF afterwards. **You only need to say the one line.** Total time is about 2:55 (full script: `docs/pitch-script.md`).
 
-**The story:** Yamabuki lends us 5 stores → what those stores lose today (2) → why (3) → our solution (4) → proof and numbers in the 5 stores (5) → how it becomes a business (6–8) → the plan (9).
+**The story:** Yamabuki offers up to 5 pilot stores → what those stores lose today (2) → why (3) → our solution (4) → proof and numbers in the 5 stores (5) → how it becomes a business (6–8) → the plan (9).
 
 | Page | Title | One line (what to say) | Sec |
 |---|---|---|---|
-| 1 | FreshFlow | "We're Team FreshFlow, a startup. Through Next Table, Yamabuki lends us 5 stores. We make them more profitable." | 10 |
+| 1 | FreshFlow | "We're Team FreshFlow, a startup. Through Next Table, Yamabuki offers up to 5 pilot stores. We make them more profitable." | 10 |
 | 2 | Problem | "Delis cook by guesswork and discount by gut feel. That costs ¥2bn a year, about ¥24m per store. Experienced chiefs waste half as much." | 20 |
 | 3 | Root cause & market | "The cause is a loop: cook too much → leftovers → bin → half-price sell-outs look like demand → cook too much again. 22,000 supermarkets in Japan have the same problem." | 15 |
 | 4 | Product (solution) | "Here's our fix for those stores. The tablet suggests tomorrow's numbers and the chief decides. One tap records why they changed it. Leftovers get a suggested discount." | 25 |
@@ -405,7 +405,7 @@ Names FreshFlow / Team FreshFlow · never above the normal price (cap 0%) · 15%
 | # | Problem | How to solve it | Who | By when |
 |---|---|---|---|---|
 | 1 | Who presents which slides isn't decided | 2–3 slides each. Just say the one line from Chapter 11 | Team | Now |
-| 2 | The pitch runs 3:05, slightly long | Cut 5 seconds each from slides 2 and 4. Time one full run | Presenters | Around submission |
+| 2 | ~~The pitch runs 3:05~~ ✅ the script (`docs/pitch-script.md`) is about 2:55 | Time one full run | Presenters | Around submission |
 | 3 | The slide PDF isn't submitted yet | Reopen the deck → Download → PDF → check all 9 pages for cut-off text → submit on the Google Form | Pick one person | **By 17:15** |
 | 4 | The case PDF is in a public repo (anyone can download it) | Make the repo private (Settings → Danger Zone → Change visibility). Ask the organisers whether public is OK | Repo owner | Today |
 | 5 | Team decisions on the discount formula (4: use it? starting assumptions? options 0/20/30/50%? extra weight per binned unit?) | Read `docs/ideas/markdown-logic.md` and decide. Suggestion: use it in tomorrow's simulator; start the extra weight at 0 | Team | Tonight |
