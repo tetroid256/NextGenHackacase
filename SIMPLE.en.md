@@ -341,6 +341,8 @@ Only 3 kinds: **📄 case PDF (official)** · **🎓 workshops** · **🧮 our a
 
 ## 11. Slide by slide: what each one says
 
+**Full script (serifu):** `docs/pitch-script.md`
+
 The slides are detailed because judges read the PDF afterwards. **You only need to say the one line.** Total time is about 3:05 → cut 5 seconds each from slides 2 and 4 to get under 3:00.
 
 **The story:** Yamabuki lends us 5 stores → what those stores lose today (2) → why (3) → our solution (4) → proof and numbers in the 5 stores (5) → how it becomes a business (6–8) → the plan (9).
