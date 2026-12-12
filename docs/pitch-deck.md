@@ -19,29 +19,32 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 合計：約3分05秒 → 3分以内に収めるため、2・5枚目を少し短く話してください。
 
+> **12月12日 16:55：スライドの順番を変えました**（表紙・問題・原因・プロダクト・5店での証拠・ビジネスモデル・戦略・財務・実行）。下の日本語の要約は古い順番です。新しい順番と話す内容は `SIMPLE.md` 第11章。
+
 ## English: full slide text and speaker notes
 
 ### Slide 1: FreshFlow
 
 - NextGen Hackacase 2026 · Case 02 · Yamabuki Next Table
 - Cook the right amount. Price what’s left.
+- Yamabuki lends us 5 stores. We make them more profitable.
 - Team FreshFlow
 
-> **Speaker notes:** About 10 seconds. “We’re Team FreshFlow. Supermarkets cook by guesswork and discount by gut feel. Our product tells the store how much to cook before it cooks, and prices whatever is left.”
+> **Speaker notes:** About 10 seconds. “We’re Team FreshFlow, a startup. Through Next Table, Yamabuki is lending us 5 stores to see if we can make them more profitable. We’ll show what those stores lose today, why, our fix, the proof in the 5 stores, and the business behind it.”
 
 ### Slide 2: Cooked by guesswork, cleared by sticker gun: ¥2.0bn a year
 
 - Problem
 - Each evening a deli chief plans tomorrow’s cooking in a spreadsheet, with forecasts off by ±27%. After 7 p.m., one worker clears the surplus with “50% off” stickers by instinct, 50–70 minutes a night, ignoring weather and events. Food still ends up in the bin: 38 kg in one store on one October night.
 - ¥2.0bn
-- deli markdowns and disposal a year: 2.3× operating profit (¥870m)
+- deli markdowns and disposal a year (≈¥24m per store): 2.3× operating profit (¥870m)
 - ¥745m
 - of deli food binned, at cost: the part we cut first
 - 3.2% vs 6.3%
 - deli disposal, experienced chiefs vs the rest
 - Source: Case 02, Exh. 1, 5, 6, 7 (FY2025). ¥2,025m deli shrink (¥1,280m markdowns + ¥745m disposal at cost) ÷ ¥870m operating profit = 2.3×.
 
-> **Speaker notes:** About 25 seconds. Tell it as a story about two moments: the plan made by guesswork, and the sticker gun at night. Land the number: deli alone loses more than twice what the whole company earns. Then point at the money we go after first: ¥745m of food cooked and thrown away. The gap between experienced chiefs and the rest shows the know-how exists; it just isn’t shared.
+> **Speaker notes:** About 25 seconds. Start with the stores Yamabuki lends us: each one loses about ¥24m a year this way. Tell it as a story about two moments: the plan made by guesswork, and the sticker gun at night. Land the number: deli alone loses more than twice what the whole company earns. Then point at the money we go after first: ¥745m of food cooked and thrown away. The gap between experienced chiefs and the rest shows the know-how exists; it just isn’t shared.
 
 ### Slide 3: Stores make too much, then read late discounts as demand
 
@@ -67,24 +70,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 > **Speaker notes:** About 15 seconds. The root cause is a loop, not one bad decision. Then size it: 22,000 supermarkets × ¥50k × 12 months ≈ ¥13bn a year. Our first customers are regional chains like Yamabuki.
 
-### Slide 4: A monthly fee per store that pays back about 4×
-
-- Business model
-- Concept
-- Deli software for supermarkets. It plans how much to cook from sales, weather, events and pre-orders, then prices what’s left, between the normal price and 50% off.
-- **Model type:** Replace (AI instead of gut and spreadsheets) × Subscription. Stores get dynamic pricing; two-sided platform from year 3.
-- Value to a store
-- ≈¥2.6m a year
-- Less food binned and fewer markdowns, after lost full-price sales (¥2.4m), plus 30 staff minutes saved a night (¥0.3m). Pre-orders are extra upside.
-- Revenue and price
-- ¥50,000
-- per store per month (¥600k a year). Benchmark ¥40–80k; ForecastLab charges ¥60k. Year one: the Next Table contract, up to ¥15m. From year 3: a 15% take rate on marketplace orders (MottaiNow takes 35%).
-- **Willingness to pay:** stores already pay ¥40–80k a month for forecasting software (Exh. 8), and each store gets back about 4× our fee. **Price test:** after the pilot, the first outside chains get ¥40k or ¥60k; we keep the price where value stays at least 3×. **Growth:** more stores → more categories (in-store bakery: ¥553m shrink, Exh. 7) → more revenue streams (supplier forecasts in year 2, marketplace in year 3).
-- Our assumptions, per store a year: 20% less deli food binned (¥8.8m at cost), 15% fewer markdowns (¥15.1m) counted at half, the same cut in disposal fees, 25% lost to cannibalisation, staff at ¥1,400 an hour, 15% take rate from year 3, before 3.2–3.6% payment fees. Benchmarks: Case 02, Exh. 8.
-
-> **Speaker notes:** About 25 seconds. One price, easy to understand: ¥50k per store per month. The store gets back about ¥2.6m a year, about four times what it pays, even after we subtract the full-price sales it loses. Later, the marketplace adds a second revenue stream.
-
-### Slide 5: Cook the right amount. Price what’s left.
+### Slide 4: Cook the right amount. Price what’s left.
 
 - Product
 - **Users:** the deli chief and deli worker (tablet), shoppers (QR pre-order page, no app), the store manager and head office (dashboard)
@@ -98,26 +84,11 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - One-tap weigh of what’s binned and when items sold out. The dashboard compares with control stores; tomorrow’s plan improves.
 - **Commercial value:** every store plans like its experienced chiefs (3.2% disposal, not 6.3%) and clears the rest in one tap, in 30 minutes a day or less.
 
-> **Speaker notes:** About 30 seconds. Four beats, and the first one matters most: planning. How the number is made: average of the last 4 same weekdays, times weather and events, plus pre-orders. Example: 50 karaage on recent Saturdays, rain forecast (×0.85) gives 42, plus 3 pre-orders gives 45; the chief can change it. Food that only sold at half price counts as overcooking, not demand. Bonus if asked: because the plan is set the evening before, ingredient orders can follow it too; we don’t count that saving. Food not cooked can’t be wasted, and this happens in the calm of the evening with the chief, not with one tired worker at 8 p.m., which is why the 2023 device failed. Pre-orders add demand we know for sure. Prices only handle what’s left, and never above the normal price, which matters while food prices are rising. This is what we build tomorrow.
+> **Speaker notes:** About 30 seconds. “Here is our fix for those stores.” Four beats, and the first one matters most: planning. How the number is made: average of the last 4 same weekdays, times weather and events, plus pre-orders. Example: 50 karaage on recent Saturdays, rain forecast (×0.85) gives 42, plus 3 pre-orders gives 45; the chief can change it. Food that only sold at half price counts as overcooking, not demand. Bonus if asked: because the plan is set the evening before, ingredient orders can follow it too; we don’t count that saving. Food not cooked can’t be wasted, and this happens in the calm of the evening with the chief, not with one tired worker at 8 p.m., which is why the 2023 device failed. Pre-orders add demand we know for sure. Prices only handle what’s left, and never above the normal price, which matters while food prices are rising. This is what we build tomorrow.
 
-### Slide 6: Before the waste, not after it
+### Slide 5: 5 stores, 12 weeks: ≈¥2.7m more profit
 
-- Commercial strategy
-- **Go to market:** Next Table pilot → Yamabuki contract → other regional chains (year 2) → marketplace with convenience stores, delivery through partners (year 3). Partners: label-printer and POS vendors, suppliers such as Naniwa Shokuhin.
-- **Flywheel (data):** more stores → more cooking and waste data → better plans → bigger savings → more stores, at a lower CAC. **First push:** we onboard the 5 pilot stores by hand; the tablet helps one store on day one, before any marketplace.
-
-| Alternative | What it does | Gap we fill |
-|---|---|---|
-| Hand stickers (today) | 50–70 minutes a night, by gut | Data-led, 30 minutes or less |
-| Hoshino in-house AI | 60 stores; not for sale to rivals | Sold to every regional chain |
-| ForecastLab, ¥60k per store | Strong on packaged goods; long setup | Deli and fresh; pre-orders give real demand |
-| MottaiNow app, 35% commission | Sells leftovers after the fact, under a separate brand | Acts before cooking; sales stay in the store’s own brand |
-
-> **Speaker notes:** About 20 seconds. Rescue apps act after the waste exists. We act before cooking, with pre-orders, and price what’s left inside the store’s own brand. We grow from one proven chain to the next, then open the marketplace.
-
-### Slide 7: 5 stores, 12 weeks, 30 minutes a day or less
-
-- Next Table pilot
+- Proof in the 5 stores
 - 5 stores, 12 weeks: ≈¥10.1m of deli food binned (at cost), ≈¥17.4m of markdowns
 - Bin 20% less: ¥2.0m, plus ¥0.3m burning fees
 - Markdowns −15%, half counted: ¥1.3m
@@ -134,7 +105,39 @@ Copied from the live deck so teammates and any Claude can read it without openin
 | Stores still using it each week | 3 of 12 (2023 device) | 5 of 5 |
 | Deli sales from pre-orders | 0% (none today) | 2% |
 
-> **Speaker notes:** About 25 seconds. This is the case requirement: within Next Table’s limits, KPIs against the case baselines, and a net value that already subtracts lost full-price sales. Be ready for the margin question: most of the value is food we no longer cook and throw away, not smaller discounts. Control stores answer the CFO’s ¥398 bento question with data, and the weekly-use KPI answers the 2023 failure.
+> **Speaker notes:** About 25 seconds. “Now the proof in the 5 stores.” This is the case requirement: within Next Table’s limits, KPIs against the case baselines, and a net value that already subtracts lost full-price sales. Be ready for the margin question: most of the value is food we no longer cook and throw away, not smaller discounts. Control stores answer the CFO’s ¥398 bento question with data, and the weekly-use KPI answers the 2023 failure.
+
+### Slide 6: A monthly fee per store that pays back about 4×
+
+- Business model
+- Concept
+- Deli software for supermarkets. It plans how much to cook from sales, weather, events and pre-orders, then prices what’s left, between the normal price and 50% off.
+- **Model type:** Replace (AI instead of gut and spreadsheets) × Subscription. Stores get dynamic pricing; two-sided platform from year 3.
+- Value to a store
+- ≈¥2.6m a year
+- Less food binned and fewer markdowns, after lost full-price sales (¥2.4m), plus 30 staff minutes saved a night (¥0.3m). Pre-orders are extra upside.
+- Revenue and price
+- ¥50,000
+- per store per month (¥600k a year). Benchmark ¥40–80k; ForecastLab charges ¥60k. Year one: the Next Table contract, up to ¥15m. From year 3: a 15% take rate on marketplace orders (MottaiNow takes 35%).
+- **Willingness to pay:** stores already pay ¥40–80k a month for forecasting software (Exh. 8), and each store gets back about 4× our fee. **Price test:** after the pilot, the first outside chains get ¥40k or ¥60k; we keep the price where value stays at least 3×. **Growth:** more stores → more categories (in-store bakery: ¥553m shrink, Exh. 7) → more revenue streams (supplier forecasts in year 2, marketplace in year 3).
+- Our assumptions, per store a year: 20% less deli food binned (¥8.8m at cost), 15% fewer markdowns (¥15.1m) counted at half, the same cut in disposal fees, 25% lost to cannibalisation, staff at ¥1,400 an hour, 15% take rate from year 3, before 3.2–3.6% payment fees. Benchmarks: Case 02, Exh. 8.
+
+> **Speaker notes:** About 25 seconds. “That value is why stores pay us.” One price, easy to understand: ¥50k per store per month. The store gets back about ¥2.6m a year, about four times what it pays, even after we subtract the full-price sales it loses. Later, the marketplace adds a second revenue stream.
+
+### Slide 7: Before the waste, not after it
+
+- Commercial strategy
+- **Go to market:** Next Table pilot → Yamabuki contract → other regional chains (year 2) → marketplace with convenience stores, delivery through partners (year 3). Partners: label-printer and POS vendors, suppliers such as Naniwa Shokuhin.
+- **Flywheel (data):** more stores → more cooking and waste data → better plans → bigger savings → more stores, at a lower CAC. **First push:** we onboard the 5 pilot stores by hand; the tablet helps one store on day one, before any marketplace.
+
+| Alternative | What it does | Gap we fill |
+|---|---|---|
+| Hand stickers (today) | 50–70 minutes a night, by gut | Data-led, 30 minutes or less |
+| Hoshino in-house AI | 60 stores; not for sale to rivals | Sold to every regional chain |
+| ForecastLab, ¥60k per store | Strong on packaged goods; long setup | Deli and fresh; pre-orders give real demand |
+| MottaiNow app, 35% commission | Sells leftovers after the fact, under a separate brand | Acts before cooking; sales stay in the store’s own brand |
+
+> **Speaker notes:** About 20 seconds. Rescue apps act after the waste exists. We act before cooking, with pre-orders, and price what’s left inside the store’s own brand. We grow from one proven chain to the next, then open the marketplace.
 
 ### Slide 8: Break-even at about 110 stores, in year 2
 

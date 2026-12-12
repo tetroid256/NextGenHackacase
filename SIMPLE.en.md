@@ -105,7 +105,7 @@ One file so everyone on the team knows what we're doing, what we're proposing, w
 | Shoppers | QR code → web page | Reserve tomorrow's bento at the normal price |
 | Store manager / head office | Dashboard | See waste and savings, compared with control stores |
 
-### 4.2 Four steps (slide 5)
+### 4.2 Four steps (slide 4)
 1. **Evening · plan:** suggests tomorrow's number per item. The chief decides; one tap records why if they change it.
 2. **By 2 p.m. · pre-order:** shoppers reserve tomorrow's bento by QR at the normal price. It goes into tonight's plan.
 3. **6–9 p.m. · price what's left:** suggests discounts from what's left, sales pace and today's weather. Never above the normal price or below 50% off; no discount when little is left.
@@ -186,7 +186,7 @@ That spreads experienced chiefs' judgement (3.2%) to other stores (6.3%). **Othe
 | Stores still using it each week | 3 of 12 (2023 device) | 5 of 5 |
 | Deli sales from pre-orders | 0% | 2% |
 
-### Pilot value (slide 7)
+### Pilot value (slide 5)
 1. In 5 stores over 12 weeks: about ¥10.1m of deli food binned (at cost), about ¥17.4m of markdowns
 2. Bin 20% less: about ¥2.0m, plus about ¥0.3m in disposal fees
 3. Markdowns −15%, counted at half: about ¥1.3m
@@ -209,7 +209,7 @@ Grow to 25 stores **only if waste falls 15% or more and all 5 stores still use i
 - **3 growth paths:** more stores → more categories (in-store bakery: ¥553m of markdowns + waste, Exh. 7) → more revenue streams (year 2: demand forecasts for suppliers; year 3: marketplace).
 - **Workshop 2's 17 types:** **Replace (gut → AI) × Subscription (B-1)**. Stores use Dynamic pricing (B-9). Selling your capability (A-5) in year 2; Two-sided platform (A-2) in year 3. Comparison: `docs/ideas/business-model-types.md`
 
-### How we get ≈ ¥2.6m per store a year (slide 4)
+### How we get ≈ ¥2.6m per store a year (slide 6)
 1. Food binned, at cost: ¥745m ÷ 85 stores ≈ ¥8.8m → **−20% ≈ ¥1.75m**
 2. Markdowns: ¥1,280m ÷ 85 ≈ ¥15.1m → −15% ≈ ¥2.26m → **counted at half ≈ ¥1.13m**
 3. Lower disposal fees: **≈ ¥0.28m**
@@ -341,17 +341,19 @@ Only 3 kinds: **📄 case PDF (official)** · **🎓 workshops** · **🧮 our a
 
 ## 11. Slide by slide: what each one says
 
-The slides are detailed because judges read the PDF afterwards. **You only need to say the one line.** Total time is about 3:05 → cut 5 seconds each from slides 2 and 5 to get under 3:00.
+The slides are detailed because judges read the PDF afterwards. **You only need to say the one line.** Total time is about 3:05 → cut 5 seconds each from slides 2 and 4 to get under 3:00.
+
+**The story:** Yamabuki lends us 5 stores → what those stores lose today (2) → why (3) → our solution (4) → proof and numbers in the 5 stores (5) → how it becomes a business (6–8) → the plan (9).
 
 | Page | Title | One line (what to say) | Sec |
 |---|---|---|---|
-| 1 | FreshFlow | "We're Team FreshFlow. We help the deli cook the right amount and price what's left." | 10 |
-| 2 | Problem | "Delis cook by guesswork and discount by gut feel. That costs ¥2bn a year, more than twice the company's profit. Experienced chiefs waste half as much." | 20 |
-| 3 | Root cause & market | "The cause is a loop: cook too much → leftovers → bin → half-price sell-outs look like demand → cook too much again. 22,000 supermarkets in Japan have it." | 15 |
-| 4 | Business model | "¥50k per store a month. The store saves about ¥2.6m a year, about 4×." | 25 |
-| 5 | Product | "The tablet suggests tomorrow's numbers and the chief decides. One tap records why they changed it. Leftovers get a suggested discount." | 25 |
-| 6 | Strategy | "Others sell leftovers after the fact. We act before cooking. The more data, the smarter it gets." | 20 |
-| 7 | Pilot | "5 stores, 12 weeks, 30 minutes or less. Worth about ¥2.7m, about ¥200m a year at 85 stores. Measured with control stores." | 25 |
+| 1 | FreshFlow | "We're Team FreshFlow, a startup. Through Next Table, Yamabuki lends us 5 stores. We make them more profitable." | 10 |
+| 2 | Problem | "Delis cook by guesswork and discount by gut feel. That costs ¥2bn a year, about ¥24m per store. Experienced chiefs waste half as much." | 20 |
+| 3 | Root cause & market | "The cause is a loop: cook too much → leftovers → bin → half-price sell-outs look like demand → cook too much again. 22,000 supermarkets in Japan have the same problem." | 15 |
+| 4 | Product (solution) | "Here's our fix for those stores. The tablet suggests tomorrow's numbers and the chief decides. One tap records why they changed it. Leftovers get a suggested discount." | 25 |
+| 5 | Proof in the 5 stores | "In 5 stores over 12 weeks: about ¥2.7m more profit vs control stores, about ¥200m a year at 85 stores. KPIs are measured against today's numbers." | 25 |
+| 6 | Business model | "That value is why stores pay us ¥50k a month. They save about ¥2.6m a year, about 4×." | 25 |
+| 7 | Strategy | "Others sell leftovers after the fact. We act before cooking. After Yamabuki, other supermarkets." | 20 |
 | 8 | Finance | "Profitable in year 2 at about 110 stores. Still works with half the stores." | 20 |
 | 9 | Implementation | "Test → all Yamabuki stores → other supermarkets. Tomorrow we build the chief's screen and a simulator." | 15 |
 
@@ -362,9 +364,9 @@ The slides are detailed because judges read the PDF afterwards. **You only need 
 | Criterion | 5 points means (short) | Our answer |
 |---|---|---|
 | 01 Problem & market | Market size from case evidence; why this segment is underserved | ¥2bn, 3.2% vs 6.3%, ~2,900 stores ≈ ¥13bn, big-chain tools don't fit regional chains (pages 2–3) |
-| 02 Product & user value | Functions work together; value for both user and payer | Plan → pre-order → price → learn. ≤30 min for the chief, ¥2.6m per store for the company (page 5) |
-| 03 Business model & pricing | Evidence of willingness to pay; tests a pricing assumption | ¥50k, market ¥40–80k, ≈4×. Test ¥40k vs ¥60k (page 4) |
-| 04 Commercial strategy | Acquisition, delivery, expansion from case evidence, incl. partners | Next Table → 85 Yamabuki stores → other chains; delivery by partners (page 6) |
+| 02 Product & user value | Functions work together; value for both user and payer | Plan → pre-order → price → learn. ≤30 min for the chief, ¥2.6m per store for the company (page 4) |
+| 03 Business model & pricing | Evidence of willingness to pay; tests a pricing assumption | ¥50k, market ¥40–80k, ≈4×. Test ¥40k vs ¥60k (page 6) |
+| 04 Commercial strategy | Acquisition, delivery, expansion from case evidence, incl. partners | Next Table → 85 Yamabuki stores → other chains; delivery by partners (page 7) |
 | 05 Financial viability | Numbers reconcile; how a key assumption affects viability | Break-even 110 stores, 7.5×, OK with half the stores or full CAC (page 8) |
 | 06 Implementation & impact | Milestones, risk fixes, KPIs that guide decisions | How we measure + go/no-go rule (page 9) |
 
@@ -401,7 +403,7 @@ Names FreshFlow / Team FreshFlow · never above the normal price (cap 0%) · 15%
 | # | Problem | How to solve it | Who | By when |
 |---|---|---|---|---|
 | 1 | Who presents which slides isn't decided | 2–3 slides each. Just say the one line from Chapter 11 | Team | Now |
-| 2 | The pitch runs 3:05, slightly long | Cut 5 seconds each from slides 2 and 5. Time one full run | Presenters | Around submission |
+| 2 | The pitch runs 3:05, slightly long | Cut 5 seconds each from slides 2 and 4. Time one full run | Presenters | Around submission |
 | 3 | The slide PDF isn't submitted yet | Reopen the deck → Download → PDF → check all 9 pages for cut-off text → submit on the Google Form | Pick one person | **By 17:15** |
 | 4 | The case PDF is in a public repo (anyone can download it) | Make the repo private (Settings → Danger Zone → Change visibility). Ask the organisers whether public is OK | Repo owner | Today |
 | 5 | Team decisions on the discount formula (4: use it? starting assumptions? options 0/20/30/50%? extra weight per binned unit?) | Read `docs/ideas/markdown-logic.md` and decide. Suggestion: use it in tomorrow's simulator; start the extra weight at 0 | Team | Tonight |
