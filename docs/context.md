@@ -109,7 +109,7 @@ Fictional company and data.
   - prices for what's left, between the normal price and 50% off (never above the normal price)
   - one-tap weigh of binned food and sell-out times at close
   - batch labels at production
-  - QR pre-orders (no app) with a pickup shelf
+  - QR pre-orders (no app); pre-ordered packs go on the normal shelf (no pickup shelf; a pre-order is data for how much to cook; `docs/ideas/pre-order-pool.md`)
   - pre-orders set cooking amounts
   - simulator and HQ dashboard
   - control stores to measure lost full-price sales
