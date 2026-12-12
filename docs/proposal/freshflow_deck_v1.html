@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshFlow | AI Dynamic Pricing & Pre-order Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Interactive Dynamic Pricing Simulator -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Print optimization for PDF export */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #ffffff; }
+            section { break-inside: avoid; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                <!-- Brand Logo -->
+                <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight text-slate-900">FreshFlow</span>
+                        <span class="hidden sm:inline-block ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" data-i18n="navBadge">Case Proposal</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Section Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#problem" class="hover:text-emerald-600 transition-colors" data-i18n="navProblem">課題構造</a>
+                    <a href="#solution" class="hover:text-emerald-600 transition-colors" data-i18n="navSolution">仕組み</a>
+                    <a href="#simulator" class="hover:text-emerald-600 transition-colors" data-i18n="navSimulator">浮動価格デモ</a>
+                    <a href="#matrix" class="hover:text-emerald-600 transition-colors" data-i18n="navMatrix">競合比較</a>
+                    <a href="#business" class="hover:text-emerald-600 transition-colors" data-i18n="navBusiness">収益モデル</a>
+                    <a href="#roadmap" class="hover:text-emerald-600 transition-colors" data-i18n="navRoadmap">展開計画</a>
+                </nav>
+
+                <!-- Right Controls: Language Toggle & Print -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <!-- Bilingual Toggle Pill -->
+                    <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Switcher">
+                        <button id="btn-ja" onclick="setLanguage('ja')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-emerald-700 shadow-sm">
+                            日本語
+                        </button>
+                        <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 hover:text-slate-800">
+                            EN
+                        </button>
+                    </div>
+
+                    <!-- Print / Save PDF Button -->
+                    <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span data-i18n="btnPrint">PDF保存</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20">
+
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white p-8 sm:p-12 lg:p-16 shadow-xl">
+            <!-- Decorative subtle background blobs -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-4xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wide uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span data-i18n="heroTag">次世代フードテック × サプライチェーン最適化</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-6" data-i18n="heroTitle">
+                    勘と経験の「見切りシール」を終わらせる。<br class="hidden sm:inline">AI浮動価格 × 事前予約 生鮮プラットフォーム
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-3xl" data-i18n="heroSubtitle">
+                    複数のスーパー・コンビニの生鮮食品や弁当をオンラインで横断販売。米国スポーツ観戦のような「AIダイナミックプライシング」と「事前予約」を組み合わせ、消費者の時短・節約、店舗の利益最大化、フードロスと配送負担の削減を同時に実現します。
+                </p>
+
+                <!-- 3 Value Proposition Badges -->
+                <div class="flex flex-wrap gap-3 mb-10">
+                    <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm text-sm font-semibold">
+                        <span class="text-amber-400">⚡</span>
+                        <span data-i18n="badge1">AIダイナミックプライシング</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm text-sm font-semibold">
+                        <span class="text-emerald-400">📦</span>
+                        <span data-i18n="badge2">事前予約による発注・配送最適化</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm text-sm font-semibold">
+                        <span class="text-sky-400">🛍️</span>
+                        <span data-i18n="badge3">レジ待ちゼロ受取 ＆ デリバリー</span>
+                    </div>
+                </div>
+
+                <!-- 4-Stakeholder Quick Impact Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-6 border-t border-white/15">
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs text-emerald-300 font-bold mb-1" data-i18n="heroStake1Title">消費者</div>
+                        <div class="text-xs sm:text-sm text-slate-200" data-i18n="heroStake1Desc">手頃な価格＆レジ待ちゼロ</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs text-emerald-300 font-bold mb-1" data-i18n="heroStake2Title">店舗スタッフ</div>
+                        <div class="text-xs sm:text-sm text-slate-200" data-i18n="heroStake2Desc">値札貼り・廃棄作業を削減</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs text-emerald-300 font-bold mb-1" data-i18n="heroStake3Title">オーナー・スーパー</div>
+                        <div class="text-xs sm:text-sm text-slate-200" data-i18n="heroStake3Desc">廃棄ロス減＆粗利率改善</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs text-emerald-300 font-bold mb-1" data-i18n="heroStake4Title">配送業者・メーカー</div>
+                        <div class="text-xs sm:text-sm text-slate-200" data-i18n="heroStake4Desc">事前需要予測で輸送効率化</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: THE VICIOUS CYCLE (4-STAKEHOLDER PROBLEM DIAGRAM) -->
+        <section id="problem" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200" data-i18n="sec1Tag">Section 01 / Problem Analysis</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3" data-i18n="sec1Title">固定価格 × 手動見切りが生む「4者の負の連鎖」</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl" data-i18n="sec1Desc">メンバー全員の現場観察（付箋ブレスト）から浮かび上がったのは、消費者・店員・オーナー・配送業者の4者が互いにコストと時間を押し付け合う構造的な悪循環です。</p>
+            </div>
+
+            <!-- Visual Vicious Cycle Container -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+                <!-- Center Core Cause Banner -->
+                <div class="max-w-xl mx-auto mb-8 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+                    <div class="text-xs font-bold text-rose-600 uppercase tracking-wider mb-1" data-i18n="cycleCoreLabel">根本原因 / Root Cause</div>
+                    <div class="text-sm sm:text-base font-extrabold text-rose-900" data-i18n="cycleCoreText">「固定価格販売」＋「需要予測のない勘の発注」＋「夜の属人的な値引き・廃棄」</div>
+                </div>
+
+                <!-- 2x2 Interconnected Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+                    <!-- Card 1: Consumers -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition-colors relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xl">🛒</div>
+                                <div>
+                                    <span class="text-xs font-bold text-amber-600">01</span>
+                                    <h3 class="font-bold text-lg text-slate-900" data-i18n="p1Title">消費者（Consumers）</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100/70 text-amber-800" data-i18n="p1Badge">購買機会の損失</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p1Item1">昼間は生鮮食品・弁当が高くて手が届かない</span></li>
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p1Item2">夜の割引時間帯は売り切れや時間切れで買えない</span></li>
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p1Item3">忙しい時間帯のレジ待ちがストレス（Fast buyしたい）</span></li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+                            <span>➔</span>
+                            <span data-i18n="p1Arrow">昼間に売れ残りが発生し、夜の店舗作業と廃棄へ直結</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Store Staff -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition-colors relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-xl">🏪</div>
+                                <div>
+                                    <span class="text-xs font-bold text-orange-600">02</span>
+                                    <h3 class="font-bold text-lg text-slate-900" data-i18n="p2Title">店舗スタッフ（Store Staff）</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-orange-100/70 text-orange-800" data-i18n="p2Badge">現場オペレーション過負荷</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p2Item1">朝の弁当陳列に時間がかかり、その間にレジ行列が伸びる</span></li>
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p2Item2">夜間の値引きシール貼りや「廃棄ボックス」への移動に多大な労力</span></li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+                            <span>➔</span>
+                            <span data-i18n="p2Arrow">人件費増・サービス低下を招き、店舗の収益性を悪化</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Shop Owners / Supermarkets -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition-colors relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xl">📉</div>
+                                <div>
+                                    <span class="text-xs font-bold text-rose-600">03</span>
+                                    <h3 class="font-bold text-lg text-slate-900" data-i18n="p3Title">オーナー・スーパー（Owners）</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-100/70 text-rose-800" data-i18n="p3Badge">減益 ＆ 大量廃棄</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p3Item1">鮮度切れによる大量の食品廃棄（Dumping）が日常化</span></li>
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p3Item2">廃棄コストと人件費が粗利を圧迫し、利益が減少</span></li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+                            <span>➔</span>
+                            <span data-i18n="p3Arrow">欠品を恐れた過剰発注が続き、物流・配送網を圧迫</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Distributors -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition-colors relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xl">🚚</div>
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-600">04</span>
+                                    <h3 class="font-bold text-lg text-slate-900" data-i18n="p4Title">配送業者（Distributors）</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-100/70 text-indigo-800" data-i18n="p4Badge">物流負担の増大</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p4Item1">弁当の取り扱い量が増えるほど、店舗間の輸送・配送回数が増加</span></li>
+                            <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span data-i18n="p4Item2">需要が読めないため、多頻度・非効率な配送ルートを強いられる</span></li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+                            <span>➔</span>
+                            <span data-i18n="p4Arrow">物流コスト増が商品価格に転嫁され、昼間の高価格化へ逆流</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SOLUTION ARCHITECTURE DIAGRAM -->
+        <section id="solution" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200" data-i18n="sec2Tag">Section 02 / Solution Architecture</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3" data-i18n="sec2Title">FreshFlow エコシステム全体像</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl" data-i18n="sec2Desc">5つのリアルタイム変数から最適価格を算出する「AI浮動価格エンジン」と「事前予約」を中核に、消費者への販売と上流の生産・物流をデータで繋ぎます。</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-center">
+                    
+                    <!-- LEFT COLUMN: INPUTS -->
+                    <div class="lg:col-span-3 space-y-3">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                            <span data-i18n="archInputHeader">1. AI価格決定インプット</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200 flex items-center gap-3">
+                            <span class="text-lg">⏱️</span>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900" data-i18n="in1Title">日持ち・残り時間</div>
+                                <div class="text-xs text-slate-600" data-i18n="in1Desc">消費期限までのカウントダウン</div>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200 flex items-center gap-3">
+                            <span class="text-lg">📊</span>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900" data-i18n="in2Title">当日のリアルタイム需要</div>
+                                <div class="text-xs text-slate-600" data-i18n="in2Desc">時間帯別の閲覧・注文・在庫数</div>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200 flex items-center gap-3">
+                            <span class="text-lg">👤</span>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900" data-i18n="in3Title">ユーザーの購買パターン</div>
+                                <div class="text-xs text-slate-600" data-i18n="in3Desc">アプリ内の普段の購入履歴・嗜好</div>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200 flex items-center gap-3">
+                            <span class="text-lg">🌦️</span>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900" data-i18n="in4Title">天候・物価指数</div>
+                                <div class="text-xs text-slate-600" data-i18n="in4Desc">雨天による来客減や周辺相場</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ARROW 1 -->
+                    <div class="lg:col-span-1 flex justify-center">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-emerald-600 font-bold rotate-90 lg:rotate-0">
+                            ➔
+                        </div>
+                    </div>
+
+                    <!-- CENTER COLUMN: CORE PLATFORM -->
+                    <div class="lg:col-span-3 p-6 rounded-3xl bg-gradient-to-b from-emerald-600 to-teal-700 text-white shadow-lg border border-emerald-500">
+                        <div class="text-center mb-5">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wider uppercase mb-2">Core Engine</span>
+                            <h3 class="text-xl font-extrabold">FreshFlow Platform</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20">
+                                <div class="font-bold text-sm mb-1" data-i18n="core1Title">⚡ AI浮動価格エンジン</div>
+                                <div class="text-xs text-emerald-50" data-i18n="core1Desc">粗利最大化と廃棄ゼロの最適バランス価格を自動算出</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20">
+                                <div class="font-bold text-sm mb-1" data-i18n="core2Title">🏪 複数店舗マーケット</div>
+                                <div class="text-xs text-emerald-50" data-i18n="core2Desc">スーパー・コンビニの生鮮・弁当を横断表示</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20">
+                                <div class="font-bold text-sm mb-1" data-i18n="core3Title">📅 事前予約エンジン</div>
+                                <div class="text-xs text-emerald-50" data-i18n="core3Desc">前日・当日朝の予約で需要を事前確定</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ARROW 2 -->
+                    <div class="lg:col-span-1 flex justify-center">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-emerald-600 font-bold rotate-90 lg:rotate-0">
+                            ➔
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: OUTPUTS -->
+                    <div class="lg:col-span-3 space-y-3">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span data-i18n="archOutputHeader">3. 価値提供と上流フィードバック</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <div class="font-bold text-sm text-emerald-900 mb-1" data-i18n="out1Title">🛍️ 店舗受取 ＆ デリバリー</div>
+                            <div class="text-xs text-slate-600" data-i18n="out1Desc">事前決済でレジ待ちゼロ受取（Click & Collect）またはUber型即時配達</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                            <div class="font-bold text-sm text-amber-900 mb-1" data-i18n="out2Title">🏭 上流への需要予測連携</div>
+                            <div class="text-xs text-slate-600" data-i18n="out2Desc">予約データからメーカー製造量・配送回数を最適化し過剰供給を防止</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                            <div class="font-bold text-sm text-indigo-900 mb-1" data-i18n="out3Title">🌐 オンライン販路の拡大</div>
+                            <div class="text-xs text-slate-600" data-i18n="out3Desc">来店できない層にも商品をリーチさせ、鮮度切れ前に売り切る</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE DYNAMIC PRICING SIMULATOR -->
+        <section id="simulator" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200" data-i18n="sec3Tag">Section 03 / Interactive Simulator</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3" data-i18n="sec3Title">AI浮動価格（ダイナミックプライシング）シミュレーター</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl" data-i18n="sec3Desc">天候や残在庫の条件を切り替えて、従来の「固定価格＋夜半額」と「FreshFlowのAI浮動価格」の価格推移の違いを体感できます。</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <!-- Controls Row -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <!-- Weather Control -->
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase" data-i18n="simWeatherLabel">天候:</span>
+                            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                                <button id="sim-sunny" onclick="updateScenario('weather', 'sunny')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-amber-600 shadow-sm transition-all" data-i18n="simSunny">☀️ 晴れ</button>
+                                <button id="sim-rainy" onclick="updateScenario('weather', 'rainy')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800 transition-all" data-i18n="simRainy">🌧️ 雨（来客減）</button>
+                            </div>
+                        </div>
+
+                        <!-- Stock Control -->
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase" data-i18n="simStockLabel">残在庫:</span>
+                            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                                <button id="sim-low" onclick="updateScenario('stock', 'low')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-emerald-700 shadow-sm transition-all" data-i18n="simStockLow">📦 通常〜少</button>
+                                <button id="sim-high" onclick="updateScenario('stock', 'high')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800 transition-all" data-i18n="simStockHigh">📦📦 余剰多め</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-400 italic" data-i18n="simNote">※ 弁当（定価 ¥600）を想定したシミュレーションモデル</div>
+                </div>
+
+                <!-- Chart & Live KPI Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Chart Canvas Container -->
+                    <div class="lg:col-span-8">
+                        <div class="relative w-full h-72 sm:h-80">
+                            <canvas id="pricingChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Live KPI Cards -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <div class="text-xs font-bold text-emerald-700 mb-1" data-i18n="kpi1Label">推定売り切り率（フードロス防止）</div>
+                            <div class="flex items-baseline gap-2">
+                                <span id="kpi-sellthrough" class="text-3xl font-extrabold text-emerald-900">96%</span>
+                                <span class="text-xs font-semibold text-emerald-700" data-i18n="kpi1Sub">従来比 +21pt</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                            <div class="text-xs font-bold text-sky-700 mb-1" data-i18n="kpi2Label">平均販売単価（粗利防衛）</div>
+                            <div class="flex items-baseline gap-2">
+                                <span id="kpi-avgprice" class="text-3xl font-extrabold text-sky-900">¥545</span>
+                                <span class="text-xs font-semibold text-sky-700" data-i18n="kpi2Sub">急激な半額処分を回避</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold text-slate-600 mb-1" data-i18n="kpi3Label">AIの価格戦略ロジック</div>
+                            <p id="kpi-insight" class="text-xs text-slate-700 leading-relaxed" data-i18n="insightSunnyLow">
+                                晴天かつ在庫適正のため、ランチピーク（12時）は定価付近を維持。15時以降に緩やかに値下げし、夜20時の半額シールを待たずに完売を目指します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: COMPETITIVE DIFFERENTIATION MATRIX -->
+        <section id="matrix" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200" data-i18n="sec4Tag">Section 04 / Competitive Advantage</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3" data-i18n="sec4Title">既存手法・フードレスキューアプリとの決定的な違い</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl" data-i18n="sec4Desc">既存サービスは「売れ残った後の事後救済」に留まりますが、FreshFlowは「売れる前の価格最適化」と「上流の発注・物流最適化」まで踏み込みます。</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs sm:text-sm">
+                                <th class="p-4 sm:p-5 font-bold text-slate-600 w-1/4" data-i18n="matCol1">比較項目</th>
+                                <th class="p-4 sm:p-5 font-bold text-slate-600 w-1/4" data-i18n="matCol2">従来の店舗見切り販売</th>
+                                <th class="p-4 sm:p-5 font-bold text-slate-600 w-1/4" data-i18n="matCol3">既存フードレスキュー<br><span class="text-xs font-normal text-slate-400">(TABETE / Too Good To Go等)</span></th>
+                                <th class="p-4 sm:p-5 font-extrabold text-emerald-800 bg-emerald-50/80 border-l-2 border-emerald-400 w-1/4">FreshFlow</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                            <tr>
+                                <td class="p-4 sm:p-5 font-bold text-slate-900" data-i18n="matR1C1">価格設定アプローチ</td>
+                                <td class="p-4 sm:p-5 text-slate-600" data-i18n="matR1C2">固定価格＋夜の勘による半額シール</td>
+                                <td class="p-4 sm:p-5 text-slate-600" data-i18n="matR1C3">売れ残り発生後の事後ディスカウント</td>
+                                <td class="p-4 sm:p-5 font-bold text-emerald-900 bg-emerald-50/40 border-l-2 border-emerald-400" data-i18n="matR1C4">◎ 昼間からAIがリアルタイム浮動価格</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 sm:p-5 font-bold text-slate-900" data-i18n="matR2C1">事前予約 ＆ 上流最適化</td>
+                                <td class="p-4 sm:p-5 text-slate-600" data-i18n="matR2C2">✕ なし（過剰発注・多頻度配送）</td>
+                                <td class="p-4 sm:p-5 text-slate-600" data-i18n="matR2C3">△ 当日余剰分のみ（発注改善なし）</td>
+                                <td class="p-4 sm:p-5 font-bold text-emerald-900 bg-emerald-50/40 border-l-2 border-emerald-400" data-i18n="matR2C4">◎ 事前予約データで製造・配送量を適正化</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 sm:p-5 font-bold text-slate-900" data-i18n="matR3C1">店舗スタッフの作業負荷</td>
+                                <td class="p-4 sm:p-5 text-slate-600" data-i18n="matR3C2">✕ 朝の陳列・夜のシール貼り＆廃棄が重い</td>
+                                <td class="p-4 sm:p-5 text-slate-600" data-i18n="matR3C3">△ 出品登録の手間が都度発生</td>
+                                <td class="p-4 sm:p-5 font-bold text-emerald-900 bg-emerald-50/40 border-l-2 border-emerald-400" data-i18n="matR3C4">◎ 価格自動更新＆事前決済でレジ・廃棄減</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 sm:p-5 font-bold text-slate-900" data-i18n="matR4C1">消費者の利便性</td>
+                                <td class="p-4 sm:p-5 text-slate-600" data-i18n="matR4C2">✕ 昼は高い・夜は品切れ・レジ待ち</td>
+                                <td class="p-4 sm:p-5 text-slate-600" data-i18n="matR4C3">△ 店舗受取のみ・商品を選べない場合も</td>
+                                <td class="p-4 sm:p-5 font-bold text-emerald-900 bg-emerald-50/40 border-l-2 border-emerald-400" data-i18n="matR4C4">◎ 複数店舗横断・並ばず受取＆配達選択</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: BUSINESS MODEL & VALUE FLOW -->
+        <section id="business" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200" data-i18n="sec5Tag">Section 05 / Business Model</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3" data-i18n="sec5Title">三方よしの収益モデル ＆ バリューフロー</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl" data-i18n="sec5Desc">取引手数料（B2C）と需要予測・価格最適化ダッシュボード（B2B SaaS）のハイブリッド収益構造で、持続的なスケールを実現します。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Revenue Stream 1 -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-4">💳</div>
+                        <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider" data-i18n="rev1Tag">Revenue Stream 01</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1 mb-2" data-i18n="rev1Title">プラットフォーム取引手数料</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="rev1Desc">オンラインで成立した生鮮・弁当の売上に対して、店舗側から一定の手数料（Take Rate：8〜15%想定）を受領。廃棄予定だった在庫の収益化が原資となります。</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-500 flex items-center justify-between">
+                        <span data-i18n="rev1From">支払元: スーパー・コンビニ</span>
+                        <span class="text-emerald-600">Take Rate</span>
+                    </div>
+                </div>
+
+                <!-- Revenue Stream 2 -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-4">📈</div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="rev2Tag">Revenue Stream 02</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1 mb-2" data-i18n="rev2Title">B2B SaaS（需要予測・価格AI）</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="rev2Desc">チェーン本部・メーカー・配送業者向けに、事前予約データと購買パターンに基づく「最適発注量・製造量・配送ルート」の分析ダッシュボードを月額提供します。</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-500 flex items-center justify-between">
+                        <span data-i18n="rev2From">支払元: 小売本部・メーカー</span>
+                        <span class="text-indigo-600">Monthly SaaS</span>
+                    </div>
+                </div>
+
+                <!-- Revenue Stream 3 -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">🛵</div>
+                        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider" data-i18n="rev3Tag">Revenue Stream 03</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1 mb-2" data-i18n="rev3Title">デリバリー手数料（選択制）</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="rev3Desc">店舗受け取り（Click & Collect）は送料無料で集客の柱とし、Uber型の即時配達を希望するユーザーから配送フィーを徴収します（複数店舗同梱で効率化）。</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-500 flex items-center justify-between">
+                        <span data-i18n="rev3From">支払元: 配達利用ユーザー</span>
+                        <span class="text-amber-600">Delivery Fee</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: PHASED GO-TO-MARKET ROADMAP -->
+        <section id="roadmap" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 bg-slate-200/70 px-3 py-1 rounded-full" data-i18n="sec6Tag">Section 06 / Execution Roadmap</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3" data-i18n="sec6Title">現実的な3段階ロールアウト計画</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl" data-i18n="sec6Desc">初期のPOS改修コストや配送赤字を避けるため、「都市部の店舗受取」からスモールスタートし、データ蓄積とともに上流へ拡張します。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Phase 1 -->
+                <div class="bg-white rounded-3xl border-t-4 border-emerald-500 border-x border-b border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Phase 1 (Month 1–6)</span>
+                        <span class="text-xs font-semibold text-slate-400" data-i18n="ph1Focus">検証・MVP</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-3" data-i18n="ph1Title">都市部オフィス・大学周辺で「店舗受取」開始</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span data-i18n="ph1Item1">POS連携不要の簡易タブレット在庫入力で導入障壁を最小化</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span data-i18n="ph1Item2">配送コストのかからない「レジ待ちゼロ受取」に集中</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span data-i18n="ph1Item3">昼の弁当・夜の総菜で浮動価格の効果を実証</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="bg-white rounded-3xl border-t-4 border-teal-500 border-x border-b border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">Phase 2 (Month 7–15)</span>
+                        <span class="text-xs font-semibold text-slate-400" data-i18n="ph2Focus">AI高度化・拡張</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-3" data-i18n="ph2Title">AI価格モデルの精緻化 ＆ デリバリー統合</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">✓</span><span data-i18n="ph2Item1">蓄積した購買パターン・天候データでAI価格精度を向上</span></li>
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">✓</span><span data-i18n="ph2Item2">事前予約（プレオーダー）機能とUber型デリバリー網を接続</span></li>
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">✓</span><span data-i18n="ph2Item3">複数スーパー・コンビニの横断まとめ買いに対応</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="bg-white rounded-3xl border-t-4 border-indigo-500 border-x border-b border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">Phase 3 (Month 16+)</span>
+                        <span class="text-xs font-semibold text-slate-400" data-i18n="ph3Focus">インフラ化</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-3" data-i18n="ph3Title">上流メーカー・物流API連携 ＆ 電子棚札化</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">✓</span><span data-i18n="ph3Item1">POS・電子棚札（ESL）とAPI連携し店舗の値札作業を完全自動化</span></li>
+                        <li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">✓</span><span data-i18n="ph3Item2">メーカー・配送業者へ需要予測APIを提供し製造・輸送ロスを削減</span></li>
+                        <li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">✓</span><span data-i18n="ph3Item3">生鮮サプライチェーン全体の標準プラットフォームへ</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="font-semibold text-slate-700">FreshFlow — Case Competition Proposal Deck</div>
+            <div data-i18n="footerNote">※ 本資料のシミュレーション数値は概念実証（PoC）のためのモデル試算です。</div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic: Bilingual Dictionary & Dynamic Pricing Chart -->
+    <script>
+        // 1. Bilingual Translations Dictionary (JA / EN)
+        const translations = {
+            ja: {
+                navBadge: "Case Proposal",
+                navProblem: "課題構造",
+                navSolution: "仕組み",
+                navSimulator: "浮動価格デモ",
+                navMatrix: "競合比較",
+                navBusiness: "収益モデル",
+                navRoadmap: "展開計画",
+                btnPrint: "PDF保存",
+                heroTag: "次世代フードテック × サプライチェーン最適化",
+                heroTitle: "勘と経験の「見切りシール」を終わらせる。<br class='hidden sm:inline'>AI浮動価格 × 事前予約 生鮮プラットフォーム",
+                heroSubtitle: "複数のスーパー・コンビニの生鮮食品や弁当をオンラインで横断販売。米国スポーツ観戦のような「AIダイナミックプライシング」と「事前予約」を組み合わせ、消費者の時短・節約、店舗の利益最大化、フードロスと配送負担の削減を同時に実現します。",
+                badge1: "AIダイナミックプライシング",
+                badge2: "事前予約による発注・配送最適化",
+                badge3: "レジ待ちゼロ受取 ＆ デリバリー",
+                heroStake1Title: "消費者",
+                heroStake1Desc: "手頃な価格＆レジ待ちゼロ",
+                heroStake2Title: "店舗スタッフ",
+                heroStake2Desc: "値札貼り・廃棄作業を削減",
+                heroStake3Title: "オーナー・スーパー",
+                heroStake3Desc: "廃棄ロス減＆粗利率改善",
+                heroStake4Title: "配送業者・メーカー",
+                heroStake4Desc: "事前需要予測で輸送効率化",
+                sec1Tag: "Section 01 / Problem Analysis",
+                sec1Title: "固定価格 × 手動見切りが生む「4者の負の連鎖」",
+                sec1Desc: "メンバー全員の現場観察（付箋ブレスト）から浮かび上がったのは、消費者・店員・オーナー・配送業者の4者が互いにコストと時間を押し付け合う構造的な悪循環です。",
+                cycleCoreLabel: "根本原因 / Root Cause",
+                cycleCoreText: "「固定価格販売」＋「需要予測のない勘の発注」＋「夜の属人的な値引き・廃棄」",
+                p1Title: "消費者（Consumers）",
+                p1Badge: "購買機会の損失",
+                p1Item1: "昼間は生鮮食品・弁当が高くて手が届かない",
+                p1Item2: "夜の割引時間帯は売り切れや時間切れで買えない",
+                p1Item3: "忙しい時間帯のレジ待ちがストレス（Fast buyしたい）",
+                p1Arrow: "昼間に売れ残りが発生し、夜の店舗作業と廃棄へ直結",
+                p2Title: "店舗スタッフ（Store Staff）",
+                p2Badge: "現場オペレーション過負荷",
+                p2Item1: "朝の弁当陳列に時間がかかり、その間にレジ行列が伸びる",
+                p2Item2: "夜間の値引きシール貼りや「廃棄ボックス」への移動に多大な労力",
+                p2Arrow: "人件費増・サービス低下を招き、店舗の収益性を悪化",
+                p3Title: "オーナー・スーパー（Owners）",
+                p3Badge: "減益 ＆ 大量廃棄",
+                p3Item1: "鮮度切れによる大量の食品廃棄（Dumping）が日常化",
+                p3Item2: "廃棄コストと人件費が粗利を圧迫し、利益が減少",
+                p3Arrow: "欠品を恐れた過剰発注が続き、物流・配送網を圧迫",
+                p4Title: "配送業者（Distributors）",
+                p4Badge: "物流負担の増大",
+                p4Item1: "弁当の取り扱い量が増えるほど、店舗間の輸送・配送回数が増加",
+                p4Item2: "需要が読めないため、多頻度・非効率な配送ルートを強いられる",
+                p4Arrow: "物流コスト増が商品価格に転嫁され、昼間の高価格化へ逆流",
+                sec2Tag: "Section 02 / Solution Architecture",
+                sec2Title: "FreshFlow エコシステム全体像",
+                sec2Desc: "5つのリアルタイム変数から最適価格を算出する「AI浮動価格エンジン」と「事前予約」を中核に、消費者への販売と上流の生産・物流をデータで繋ぎます。",
+                archInputHeader: "1. AI価格決定インプット",
+                in1Title: "日持ち・残り時間",
+                in1Desc: "消費期限までのカウントダウン",
+                in2Title: "当日のリアルタイム需要",
+                in2Desc: "時間帯別の閲覧・注文・在庫数",
+                in3Title: "ユーザーの購買パターン",
+                in3Desc: "アプリ内の普段の購入履歴・嗜好",
+                in4Title: "天候・物価指数",
+                in4Desc: "雨天による来客減や周辺相場",
+                core1Title: "⚡ AI浮動価格エンジン",
+                core1Desc: "粗利最大化と廃棄ゼロの最適バランス価格を自動算出",
+                core2Title: "🏪 複数店舗マーケット",
+                core2Desc: "スーパー・コンビニの生鮮・弁当を横断表示",
+                core3Title: "📅 事前予約エンジン",
+                core3Desc: "前日・当日朝の予約で需要を事前確定",
+                archOutputHeader: "3. 価値提供と上流フィードバック",
+                out1Title: "🛍️ 店舗受取 ＆ デリバリー",
+                out1Desc: "事前決済でレジ待ちゼロ受取（Click & Collect）またはUber型即時配達",
+                out2Title: "🏭 上流への需要予測連携",
+                out2Desc: "予約データからメーカー製造量・配送回数を最適化し過剰供給を防止",
+                out3Title: "🌐 オンライン販路の拡大",
+                out3Desc: "来店できない層にも商品をリーチさせ、鮮度切れ前に売り切る",
+                sec3Tag: "Section 03 / Interactive Simulator",
+                sec3Title: "AI浮動価格（ダイナミックプライシング）シミュレーター",
+                sec3Desc: "天候や残在庫の条件を切り替えて、従来の「固定価格＋夜半額」と「FreshFlowのAI浮動価格」の価格推移の違いを体感できます。",
+                simWeatherLabel: "天候:",
+                simSunny: "☀️ 晴れ",
+                simRainy: "🌧️ 雨（来客減）",
+                simStockLabel: "残在庫:",
+                simStockLow: "📦 通常〜少",
+                simStockHigh: "📦📦 余剰多め",
+                simNote: "※ 弁当（定価 ¥600）を想定したシミュレーションモデル",
+                kpi1Label: "推定売り切り率（フードロス防止）",
+                kpi1Sub: "従来比 +21pt",
+                kpi2Label: "平均販売単価（粗利防衛）",
+                kpi2Sub: "急激な半額処分を回避",
+                kpi3Label: "AIの価格戦略ロジック",
+                sec4Tag: "Section 04 / Competitive Advantage",
+                sec4Title: "既存手法・フードレスキューアプリとの決定的な違い",
+                sec4Desc: "既存サービスは「売れ残った後の事後救済」に留まりますが、FreshFlowは「売れる前の価格最適化」と「上流の発注・物流最適化」まで踏み込みます。",
+                matCol1: "比較項目",
+                matCol2: "従来の店舗見切り販売",
+                matCol3: "既存フードレスキュー<br><span class='text-xs font-normal text-slate-400'>(TABETE / Too Good To Go等)</span>",
+                matR1C1: "価格設定アプローチ",
+                matR1C2: "固定価格＋夜の勘による半額シール",
+                matR1C3: "売れ残り発生後の事後ディスカウント",
+                matR1C4: "◎ 昼間からAIがリアルタイム浮動価格",
+                matR2C1: "事前予約 ＆ 上流最適化",
+                matR2C2: "✕ なし（過剰発注・多頻度配送）",
+                matR2C3: "△ 当日余剰分のみ（発注改善なし）",
+                matR2C4: "◎ 事前予約データで製造・配送量を適正化",
+                matR3C1: "店舗スタッフの作業負荷",
+                matR3C2: "✕ 朝の陳列・夜のシール貼り＆廃棄が重い",
+                matR3C3: "△ 出品登録の手間が都度発生",
+                matR3C4: "◎ 価格自動更新＆事前決済でレジ・廃棄減",
+                matR4C1: "消費者の利便性",
+                matR4C2: "✕ 昼は高い・夜は品切れ・レジ待ち",
+                matR4C3: "△ 店舗受取のみ・商品を選べない場合も",
+                matR4C4: "◎ 複数店舗横断・並ばず受取＆配達選択",
+                sec5Tag: "Section 05 / Business Model",
+                sec5Title: "三方よしの収益モデル ＆ バリューフロー",
+                sec5Desc: "取引手数料（B2C）と需要予測・価格最適化ダッシュボード（B2B SaaS）のハイブリッド収益構造で、持続的なスケールを実現します。",
+                rev1Tag: "Revenue Stream 01",
+                rev1Title: "プラットフォーム取引手数料",
+                rev1Desc: "オンラインで成立した生鮮・弁当の売上に対して、店舗側から一定の手数料（Take Rate：8〜15%想定）を受領。廃棄予定だった在庫の収益化が原資となります。",
+                rev1From: "支払元: スーパー・コンビニ",
+                rev2Tag: "Revenue Stream 02",
+                rev2Title: "B2B SaaS（需要予測・価格AI）",
+                rev2Desc: "チェーン本部・メーカー・配送業者向けに、事前予約データと購買パターンに基づく「最適発注量・製造量・配送ルート」の分析ダッシュボードを月額提供します。",
+                rev2From: "支払元: 小売本部・メーカー",
+                rev3Tag: "Revenue Stream 03",
+                rev3Title: "デリバリー手数料（選択制）",
+                rev3Desc: "店舗受け取り（Click & Collect）は送料無料で集客の柱とし、Uber型の即時配達を希望するユーザーから配送フィーを徴収します（複数店舗同梱で効率化）。",
+                rev3From: "支払元: 配達利用ユーザー",
+                sec6Tag: "Section 06 / Execution Roadmap",
+                sec6Title: "現実的な3段階ロールアウト計画",
+                sec6Desc: "初期のPOS改修コストや配送赤字を避けるため、「都市部の店舗受取」からスモールスタートし、データ蓄積とともに上流へ拡張します。",
+                ph1Focus: "検証・MVP",
+                ph1Title: "都市部オフィス・大学周辺で「店舗受取」開始",
+                ph1Item1: "POS連携不要の簡易タブレット在庫入力で導入障壁を最小化",
+                ph1Item2: "配送コストのかからない「レジ待ちゼロ受取」に集中",
+                ph1Item3: "昼の弁当・夜の総菜で浮動価格の効果を実証",
+                ph2Focus: "AI高度化・拡張",
+                ph2Title: "AI価格モデルの精緻化 ＆ デリバリー統合",
+                ph2Item1: "蓄積した購買パターン・天候データでAI価格精度を向上",
+                ph2Item2: "事前予約（プレオーダー）機能とUber型デリバリー網を接続",
+                ph2Item3: "複数スーパー・コンビニの横断まとめ買いに対応",
+                ph3Focus: "インフラ化",
+                ph3Title: "上流メーカー・物流API連携 ＆ 電子棚札化",
+                ph3Item1: "POS・電子棚札（ESL）とAPI連携し店舗の値札作業を完全自動化",
+                ph3Item2: "メーカー・配送業者へ需要予測APIを提供し製造・輸送ロスを削減",
+                ph3Item3: "生鮮サプライチェーン全体の標準プラットフォームへ",
+                footerNote: "※ 本資料のシミュレーション数値は概念実証（PoC）のためのモデル試算です。",
+                chartTradLabel: "従来モデル（固定価格＋20時一斉半額）",
+                chartAiLabel: "FreshFlow AI浮動価格",
+                chartYAxis: "価格 (円)"
+            },
+            en: {
+                navBadge: "Case Proposal",
+                navProblem: "Problems",
+                navSolution: "Ecosystem",
+                navSimulator: "Pricing Demo",
+                navMatrix: "Comparison",
+                navBusiness: "Business Model",
+                navRoadmap: "Roadmap",
+                btnPrint: "Save PDF",
+                heroTag: "Next-Gen FoodTech × Supply Chain Optimization",
+                heroTitle: "Ending Guesswork Markdowns.<br class='hidden sm:inline'>AI Dynamic Pricing & Pre-order Fresh Platform",
+                heroSubtitle: "An online marketplace aggregating fresh food and bento across supermarkets and convenience stores. Combining U.S. stadium-style AI dynamic pricing with pre-orders to deliver fast, affordable meals for consumers, higher margins for stores, and reduced waste & logistics burdens.",
+                badge1: "AI Dynamic Pricing",
+                badge2: "Pre-order Supply Optimization",
+                badge3: "Queue-Free Pickup & Delivery",
+                heroStake1Title: "Consumers",
+                heroStake1Desc: "Affordable & zero checkout wait",
+                heroStake2Title: "Store Staff",
+                heroStake2Desc: "Less stocking & waste labor",
+                heroStake3Title: "Owners / Retailers",
+                heroStake3Desc: "Less dumping & higher margins",
+                heroStake4Title: "Distributors",
+                heroStake4Desc: "Forecast-driven logistics",
+                sec1Tag: "Section 01 / Problem Analysis",
+                sec1Title: "The 4-Stakeholder Vicious Cycle of Fixed Pricing",
+                sec1Desc: "Insights from our team's brainstorm board reveal a structural negative loop where consumers, store staff, owners, and distributors pass costs and friction onto one another.",
+                cycleCoreLabel: "Root Cause",
+                cycleCoreText: "Fixed Daytime Pricing + Guesswork Ordering + Manual Nighttime Markdowns & Dumping",
+                p1Title: "Consumers",
+                p1Badge: "Lost Buying Opportunity",
+                p1Item1: "Fresh food & bento are too expensive during the daytime",
+                p1Item2: "Unable to buy at night even when discounted (sold out or missed)",
+                p1Item3: "No time to wait in checkout lines (need Fast Buy)",
+                p1Arrow: "Unsold daytime stock leads directly to nighttime labor & waste",
+                p2Title: "Store Staff",
+                p2Badge: "Operational Overload",
+                p2Item1: "Spend too much time arranging bento in the morning while queues grow",
+                p2Item2: "Moving unsold bento to waste boxes at night consumes heavy labor",
+                p2Arrow: "Higher labor costs & slower service erode store profitability",
+                p3Title: "Shop Owners / Supermarkets",
+                p3Badge: "Decreasing Profit & Waste",
+                p3Item1: "Too much food is dumped daily once it loses freshness",
+                p3Item2: "Waste costs and manual markdowns steadily decrease profit",
+                p3Arrow: "Over-ordering to avoid stockouts strains distribution networks",
+                p4Title: "Distributors",
+                p4Badge: "Logistics Burden",
+                p4Item1: "More bento volume forces more frequent transfers between hubs & stores",
+                p4Item2: "Unpredictable demand leads to inefficient, high-frequency delivery routes",
+                p4Arrow: "Higher logistics costs get passed into higher daytime retail prices",
+                sec2Tag: "Section 02 / Solution Architecture",
+                sec2Title: "FreshFlow Ecosystem Architecture",
+                sec2Desc: "Powered by an AI Floating Price Engine using 5 real-time variables and a Pre-order Engine, FreshFlow connects consumer demand directly to upstream production and logistics.",
+                archInputHeader: "1. AI Pricing Inputs",
+                in1Title: "Remaining Shelf Life",
+                in1Desc: "Real-time countdown to expiration",
+                in2Title: "Real-Time Demand",
+                in2Desc: "Hourly views, orders & live stock",
+                in3Title: "User Purchase Patterns",
+                in3Desc: "Historical app behavior & preferences",
+                in4Title: "Weather & Price Index",
+                in4Desc: "Rain foot-traffic drops & local indices",
+                core1Title: "⚡ AI Floating Price Engine",
+                core1Desc: "Balances store profit & food waste reduction dynamically",
+                core2Title: "🏪 Multi-Store Marketplace",
+                core2Desc: "Unified fresh food & bento across stores",
+                core3Title: "📅 Pre-order Engine",
+                core3Desc: "Locks in demand early to guide supply",
+                archOutputHeader: "3. Value Delivery & Feedback",
+                out1Title: "🛍️ Fast Pickup & Delivery",
+                out1Desc: "Queue-free Click & Collect or Uber-style on-demand delivery",
+                out2Title: "🏭 Upstream Demand Forecast",
+                out2Desc: "Optimizes manufacturer production & distributor transfer frequency",
+                out3Title: "🌐 Wider Online Reach",
+                out3Desc: "Exposes fresh items to broader audiences before expiration",
+                sec3Tag: "Section 03 / Interactive Simulator",
+                sec3Title: "AI Dynamic Pricing Simulator",
+                sec3Desc: "Toggle weather and remaining stock scenarios below to compare traditional fixed pricing + night markdowns against FreshFlow's adaptive AI floating price curve.",
+                simWeatherLabel: "Weather:",
+                simSunny: "☀️ Sunny",
+                simRainy: "🌧️ Rainy (Low Traffic)",
+                simStockLabel: "Stock:",
+                simStockLow: "📦 Normal / Low",
+                simStockHigh: "📦📦 High Surplus",
+                simNote: "* Illustrative simulation model based on a ¥600 retail bento",
+                kpi1Label: "Est. Sell-Through Rate",
+                kpi1Sub: "+21pt vs Traditional",
+                kpi2Label: "Avg. Realized Price",
+                kpi2Sub: "Avoids steep 50% dumps",
+                kpi3Label: "AI Pricing Strategy",
+                sec4Tag: "Section 04 / Competitive Advantage",
+                sec4Title: "Competitive Differentiation Matrix",
+                sec4Desc: "Unlike existing food-rescue apps that only react after surplus occurs, FreshFlow proactively optimizes pricing all day and feeds demand data upstream.",
+                matCol1: "Dimension",
+                matCol2: "Traditional Store Markdowns",
+                matCol3: "Existing Food-Rescue Apps<br><span class='text-xs font-normal text-slate-400'>(TABETE / Too Good To Go)</span>",
+                matR1C1: "Pricing Approach",
+                matR1C2: "Fixed price + manual 50% night stickers",
+                matR1C3: "Reactive post-surplus discounting only",
+                matR1C4: "◎ Proactive all-day AI floating pricing",
+                matR2C1: "Pre-order & Upstream Sync",
+                matR2C2: "✕ None (over-ordering & frequent trips)",
+                matR2C3: "△ Same-day surplus only (no order sync)",
+                matR2C4: "◎ Pre-orders optimize production & logistics",
+                matR3C1: "Store Staff Workload",
+                matR3C2: "✕ Heavy morning arranging & night disposal",
+                matR3C3: "△ Manual listing effort per surplus item",
+                matR3C4: "◎ Auto-pricing & pre-pay cut queue/waste work",
+                matR4C1: "Consumer Convenience",
+                matR4C2: "✕ High day prices, sold out at night, queues",
+                matR4C3: "△ Pickup only, often mystery bags",
+                matR4C4: "◎ Multi-store choice, fast pickup or delivery",
+                sec5Tag: "Section 05 / Business Model",
+                sec5Title: "Sustainable Win-Win Business Model",
+                sec5Desc: "A hybrid revenue model combining B2C transaction take rates with B2B SaaS demand-forecasting dashboards ensures scalable unit economics.",
+                rev1Tag: "Revenue Stream 01",
+                rev1Title: "Marketplace Take Rate",
+                rev1Desc: "8–15% commission on online fresh food & bento transactions. Funded directly by monetizing inventory that would otherwise be dumped.",
+                rev1From: "Payer: Supermarkets / C-Stores",
+                rev2Tag: "Revenue Stream 02",
+                rev2Title: "B2B SaaS (Forecasting & AI)",
+                rev2Desc: "Monthly subscription for retail HQ, manufacturers, and distributors providing optimal production, ordering, and delivery-route analytics.",
+                rev2From: "Payer: Retail HQ / Manufacturers",
+                rev3Tag: "Revenue Stream 03",
+                rev3Title: "Optional Delivery Fee",
+                rev3Desc: "In-store Click & Collect stays free to drive adoption, while users opting for Uber-style delivery pay a fee (optimized via multi-store batching).",
+                rev3From: "Payer: Delivery Users",
+                sec6Tag: "Section 06 / Execution Roadmap",
+                sec6Title: "Phased Go-to-Market Roadmap",
+                sec6Desc: "Starting lean with urban Click & Collect pickup to avoid heavy POS integration and delivery losses, then scaling upstream with accumulated data.",
+                ph1Focus: "MVP & Validation",
+                ph1Title: "Urban Office & Campus Click & Collect",
+                ph1Item1: "Lightweight tablet stock input—zero upfront POS overhaul required",
+                ph1Item2: "Focus on zero-delivery-cost, queue-free in-store pickup",
+                ph1Item3: "Validate dynamic pricing on lunch bento & evening deli items",
+                ph2Focus: "AI & Delivery Scale",
+                ph2Title: "AI Pricing Refinement & Delivery Sync",
+                ph2Item1: "Sharpen AI pricing using accumulated user patterns & weather data",
+                ph2Item2: "Launch pre-order scheduling & connect Uber-style delivery network",
+                ph2Item3: "Enable cross-store fresh food bundling in a single order",
+                ph3Focus: "Supply Infrastructure",
+                ph3Title: "Upstream API & Electronic Shelf Labels",
+                ph3Item1: "Integrate POS & Electronic Shelf Labels (ESL) to automate store pricing",
+                ph3Item2: "Provide demand-forecasting APIs to manufacturers & distributors",
+                ph3Item3: "Become the standard OS for fresh food supply chains",
+                footerNote: "* Simulation figures are illustrative conceptual models for case presentation purposes.",
+                chartTradLabel: "Traditional (Fixed + 8 PM 50% Off)",
+                chartAiLabel: "FreshFlow AI Floating Price",
+                chartYAxis: "Price (JPY)"
+            }
+        };
+
+        // Scenario Data for Simulator
+        const scenarios = {
+            sunny_low: {
+                aiData: [580, 590, 600, 560, 520, 490, 460, 420],
+                sellThrough: "96%",
+                avgPrice: "¥545",
+                insight: {
+                    ja: "晴天かつ在庫適正のため、ランチピーク（12時）は定価付近を維持。15時以降に緩やかに値下げし、夜20時の半額シールを待たずに完売を目指します。",
+                    en: "Sunny with normal stock: maintains near-retail price at the 12 PM lunch peak, then glides down smoothly after 3 PM to sell out before 8 PM without steep 50% cuts."
+                }
+            },
+            sunny_high: {
+                aiData: [550, 560, 560, 500, 460, 430, 390, 340],
+                sellThrough: "94%",
+                avgPrice: "¥495",
+                insight: {
+                    ja: "在庫余剰を検知し、午前中から早めのインセンティブ価格を提示。オンライン集客で昼〜夕方のうちに在庫を消化し、夜の大量廃棄を防ぎます。",
+                    en: "High surplus detected: introduces early daytime incentives to stimulate online orders from lunch through afternoon, preventing nighttime food dumping."
+                }
+            },
+            rainy_low: {
+                aiData: [560, 550, 540, 500, 470, 440, 410, 370],
+                sellThrough: "92%",
+                avgPrice: "¥505",
+                insight: {
+                    ja: "雨天による来店客減を予測し、昼前から小幅な値下げ＋デリバリー訴求を開始。機会損失を抑えつつ安定した粗利を確保します。",
+                    en: "Rainy weather lowers walk-in traffic: AI applies modest discounts before noon paired with delivery promos, protecting gross margin while keeping volume steady."
+                }
+            },
+            rainy_high: {
+                aiData: [520, 510, 500, 450, 410, 380, 350, 310],
+                sellThrough: "91%",
+                avgPrice: "¥445",
+                insight: {
+                    ja: "雨天×余剰在庫の最大ロス局面。早い段階から積極的に浮動価格を引き下げ、アプリ通知で近隣ユーザーへリーチすることで廃棄ゼロを死守します。",
+                    en: "Highest waste-risk scenario (Rain + Surplus): proactively lowers floating prices early and triggers local app alerts to clear stock profitably before expiration."
+                }
+            }
+        };
+
+        let currentLang = 'ja';
+        let currentWeather = 'sunny';
+        let currentStock = 'low';
+        let pricingChart = null;
+
+        const timeLabels = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'];
+        const tradData = [600, 600, 600, 600, 600, 600, 300, 300];
+
+        // Initialize Chart.js
+        function initChart() {
+            const ctx = document.getElementById('pricingChart').getContext('2d');
+            const key = `${currentWeather}_${currentStock}`;
+            const t = translations[currentLang];
+
+            pricingChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: timeLabels,
+                    datasets: [
+                        {
+                            label: t.chartTradLabel,
+                            data: tradData,
+                            borderColor: '#94a3b8',
+                            backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                            borderWidth: 2,
+                            borderDash: [6, 6],
+                            stepped: true,
+                            pointRadius: 3,
+                            tension: 0
+                        },
+                        {
+                            label: t.chartAiLabel,
+                            data: scenarios[key].aiData,
+                            borderColor: '#059669',
+                            backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                            borderWidth: 3.5,
+                            fill: true,
+                            pointBackgroundColor: '#059669',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 5,
+                            pointHoverRadius: 7,
+                            tension: 0.35
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 16,
+                                font: { family: 'Inter, Noto Sans JP, sans-serif', size: 12, weight: '600' }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            padding: 12,
+                            cornerRadius: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.dataset.label}: ¥${context.parsed.y}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 200,
+                            max: 650,
+                            ticks: {
+                                callback: value => '¥' + value,
+                                font: { size: 11 }
+                            },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11, weight: '600' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update Simulator Scenario
+        function updateScenario(type, value) {
+            if (type === 'weather') currentWeather = value;
+            if (type === 'stock') currentStock = value;
+
+            // Update button active styles
+            document.getElementById('sim-sunny').className = currentWeather === 'sunny'
+                ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-amber-600 shadow-sm transition-all'
+                : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+            document.getElementById('sim-rainy').className = currentWeather === 'rainy'
+                ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-sky-600 shadow-sm transition-all'
+                : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+
+            document.getElementById('sim-low').className = currentStock === 'low'
+                ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-emerald-700 shadow-sm transition-all'
+                : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+            document.getElementById('sim-high').className = currentStock === 'high'
+                ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-rose-600 shadow-sm transition-all'
+                : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+
+            const key = `${currentWeather}_${currentStock}`;
+            const data = scenarios[key];
+
+            // Update Chart
+            if (pricingChart) {
+                pricingChart.data.datasets[1].data = data.aiData;
+                pricingChart.update();
+            }
+
+            // Update KPIs
+            document.getElementById('kpi-sellthrough').textContent = data.sellThrough;
+            document.getElementById('kpi-avgprice').textContent = data.avgPrice;
+            document.getElementById('kpi-insight').textContent = data.insight[currentLang];
+        }
+
+        // Switch Language (JA / EN)
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Update Toggle Button Styles
+            document.getElementById('btn-ja').className = lang === 'ja'
+                ? 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-emerald-700 shadow-sm'
+                : 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 hover:text-slate-800';
+            document.getElementById('btn-en').className = lang === 'en'
+                ? 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-emerald-700 shadow-sm'
+                : 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 hover:text-slate-800';
+
+            // Update all i18n text elements
+            const t = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.innerHTML = t[key];
+                }
+            });
+
+            // Update Chart Labels & Active Scenario Insight
+            if (pricingChart) {
+                pricingChart.data.datasets[0].label = t.chartTradLabel;
+                pricingChart.data.datasets[1].label = t.chartAiLabel;
+                pricingChart.update();
+            }
+            const key = `${currentWeather}_${currentStock}`;
+            document.getElementById('kpi-insight').textContent = scenarios[key].insight[lang];
+        }
+
+        // Initialize on Window Load
+        window.onload = function() {
+            initChart();
+        };
+    </script>
+</body>
+</html>
