@@ -24,6 +24,7 @@ docs/
   context.ja.md  同じ内容の日本語版
   pitch-deck.md  ピッチデッキの全文（日本語の要約つき）
   progress.md    進捗ログ：いつ何をなぜ決めたか（日英）
+  open-issues.md 残っている課題のチェックリスト（日英）
   ideas/        検討中のアイデア（日英。例：電子棚札）
   review-notes.md ケースPDFとの照合メモ
   alternatives.md 別アプローチの敵対的検討と統合案
