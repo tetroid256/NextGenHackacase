@@ -1,7 +1,7 @@
 # Pitch deck: full text / ピッチデッキの全文
 
-Copied from the live deck so teammates and any Claude can read it without opening claude.ai. **The live deck is the master copy**: https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ (download PDF/PowerPoint there). Last copied: 12 Dec 2026, ~14:50 JST.
-ライブのデッキを、claude.aiを開かなくても読めるように写したものです。**正本はライブのデッキ**です（上のリンク。PDF・PowerPointでダウンロード可）。最終コピー：2026年12月12日 14:50ごろ。
+Copied from the live deck so teammates and any Claude can read it without opening claude.ai. **The live deck is the master copy**: https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ (download PDF/PowerPoint there). Last copied: 12 Dec 2026, ~15:00 JST.
+ライブのデッキを、claude.aiを開かなくても読めるように写したものです。**正本はライブのデッキ**です（上のリンク。PDF・PowerPointでダウンロード可）。最終コピー：2026年12月12日 15:00ごろ。
 
 ## 日本語の要約（1枚ずつ、話す時間の目安つき）
 
@@ -14,7 +14,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 | 5 | プロダクト | 夕方に製造計画 → 14時までにQR予約（定価） → 18〜21時に残りの価格（定価〜50%引き、定価より上げない） → 閉店時に記録して学習 | 30秒 |
 | 6 | 事業戦略 | 廃棄が出る前に動く。競合（ホシノ、ForecastLab、MottaiNow）との違い。Next Table → 山吹 → 他チェーン → マーケット | 20秒 |
 | 7 | パイロット | 5店・12週間・30分以内。KPI6つ。正味270万円、85店で年約2億円 | 25秒 |
-| 8 | 財務 | 売上＝店舗数×5万円×12か月。約110店で黒字化（2年目）。LTV÷CAC≈7.5倍。シード4,000万円 | 20秒 |
+| 8 | 財務 | 売上＝店舗数×5万円×12か月。1年目は山吹25店（契約上限1,500万円）。約110店で黒字化（2年目）。LTV÷CAC≈7.5倍。シード4,000万円 | 20秒 |
 | 9 | 実行計画 | ロードマップ、KPI、リスクと答え、2日目に作るもの | 15秒 |
 
 合計：約3分05秒 → 3分以内に収めるため、2・5枚目を少し短く話してください。
@@ -95,7 +95,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - Batch labels; the tablet suggests a price per batch. Never above the normal price or below 50% off; when stock runs low, no discount.
 - Close · learn
 - One-tap weigh of what’s binned and when items sold out. The dashboard compares with control stores; tomorrow’s plan improves.
-- **Commercial value:** every store plans like its best chiefs (3.2% disposal, not 6.3%) and clears the rest in one tap, in 30 minutes a day or less.
+- **Commercial value:** every store plans like its experienced chiefs (3.2% disposal, not 6.3%) and clears the rest in one tap, in 30 minutes a day or less.
 
 > **Speaker notes:** About 30 seconds. Four beats, and the first one matters most: planning. Food not cooked can’t be wasted, and this happens in the calm of the evening with the chief, not with one tired worker at 8 p.m., which is why the 2023 device failed. Pre-orders add demand we know for sure. Prices only handle what’s left, and never above the normal price, which matters while food prices are rising. This is what we build tomorrow.
 
@@ -138,7 +138,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 - 5 · Financial viability
 - **Sales formula:** paying stores × ¥50,000 × 12 months. FY2028: 200 × ¥50k × 12 = ¥120m. From year 3, plus marketplace orders × average order × 15% (not included).
-- *Year one: Yamabuki’s Next Table contract (up to ¥15m). Costs: 4 → 7 → 10 staff, cloud, sales and onboarding, plus ≈¥100k a year to serve each store.
+- *Year one: Yamabuki’s Next Table contract (up to ¥15m = 25 stores × ¥600k). FY2028: all 85 Yamabuki stores plus 115 at other chains. Costs: 4 → 7 → 10 staff, cloud, sales and onboarding, plus ≈¥100k a year to serve each store.
 - Unit economics, per store
 - LTV = ¥500k gross profit a year (¥600k − ¥100k to serve) × 3 years = ¥1.5m. CAC up to ¥200k. **LTV ÷ CAC ≈ 7.5×**, above the 3× rule; payback in about 5 months.
 - Raise ¥40m seed
@@ -147,7 +147,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 |  | FY2027 | FY2028 | FY2029 |
 |---|---|---|---|
-| Paying stores (average) | 85* | 200 | 400 |
+| Paying stores (average) | 25* | 200 | 400 |
 | Revenue | ¥15m | ¥120m | ¥240m |
 | Costs | ¥40m | ¥75m | ¥115m |
 | Operating result | −¥25m | +¥45m | +¥125m |
@@ -162,13 +162,13 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - Apr–Jun 2027
 - 12-week pilot in 5 stores: cooking plans, pre-orders and prices
 - FY2027 H2
-- All 85 Yamabuki stores
+- Up to 25 Yamabuki stores (¥15m contract); all 85 in year 2
 - Year 2
 - Other regional chains; demand data to suppliers; surplus on return trucks
 - Year 3
 - Marketplace with convenience stores; delivery through partners
 - KPIs
-- **Commercial:** deli disposal −20%, toward the best chiefs’ 3.2%
+- **Commercial:** deli disposal −20%, toward experienced chiefs’ 3.2%
 - **Environmental:** tonnes of edible food kept out of the incinerator (Yamabuki burns 2,876 t a year)
 - Risks and answers
 - **Cannibalisation:** floor at 50% off, control stores

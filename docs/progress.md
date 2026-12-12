@@ -19,6 +19,7 @@ What we decided, when and why. Newest first. Read this to catch up in 3 minutes.
 
 | Time (JST) | Decision | Why |
 |---|---|---|
+| ~15:00 | **Two deck fixes from `docs/counter-review.md`:** "experienced chiefs' 3.2%" (not "best"); year 1 = 25 paying stores (¥15m contract ÷ ¥600k), all 85 Yamabuki stores in year 2 | Factual accuracy (Exh. 5, 9) |
 | ~14:45 | **Sales formula and LTV/CAC on the finance slide**: stores × ¥50,000 × 12; LTV ¥1.5m ÷ CAC ≤¥200k ≈ 7.5× | Workshop advice: show how revenue is calculated; investors check LTV ≥ 3 × CAC |
 | ~14:40 | **Price cap 0%: never above the normal price** | Food +6.8%, rice +67.5% in 2025; customer transactions 55.2m → 54.2m (Exh. 6). A rise invites "you'll lose customers" |
 | ~14:35 | **FreshFlow / Team FreshFlow / 15% take rate / 5% pre-order target** | Team vote on the 5 open questions |
@@ -57,6 +58,7 @@ What we decided, when and why. Newest first. Read this to catch up in 3 minutes.
 
 | 時刻 | 決定 | 理由 |
 |---|---|---|
+| 15:00ごろ | **`docs/counter-review.md` を受けたデッキの修正2点：** 3.2%は「経験のあるチーフ」の平均（「最良」ではない）。1年目の有料店舗は25店（契約1,500万円 ÷ 60万円）、山吹85店すべては2年目 | 事実の正確さ（Exh. 5、9） |
 | 14:45ごろ | **財務スライドに売上の式とLTV/CACを追加**：店舗数×5万円×12、LTV 150万円 ÷ CAC 最大20万円 ≈ 7.5倍 | ワークショップの助言：売上の計算方法を見せる。投資家はLTV ≥ 3×CACを確認する |
 | 14:40ごろ | **値上げ上限0%：通常価格より上げない** | 2025年に食品+6.8%、米+67.5%、客数5,520万→5,420万（Exh. 6）。値上げは「客離れ」と突っ込まれる |
 | 14:35ごろ | **FreshFlow／Team FreshFlow／手数料15%／予約比率目標5%** | 5つの質問へのチームの回答 |
