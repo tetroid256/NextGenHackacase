@@ -7,6 +7,7 @@ Last updated 12 Dec 2026, around 13:00 JST (Day 1).
 
 - **The case PDF is the official source.** Check every number against `docs/case/`, cite the exhibit, and label anything else as an assumption.
 - **No personal names in team documents.** Write "the team", not who said what.
+- **Readable by everyone.** Keep a Japanese and an English version, in plain words. Japanese version: `context.ja.md`.
 
 ## 2. Schedule, deliverables and judging
 
@@ -139,6 +140,11 @@ Fictional company and data.
 - Product name: FreshFlow or Yūgata; team name for the cover.
 - One set of numbers (deck vs FreshFlow v2); take rate %; pre-order target %.
 - Decided: a floating price may go above the normal price at peak demand. The AI tunes the rise within a cap ([+__%], still to set) so price-sensitive shoppers don't leave: cheap basics stay fixed, pre-orders lock the normal price, and the AI lowers the price if units sold or returning loyalty members drop.
+- **Conflicts with `docs/alternatives.md`:**
+  - It recommends dropping above-normal prices; the team decision above allows them.
+  - It recommends making production planning the core product.
+  - It notes that cutting markdowns adds little profit at a 48% deli gross margin (Exh. 2), so most of the value comes from cutting disposal.
+  - Pick one answer for each before the pitch.
 - Day 2 scope: suggested QR pre-order page + pricing simulator, plus the store tablet if time allows.
 
 ## 6. Folder map

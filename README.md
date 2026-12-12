@@ -18,6 +18,7 @@ docs/
   brainstorm/    付箋ブレストの写真
   brainstorm.md  チームのブレスト・まとめ（Docからの転記）
   context.md     全体の文脈まとめ（英語。ケース数値はPDFで確認済み）
+  context.ja.md  同じ内容の日本語版
   review-notes.md ケースPDFとの照合メモ
   alternatives.md 別アプローチの敵対的検討と統合案
 app/             2日目のプロトタイプ（未着手）
