@@ -35,7 +35,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 ### Slide 2: Cooked by guesswork, cleared by sticker gun: ¥2.0bn a year
 
 - Problem
-- Each evening a deli chief plans tomorrow’s cooking in a spreadsheet, with forecasts off by ±27%. After 7 p.m., one worker clears the surplus with “50% off” stickers by instinct, 50–70 minutes a night, ignoring weather and events. Food still ends up in the bin: 38 kg in one store on one October night.
+- Each evening a deli chief plans tomorrow’s cooking in a spreadsheet, with forecasts off by ±27%. After 7 p.m., one worker clears the surplus with “50% off” stickers by instinct, 50–70 minutes a night. A 2023 markdown device was dropped because it ignored the weather and local events. Food still ends up in the bin: 38 kg in one store on one October night.
 - ¥2.0bn
 - deli markdowns and disposal a year (≈¥24m per store): 2.3× operating profit (¥870m)
 - ¥745m

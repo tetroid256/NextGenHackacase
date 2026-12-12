@@ -64,7 +64,7 @@ One file so everyone on the team knows what we're doing, what we're proposing, w
 
 ### 3.1 What happens (from the case)
 - The deli chief decides **the evening before** how much to cook tomorrow, in a **spreadsheet**, using last year's sales, the weather forecast and gut feel. Forecasts are off by **±27%** (Exh. 5).
-- After 7 p.m., **one worker** puts "50% off" stickers on by instinct, **50–70 minutes every night** (Exh. 5), ignoring weather and events.
+- After 7 p.m., **one worker** puts "50% off" stickers on by instinct, **50–70 minutes every night** (Exh. 5), (a 2023 markdown device was dropped because its suggestions ignored the weather and local events, p.2)
 - Food is still thrown away: **38 kg** at the Toyonaka store on one October night (p.2). On average **119 kg** of food waste per store per day (Exh. 5).
 - Head office sees waste only **monthly, by department**. At 6 p.m. nobody knows which store has too much of what (p.5).
 
