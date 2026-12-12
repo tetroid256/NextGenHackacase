@@ -37,7 +37,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - Problem
 - Each evening a deli chief plans tomorrow’s cooking in a spreadsheet, with forecasts off by ±27%. After 7 p.m., one worker clears the surplus with “50% off” stickers by instinct, 50–70 minutes a night. A 2023 markdown device was dropped because it ignored the weather and local events. Food still ends up in the bin: 38 kg in one store on one October night.
 - ¥2.0bn
-- ¥1,280m markdowns + ¥745m binned = ¥2,025m a year. ÷ 85 stores ≈ ¥24m per store. ÷ ¥870m operating profit = 2.3×
+- Discounts ¥1,280m + food binned ¥745m = ¥2,025m a year Per store (85 stores): about ¥24m Yamabuki’s whole profit is ¥870m, so this loss is 2.3× bigger
 - ¥745m
 - of deli food binned, at cost: the part we cut first
 - 3.2% vs 6.3%
@@ -63,7 +63,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - ~2,900 / ~22,000
 - supermarkets in Kansai / in Japan
 - ¥13bn a year
-- = 22,000 stores × ¥50k × 12 months: the software market in Japan (our calculation)
+- 22,000 supermarkets, each paying ¥50k a month for 12 months (our calculation)
 - Target
 - Regional chains with in-store deli, too small to build their own AI. Hoshino built one and won’t sell it.
 - Sources (Case 02): ±27%, 50–70 min, 119 kg: Exh. 5 · ~2,900 / ~22,000 supermarkets and the −60% food-waste target: Exh. 2 · Hoshino: Exh. 10.
@@ -90,12 +90,12 @@ Copied from the live deck so teammates and any Claude can read it without openin
 ### Slide 5: 5 stores, 12 weeks: ≈¥2.7m more profit
 
 - Proof in the 5 stores
-- Binned: ¥745m ÷ 85 × 5 stores × 12/52 weeks ≈ ¥10.1m. Markdowns: ¥1,280m ÷ 85 × 5 × 12/52 ≈ ¥17.4m
-- ¥10.1m × 20% less ≈ ¥2.0m, + ¥0.3m burning fees
-- ¥17.4m × 15% × ½ ≈ ¥1.3m
-- (¥2.0m + ¥0.3m + ¥1.3m) × 75% (25% lost full-price sales) ≈ ¥2.7m
+- 1. What 5 stores lose in 12 weeks: ≈¥10.1m of food binned, ≈¥17.4m of discounts
+- 2. Bin 20% less food: ≈¥2.0m, plus ¥0.3m less in burning fees
+- 3. Discount 15% less: ≈¥2.6m; we count only half to be safe: ≈¥1.3m
+- 4. Total ¥3.6m, minus 25% for sales lost by cooking less: ≈¥2.7m
 - All 85 stores for a year: ≈¥200m, about 23% of operating profit
-- Sources (Case 02): disposal ¥745m, markdowns ¥1,280m, deli sales ¥16,198m (7.9% = 1,280 ÷ 16,198): Exh. 7 · ¥350m fees, ¥870m profit: Exh. 6 · 3 of 12: Exh. 5. ¥200m = ¥2.7m scaled to 85 stores × 52 weeks; ÷ ¥870m ≈ 23%. Cuts and 25% are our assumptions.
+- Sources (Case 02): disposal ¥745m, markdowns ¥1,280m, deli sales ¥16,198m (7.9% = 1,280 ÷ 16,198): Exh. 7 · ¥350m fees, ¥870m profit: Exh. 6 · 3 of 12: Exh. 5. Step 1 = Yamabuki’s yearly totals shrunk to 5 of 85 stores and 12 of 52 weeks. ¥200m = the same result for 85 stores and a full year; ÷ ¥870m ≈ 23%. Cuts and 25% are our assumptions.
 
 | KPI | Baseline | Target |
 |---|---|---|
@@ -116,7 +116,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - **Model type:** Replace (AI instead of gut and spreadsheets) × Subscription. Stores get dynamic pricing; two-sided platform from year 3.
 - Value to a store
 - ≈¥2.6m a year
-- ¥8.8m binned × 20% = ¥1.75m + ¥15.1m markdowns × 15% × ½ = ¥1.13m + fees ¥0.28m → × 75% ≈ ¥2.4m + staff 30 min × 365 × ¥1,400/h ≈ ¥0.26m = ≈¥2.6m ÷ ¥600k fee ≈ 4×
+- Bin 20% less of ¥8.8m: +¥1.75m Discount 15% less of ¥15.1m, half counted: +¥1.13m Lower burning fees: +¥0.28m Minus 25% for lost sales: ≈¥2.4m Staff save 30 min a day: +¥0.26m **≈¥2.6m a year, about 4× our ¥600k fee**
 - Revenue and price
 - ¥50,000
 - per store per month (¥600k a year). Benchmark ¥40–80k; ForecastLab charges ¥60k. Year one: the Next Table contract, up to ¥15m. From year 3: a 15% take rate on marketplace orders (MottaiNow takes 35%).
@@ -149,7 +149,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - **Key assumption, store growth:** with half the stores in FY2028 (100), we lose ¥5m and break even in FY2029; the ¥40m seed still covers it. Even if every new store cost the full ¥200k to win (¥35m in FY2028), FY2028 still makes +¥10m.
 - Unit economics, per store
 - LTV = ¥500k gross profit a year (¥600k − ¥100k to serve) × 3 years = ¥1.5m. CAC up to ¥200k. **LTV ÷ CAC ≈ 7.5×**, above the 3× rule; payback in about 5 months.
-- **Break-even** = ¥55m fixed costs ÷ (¥600k − ¥100k per store) = **110 stores**.
+- **Break-even:** each store pays ¥600k a year and costs ¥100k to serve, so it leaves ¥500k. Fixed costs ¥55m ÷ ¥500k = **110 stores**.
 - Raise ¥40m seed
 - Product and data 55% · pilot and onboarding 15% · sales 20% · buffer 10%
 - Sources (Case 02): ¥15m contract, ¥60–200k CAC, staff ¥5–10m a year: Exh. 8. Projections and the 3-year lifetime are our assumptions.
