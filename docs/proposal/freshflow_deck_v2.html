@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshFlow | NextGen Hackacase 2026 Case 02 Proposal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'Montserrat', 'sans-serif'],
+                        display: ['Montserrat', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#17694f',
+                            dark: '#0f4a37',
+                            light: '#228b69',
+                        },
+                        sage: '#f2f5f0',
+                        warn: '#e2532d',
+                        amberAccent: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Noto Sans JP", Montserrat, sans-serif;
+            background-color: #f2f5f0;
+            color: #1b1d1a;
+        }
+        .font-num {
+            font-family: Montserrat, "Noto Sans JP", sans-serif;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #ffffff; color: #000000; }
+            section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 24px !important; }
+            .shadow-sm, .shadow-md, .shadow-xl { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- STICKY NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand -->
+                <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#17694f] flex items-center justify-center text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg tracking-tight text-slate-900">FreshFlow</span>
+                        <span class="hidden sm:inline-block ml-1.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#17694f] border border-emerald-200">Case 02</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-slate-600">
+                    <a href="#problem" class="hover:text-[#17694f] transition-colors" data-i18n="nav1">1. 課題・市場</a>
+                    <a href="#solution" class="hover:text-[#17694f] transition-colors" data-i18n="nav2">2. 解決策・5原則</a>
+                    <a href="#simulator" class="hover:text-[#17694f] transition-colors" data-i18n="nav3">3. 価格デモ</a>
+                    <a href="#business" class="hover:text-[#17694f] transition-colors" data-i18n="nav4">4. 収益・競合</a>
+                    <a href="#pilot" class="hover:text-[#17694f] transition-colors" data-i18n="nav5">5. パイロット</a>
+                    <a href="#financials" class="hover:text-[#17694f] transition-colors" data-i18n="nav6">6. 財務・Day2</a>
+                </nav>
+
+                <!-- Controls -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Toggle">
+                        <button id="btn-ja" onclick="setLanguage('ja')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-[#17694f] text-white shadow-sm">日本語</button>
+                        <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900">EN</button>
+                    </div>
+                    <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span data-i18n="btnPrint">PDF保存</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f4a37] via-[#17694f] to-slate-900 text-white p-7 sm:p-12 shadow-xl">
+            <div class="absolute -top-24 -right-24 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-emerald-100 text-xs font-bold tracking-wide mb-5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span data-i18n="heroBadge">NextGen Hackacase 2026 · Case 02 "Beyond the Shelf" · Yamabuki Next Table 応募提案</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-5 max-w-5xl" data-i18n="heroTitle">
+                    FreshFlow：AI浮動価格 × 事前予約で、<br class="hidden sm:inline">59億円の「6時以降のロス」を利益に変える
+                </h1>
+
+                <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed mb-8 max-w-3xl" data-i18n="heroSub">
+                    山吹リテールHDの営業利益（8.7億円）の約7倍にのぼる食品ロス（59.3億円）を解決する独立スタートアップ。定価売上の共食いを防ぐ「5つのガードレール付きAI浮動価格」と「15分店舗オペレーション」で、山吹のパイロットから関西2,900スーパー・9.5万飲食店へ展開します。
+                </p>
+
+                <!-- 4 Key KPI Callout Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1" data-i18n="kpiHero1Label">FY2025 食品ロス総額</div>
+                        <div class="font-num text-2xl sm:text-3xl font-extrabold text-white">¥59.3<span class="text-base font-bold ml-1" data-i18n="unitOku">億円</span></div>
+                        <div class="text-xs text-emerald-100/80 mt-1" data-i18n="kpiHero1Desc">値引37.6億＋廃棄21.6億 ＝ 営業利益(8.7億/0.7%)の約7倍</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1" data-i18n="kpiHero2Label">最大ロス源：惣菜・弁当</div>
+                        <div class="font-num text-2xl sm:text-3xl font-extrabold text-white">¥20.3<span class="text-base font-bold ml-1" data-i18n="unitOku">億円</span></div>
+                        <div class="text-xs text-emerald-100/80 mt-1" data-i18n="kpiHero2Desc">当日販売・予測誤差±27%・1店舗1日約6.5万円のロス</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                        <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1" data-i18n="kpiHero3Label">店舗スタッフ作業時間</div>
+                        <div class="font-num text-2xl sm:text-3xl font-extrabold text-white">≤15<span class="text-base font-bold ml-1" data-i18n="unitMin">分/日</span></div>
+                        <div class="text-xs text-emerald-100/80 mt-1" data-i18n="kpiHero3Desc">Next Table上限(30分)を厳守。現行50〜70分のシール作業を代替</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                        <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1" data-i18n="kpiHero4Label">定価売上の共食い目標</div>
+                        <div class="font-num text-2xl sm:text-3xl font-extrabold text-white">0%<span class="text-base font-bold ml-1" data-i18n="unitTarget">防衛</span></div>
+                        <div class="text-xs text-emerald-100/80 mt-1" data-i18n="kpiHero4Desc">19時以降・下限50%・残在庫連動でCFOの懸念を完全解消</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: PROBLEM & ROOT CAUSE LOOP -->
+        <section id="problem" class="scroll-mt-20 space-y-8">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#e2532d] bg-orange-50 px-3 py-1 rounded-full border border-orange-200" data-i18n="s1Tag">01 / Problem, Root Cause & Market</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2.5" data-i18n="s1Title">「6時以降のロス」を生む7ステップの悪循環</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-4xl" data-i18n="s1Desc">山吹の現場データとチームの課題ブレストを統合すると、すべての課題は「勘の発注 → 夜の半額処分 → 安売りデータの誤読による再過剰生産」という1つのループに繋がっています。</p>
+            </div>
+
+            <!-- 7-Step Vicious Loop -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+                    <h3 class="font-extrabold text-lg text-slate-900" data-i18n="loopTitle">構造的な負のループ（Team Brainstorm × Case 02）</h3>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-100 text-[#e2532d]" data-i18n="loopKey">オレンジ＝ループを閉じる致命的ボトルネック</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-sage border border-slate-200">
+                        <div class="font-num font-extrabold text-[#17694f] text-lg mb-1">01</div>
+                        <div class="font-bold text-sm text-slate-900 mb-1" data-i18n="l1T">店が作りすぎる</div>
+                        <p class="text-xs text-slate-600" data-i18n="l1D">惣菜の需要予測誤差は1品目1日±27%。前年実績と勘に依存。</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sage border border-slate-200">
+                        <div class="font-num font-extrabold text-[#17694f] text-lg mb-1">02</div>
+                        <div class="font-bold text-sm text-slate-900 mb-1" data-i18n="l2T">夜に売れ残る</div>
+                        <p class="text-xs text-slate-600" data-i18n="l2D">当日限りの惣菜・弁当は翌日販売不可（山吹の社内ルール）。</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sage border border-slate-200">
+                        <div class="font-num font-extrabold text-[#17694f] text-lg mb-1">03</div>
+                        <div class="font-bold text-sm text-slate-900 mb-1" data-i18n="l3T">値札貼り＆廃棄作業</div>
+                        <p class="text-xs text-slate-600" data-i18n="l3D">1店舗1日50〜70分。19時以降は惣菜担当1人（平均56歳）。</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sage border border-slate-200">
+                        <div class="font-num font-extrabold text-[#17694f] text-lg mb-1">04</div>
+                        <div class="font-bold text-sm text-slate-900 mb-1" data-i18n="l4T">廃棄増・利益圧迫</div>
+                        <p class="text-xs text-slate-600" data-i18n="l4D">1店舗1日119kg廃棄。営業利益率は0.7%まで低下。</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sage border border-slate-200">
+                        <div class="font-num font-extrabold text-[#17694f] text-lg mb-1">05</div>
+                        <div class="font-bold text-sm text-slate-900 mb-1" data-i18n="l5T">昼の価格が高く感じる</div>
+                        <p class="text-xs text-slate-600" data-i18n="l5D">2025年食品CPI +6.8%、米+67.5%。1回の買上点数が減少。</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sage border border-slate-200">
+                        <div class="font-num font-extrabold text-[#17694f] text-lg mb-1">06</div>
+                        <div class="font-bold text-sm text-slate-900 mb-1" data-i18n="l6T">客が20時の半額を待つ</div>
+                        <p class="text-xs text-slate-600" data-i18n="l6D">25%が定価購入から乗換懸念（学生31%、子育て世帯29%）。</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-orange-50 border-2 border-[#e2532d] sm:col-span-2">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-num font-extrabold text-[#e2532d] text-lg">07 ↺ Back to 01</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#e2532d] text-white" data-i18n="l7Badge">データの罠</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-900 mb-1" data-i18n="l7T">「200円で完売」を「398円の需要」と誤読し、翌日また作りすぎる</div>
+                        <p class="text-xs text-slate-700" data-i18n="l7D">リアルタイム在庫なし・ロット別バーコード9%・月次廃棄集計のみ。安売りで捌けた実績が定価需要と混ざり、過剰生産ループが永久に止まらない。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Stakeholders + Exhibit 1 & Market -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Exhibit 1 Category Shrink Bar Chart -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-extrabold text-base text-slate-900" data-i18n="ex1Title">Exhibit 1：山吹 FY2025 カテゴリー別ロス（百万円）</h3>
+                        <span class="text-xs font-bold text-[#17694f]" data-i18n="ex1Total">計 ¥5,927M</span>
+                    </div>
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <div class="flex justify-between font-bold mb-1"><span data-i18n="cat1">惣菜・弁当・寿司（当日）</span><span class="font-num text-[#e2532d]">¥2,025M (34%)</span></div>
+                            <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
+                                <div class="bg-[#17694f] h-full" style="width: 63%" title="Markdowns ¥1,280M"></div>
+                                <div class="bg-emerald-300 h-full" style="width: 37%" title="Disposal ¥745M"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold mb-1"><span data-i18n="cat2">青果（2〜7日）</span><span class="font-num">¥1,117M</span></div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                                <div class="bg-[#17694f] h-full" style="width: 33%"></div>
+                                <div class="bg-emerald-300 h-full" style="width: 22%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold mb-1"><span data-i18n="cat3">鮮魚（1〜4日）</span><span class="font-num">¥807M</span></div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                                <div class="bg-[#17694f] h-full" style="width: 26%"></div>
+                                <div class="bg-emerald-300 h-full" style="width: 14%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold mb-1"><span data-i18n="cat4">精肉（1〜4日）</span><span class="font-num">¥672M</span></div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                                <div class="bg-[#17694f] h-full" style="width: 24%"></div>
+                                <div class="bg-emerald-300 h-full" style="width: 9%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold mb-1"><span data-i18n="cat5">店内ベーカリー（1〜2日）</span><span class="font-num">¥553M</span></div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                                <div class="bg-[#17694f] h-full" style="width: 15%"></div>
+                                <div class="bg-emerald-300 h-full" style="width: 12%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold mb-1"><span data-i18n="cat6">グロサリー・日配他</span><span class="font-num">¥753M</span></div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                                <div class="bg-[#17694f] h-full" style="width: 26%"></div>
+                                <div class="bg-emerald-300 h-full" style="width: 11%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#17694f] inline-block"></span><span data-i18n="legMark">値引き（逸失売上 ¥3,763M）</span></span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-300 inline-block"></span><span data-i18n="legDisp">廃棄（原価 ¥2,164M）</span></span>
+                    </div>
+                </div>
+
+                <!-- Right: Market Opportunity & Lessons Learned -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-extrabold text-sm text-[#17694f] uppercase tracking-wider mb-3" data-i18n="mktTitle">市場規模（Exhibit 2）</h3>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-sage">
+                                <div class="text-slate-500" data-i18n="m1L">日本の食品ロス</div>
+                                <div class="font-num font-extrabold text-base text-slate-900">461万t / ¥4兆</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-sage">
+                                <div class="text-slate-500" data-i18n="m2L">関西 B2C余剰市場</div>
+                                <div class="font-num font-extrabold text-base text-[#17694f]">¥280–400億</div>
+                                <div class="text-[10px] text-emerald-700 font-bold">+12–18%/yr</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-sage">
+                                <div class="text-slate-500" data-i18n="m3L">関西 B2B余剰需要</div>
+                                <div class="font-num font-extrabold text-base text-slate-900">¥150–250億</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-sage">
+                                <div class="text-slate-500" data-i18n="m4L">関西ターゲット数</div>
+                                <div class="font-num font-extrabold text-base text-slate-900">2,900店 / 9.5万</div>
+                                <div class="text-[10px] text-slate-500" data-i18n="m4S">スーパー / 飲食店</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 rounded-3xl border border-amber-200 p-5">
+                        <h3 class="font-extrabold text-sm text-amber-900 mb-2" data-i18n="failTitle">山吹の過去の失敗から得た設計教訓</h3>
+                        <ul class="space-y-2 text-xs text-amber-950/90">
+                            <li class="flex items-start gap-2"><span class="font-bold text-[#e2532d]">✕</span><span data-i18n="fail1"><strong>ネットスーパー（-6.4億円で撤退）：</strong>配送費（¥550–900/件）を賄えず赤字化 ➔ <strong>「店舗受取（Click & Collect）」主軸</strong>で配送赤字を回避。</span></li>
+                            <li class="flex items-start gap-2"><span class="font-bold text-[#e2532d]">✕</span><span data-i18n="fail2"><strong>2023年 値引き端末（12店中9店が6週で離脱）：</strong>天候・行事を無視＆手間増 ➔ <strong>天候・行事連動AI＋1日15分の超簡易操作</strong>。</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SOLUTION & 5 GUARDRAILS -->
+        <section id="solution" class="scroll-mt-20 space-y-8">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#17694f] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200" data-i18n="s2Tag">02 / Product & Service Solution</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2.5" data-i18n="s2Title">FreshFlowの3本柱と「定価を守る5つのガードレール」</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-4xl" data-i18n="s2Desc">財務（CFO）・現場（平均56歳・夜1人体制）・IT（リアルタイム在庫なし）の3大制約をすべてクリアする設計です。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Pillar 1 -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-[#17694f] flex items-center justify-center text-xl font-bold mb-4">⚡</div>
+                    <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="p1T">1. ガードレール付きAI浮動価格</h3>
+                    <p class="text-xs text-slate-600 mb-4" data-i18n="p1D">スポーツ観戦の動的価格をスーパー向けに再設計。CFOの「共食い懸念」と「データ汚染」を5原則で完全に封じます。</p>
+                    <ol class="space-y-2 text-xs text-slate-700 mt-auto bg-sage p-4 rounded-2xl">
+                        <li data-i18n="g1"><strong>① 在庫連動（時計連動なし）：</strong>予想以上の余剰時のみ値下げし、待つ習慣を作らない。</li>
+                        <li data-i18n="g2"><strong>② 下限50%ルール：</strong>現行シールと同じ50%引きが下限。¥100弁当は作らない。</li>
+                        <li data-i18n="g3"><strong>③ 19時以降のみ発動：</strong>夕食ピークの定価客（〜19時）を完全に保護。</li>
+                        <li data-i18n="g4"><strong>④ 価格帯別データ分離：</strong>¥398・¥300・¥200の需要を分離記録し±27%誤差を解消。</li>
+                        <li data-i18n="g5"><strong>⑤ 共食いKPI監視：</strong>19時前の定価売上が落ちないことを対照店比較で実証。</li>
+                    </ol>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold mb-4">🤝</div>
+                    <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="p2T">2. B2C事前予約 × B2B 14時マッチング</h3>
+                    <p class="text-xs text-slate-600 mb-4" data-i18n="p2D">顧客調査（Exhibit 3–4）のリアルなニーズに直結する2つの販売チャネルを統合。</p>
+                    <div class="space-y-3 text-xs mt-auto">
+                        <div class="p-3.5 rounded-2xl bg-sage border border-slate-200">
+                            <div class="font-bold text-[#17694f] mb-1" data-i18n="p2B2cT">🛍️ B2C 店舗受取（Fast Buy）</div>
+                            <p class="text-slate-600" data-i18n="p2B2cD">子育て世帯(49%)・若手社会人(58%)の「アプリ予約・並ばず受取」ニーズを獲得。配送赤字を回避しつつ、18時予約で来店率UP。</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-sage border border-slate-200">
+                            <div class="font-bold text-amber-800 mb-1" data-i18n="p2B2bT">🍽️ B2B 14時一括マッチング</div>
+                            <p class="text-slate-600" data-i18n="p2B2bD">居酒屋(関心63%・14時連絡希望)や加工業者(77%・¥30–80/kg)へ、浪速食品の余剰在庫や奈良農協の規格外品(15%)を空の帰り便トラックで配送。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl font-bold mb-4">📱</div>
+                    <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="p3T">3. 15分オペレーション（POS改修不要）</h3>
+                    <p class="text-xs text-slate-600 mb-4" data-i18n="p3D">「リアルタイム在庫なし」「平均56歳パート」「19時以降1人体制」でも確実に回る超軽量ワークフロー。</p>
+                    <div class="space-y-2.5 text-xs mt-auto">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-sage">
+                            <span class="font-num font-extrabold text-[#17694f] bg-white px-2 py-1 rounded-lg border border-slate-200">18:30</span>
+                            <span class="text-slate-700" data-i18n="w1"><strong>棚を1枚撮影 or タップ（10分以内）：</strong>余剰バケットを登録。</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-sage">
+                            <span class="font-num font-extrabold text-[#17694f] bg-white px-2 py-1 rounded-lg border border-slate-200">19:00</span>
+                            <span class="text-slate-700" data-i18n="w2"><strong>AI自動価格配信（0分）：</strong>過去12ヶ月売上＋天候から最適価格を自動公開。</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-sage">
+                            <span class="font-num font-extrabold text-[#17694f] bg-white px-2 py-1 rounded-lg border border-slate-200">19:30~</span>
+                            <span class="text-slate-700" data-i18n="w3"><strong>QRで即時お渡し（5分以内）：</strong>事前決済済み。値札貼り50〜70分を代替。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE DYNAMIC PRICING & NET VALUE SIMULATOR -->
+        <section id="simulator" class="scroll-mt-20 space-y-6">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200" data-i18n="s3Tag">03 / Interactive Pricing & Net Value Simulator</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2.5" data-i18n="s3Title">AI浮動価格 ＆ 山吹への正味価値シミュレーター</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-4xl" data-i18n="s3Desc">天候・余剰在庫・ガードレールの有無を切り替えて、価格カーブと「定価共食いを差し引いた正味価値」の変化を確認できます。</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <!-- Controls -->
+                <div class="flex flex-wrap items-center gap-4 pb-6 mb-6 border-b border-slate-200">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500" data-i18n="simWLabel">天候:</span>
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button id="w-sunny" onclick="setSim('weather','sunny')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-amber-600 shadow-sm" data-i18n="simWSunny">☀️ 通常</button>
+                            <button id="w-rainy" onclick="setSim('weather','rainy')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500" data-i18n="simWRainy">🌧️ 雨・台風</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500" data-i18n="simSLabel">18:30余剰:</span>
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button id="s-normal" onclick="setSim('surplus','normal')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-[#17694f] shadow-sm" data-i18n="simSNorm">📦 通常余剰</button>
+                            <button id="s-high" onclick="setSim('surplus','high')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500" data-i18n="simSHigh">📦📦 大量余剰</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500" data-i18n="simGLabel">ガードレール:</span>
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button id="g-on" onclick="setSim('guard','on')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-[#17694f] text-white shadow-sm" data-i18n="simGOn">🛡️ 5原則 ON</button>
+                            <button id="g-off" onclick="setSim('guard','off')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500" data-i18n="simGOff">⚠️ 無制限値下げ OFF</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart + Metrics -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Dynamic SVG Line Chart -->
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center justify-between mb-2 text-xs font-bold text-slate-700">
+                            <span data-i18n="chartTitle">弁当（定価 ¥398）時間帯別 価格推移（17:00 – 21:00）</span>
+                            <div class="flex items-center gap-3 text-[11px]">
+                                <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-slate-400 inline-block border-t border-dashed"></span><span data-i18n="chartBase">従来(20時半額)</span></span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-1 bg-[#17694f] inline-block rounded"></span><span data-i18n="chartDyn">FreshFlow価格</span></span>
+                            </div>
+                        </div>
+                        <div id="svgChartContainer" class="w-full bg-sage/60 rounded-2xl border border-slate-200 p-3"></div>
+                        <p class="text-[11px] text-slate-400 mt-2" data-i18n="simDisclaimer">※ Case 02 Exhibit 5–8のベンチマーク（惣菜ロス¥65k/店/日、焼却¥95/kg等）に基づく概念実証（PoC）試算値です。</p>
+                    </div>
+
+                    <!-- Live Pilot Economics Panel -->
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-sage border border-slate-200">
+                                <div class="text-[11px] font-bold text-slate-500" data-i18n="mSell">売り切り率</div>
+                                <div id="out-sell" class="font-num text-2xl font-extrabold text-[#17694f]">88%</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-sage border border-slate-200">
+                                <div class="text-[11px] font-bold text-slate-500" data-i18n="mTime">店舗作業時間</div>
+                                <div class="font-num text-2xl font-extrabold text-slate-900">15<span class="text-xs font-bold ml-0.5" data-i18n="unitMin">分/日</span></div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-600" data-i18n="mRec">回収売上（1店舗/日）</span><span id="out-rec" class="font-num font-bold text-slate-900">+¥16,200</span></div>
+                            <div class="flex justify-between"><span class="text-slate-600" data-i18n="mWaste">廃棄処分費削減（¥95/kg）</span><span id="out-waste" class="font-num font-bold text-emerald-700">+¥1,900</span></div>
+                            <div class="flex justify-between"><span class="text-slate-600" data-i18n="mCann">定価共食い控除（CFO基準）</span><span id="out-cann" class="font-num font-bold text-[#e2532d]">-¥800</span></div>
+                            <div class="pt-2 border-t border-slate-200 flex justify-between items-baseline">
+                                <span class="font-extrabold text-slate-900" data-i18n="mNetDay">正味価値（1店舗/日）</span>
+                                <span id="out-net-day" class="font-num text-lg font-extrabold text-[#17694f]">+¥14,060</span>
+                            </div>
+                        </div>
+
+                        <div id="net-pilot-box" class="p-4 rounded-2xl bg-[#17694f] text-white">
+                            <div class="text-[11px] font-bold text-emerald-200 uppercase tracking-wider" data-i18n="mNetPilotLabel">5店舗 × 12週間（420店舗日）推定正味価値</div>
+                            <div id="out-net-pilot" class="font-num text-2xl font-extrabold mt-0.5">+¥5.91M（約591万円）</div>
+                            <div id="out-insight" class="text-[11px] text-emerald-100 mt-1.5 leading-relaxed">19時以降・下限50%のガードレールにより、定価売上を守りながら純増益を創出します。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: BUSINESS MODEL & COMPETITIVE MATRIX -->
+        <section id="business" class="scroll-mt-20 space-y-8">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#17694f] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200" data-i18n="s4Tag">04 / Business Model & Competition</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2.5" data-i18n="s4Title">収益モデル（Exhibit 8基準）＆ 競合優位性</h2>
+            </div>
+
+            <!-- 3 Revenue Streams -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <div class="text-xs font-extrabold text-[#17694f] uppercase mb-1">Stream 01 · B2C / B2B</div>
+                    <h3 class="font-extrabold text-base text-slate-900 mb-2" data-i18n="r1T">取引手数料：20%</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="r1D">余剰販売の成約手数料。MottaiNow（35%）より低く設定し、小売の導入障壁を下げつつ決済手数料（3.2–3.6%）を十分に吸収。</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <div class="text-xs font-extrabold text-[#17694f] uppercase mb-1">Stream 02 · Retail SaaS</div>
+                    <h3 class="font-extrabold text-base text-slate-900 mb-2" data-i18n="r2T">月額SaaS：¥50,000 / 店舗</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="r2D">惣菜・生鮮特化の需要予測＆動的価格ダッシュボード。ForecastLab（月¥6万・加工食品中心）に対し、最大ロス源の惣菜で差別化。</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <div class="text-xs font-extrabold text-[#17694f] uppercase mb-1">Stream 03 · Supply & Logistics</div>
+                    <h3 class="font-extrabold text-base text-slate-900 mb-2" data-i18n="r3T">B2B・帰り便マッチング料</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="r3D">浪速食品の余剰在庫や奈良農協の規格外品（15%）を飲食店・加工業者へ仲介。空の店舗配送帰り便を活用し冷蔵物流コストを圧縮。</p>
+                </div>
+            </div>
+
+            <!-- Competitor Matrix -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-sage border-b border-slate-200">
+                                <th class="p-4 font-bold text-slate-700" data-i18n="cm1">プレーヤー</th>
+                                <th class="p-4 font-bold text-slate-700" data-i18n="cm2">惣菜・生鮮特化</th>
+                                <th class="p-4 font-bold text-slate-700" data-i18n="cm3">共食い防止AI価格</th>
+                                <th class="p-4 font-bold text-slate-700" data-i18n="cm4">他社展開 / B2B連携</th>
+                                <th class="p-4 font-bold text-slate-700" data-i18n="cm5">弱み・限界</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-emerald-50/60 font-bold">
+                                <td class="p-4 text-[#17694f]">FreshFlow (Ours)</td>
+                                <td class="p-4 text-[#17694f]" data-i18n="cf1">◎ 当日惣菜・生鮮に特化</td>
+                                <td class="p-4 text-[#17694f]" data-i18n="cf2">◎ 5原則＋価格帯別予測</td>
+                                <td class="p-4 text-[#17694f]" data-i18n="cf3">◎ 複数小売＋飲食店＋農協</td>
+                                <td class="p-4 text-slate-600 font-normal" data-i18n="cf4">初期の店舗・ユーザー獲得（パイロットで実証）</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold">Hoshino Retail</td>
+                                <td class="p-4">○</td>
+                                <td class="p-4">○ (60店自社AI)</td>
+                                <td class="p-4 text-[#e2532d]" data-i18n="ch3">✕ 社内専用（外販なし）</td>
+                                <td class="p-4 text-slate-600" data-i18n="ch4">山吹など他社スーパーは利用不可</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold">MottaiNow</td>
+                                <td class="p-4">△</td>
+                                <td class="p-4 text-[#e2532d]" data-i18n="cmn2">✕ 定額詰め合わせ袋</td>
+                                <td class="p-4">△ (B2Cのみ)</td>
+                                <td class="p-4 text-slate-600" data-i18n="cmn4">手数料35%・郊外に弱い・品質苦情</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold">ForecastLab</td>
+                                <td class="p-4 text-[#e2532d]" data-i18n="cfl1">✕ 加工食品中心</td>
+                                <td class="p-4 text-[#e2532d]">✕</td>
+                                <td class="p-4">○ (400店)</td>
+                                <td class="p-4 text-slate-600" data-i18n="cfl4">月¥6万・惣菜に弱く導入が重い</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold">Sairai Foods</td>
+                                <td class="p-4">△ (パン・青果)</td>
+                                <td class="p-4 text-[#e2532d]">✕</td>
+                                <td class="p-4">○ (B2B買取)</td>
+                                <td class="p-4 text-slate-600" data-i18n="csr4">取扱量が少なく当日惣菜に不向き</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: YAMABUKI NEXT TABLE PILOT PLAN -->
+        <section id="pilot" class="scroll-mt-20 space-y-8">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#17694f] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200" data-i18n="s5Tag">05 / Yamabuki Next Table Pilot Plan</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2.5" data-i18n="s5Title">12週間・5店舗パイロット計画 ＆ KPI合意案</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-4xl" data-i18n="s5Desc">Next Tableの全条件（無償・30分以内・期限切れ販売禁止・HACCP・国内匿名保管・IP帰属）を完全遵守し、最大1,500万円の初年度契約獲得を目指します。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- KPI Table -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-extrabold text-base text-slate-900 mb-4" data-i18n="kpiTblTitle">パイロットKPI（Exhibit 5–7 現状値 vs 目標値）</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-500">
+                                    <th class="pb-2.5 font-bold" data-i18n="kt1">領域</th>
+                                    <th class="pb-2.5 font-bold" data-i18n="kt2">現状（Baseline）</th>
+                                    <th class="pb-2.5 font-bold text-[#17694f]" data-i18n="kt3">12週間目標（Target）</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="py-3 font-bold" data-i18n="kr1a">事業KPI①：惣菜ロス削減</td>
+                                    <td class="py-3 text-slate-600" data-i18n="kr1b">¥65k/店/日（年20.25億）</td>
+                                    <td class="py-3 font-bold text-[#17694f]" data-i18n="kr1c">ロス額 20–30%削減</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold" data-i18n="kr2a">事業KPI②：定価共食い防止</td>
+                                    <td class="py-3 text-slate-600" data-i18n="kr2b">25%乗換リスク（CFO懸念）</td>
+                                    <td class="py-3 font-bold text-[#17694f]" data-i18n="kr2c">19時前定価売上 ≥98%維持</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold" data-i18n="kr3a">現場KPI：夕方作業時間</td>
+                                    <td class="py-3 text-slate-600" data-i18n="kr3b">50–70分/店/日</td>
+                                    <td class="py-3 font-bold text-[#17694f]" data-i18n="kr3c">≤15分/店/日（上限30分厳守）</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold" data-i18n="kr4a">社会・環境KPI：廃棄削減量</td>
+                                    <td class="py-3 text-slate-600" data-i18n="kr4b">119kg/店/日・寄付14t/年</td>
+                                    <td class="py-3 font-bold text-[#17694f]" data-i18n="kr4c">可食廃棄 -25%＋帰り便冷蔵寄付</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Compliance & Net Value Summary -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-extrabold text-base text-slate-900 mb-3" data-i18n="compTitle">Next Table 制約クリア＆正味価値試算</h3>
+                        <ul class="space-y-2 text-xs text-slate-700 mb-5">
+                            <li class="flex items-center gap-2"><span class="text-[#17694f] font-bold">✓</span><span data-i18n="cp1"><strong>規模：</strong>5店舗 × 12週間（420店舗日）・惣菜カテゴリー集中</span></li>
+                            <li class="flex items-center gap-2"><span class="text-[#17694f] font-bold">✓</span><span data-i18n="cp2"><strong>安全・法令：</strong>消費期限内のみ販売・HACCP温度管理ログ記録</span></li>
+                            <li class="flex items-center gap-2"><span class="text-[#17694f] font-bold">✓</span><span data-i18n="cp3"><strong>データ・知財：</strong>国内匿名保管・NDA締結・IPはスタートアップ帰属</span></li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sage border border-emerald-200 text-xs">
+                        <div class="font-bold text-[#17694f] mb-1" data-i18n="nvBoxT">山吹への正味価値（全85店舗展開時ポテンシャル）</div>
+                        <p class="text-slate-700 leading-relaxed" data-i18n="nvBoxD">パイロット5店舗で<strong>約590万円の正味価値</strong>を実証後、85店舗展開すれば年間<strong>約2.5〜3.5億円の純増益</strong>（営業利益8.7億円を+30%以上押し上げ）が見込め、初年度最大1,500万円契約のROIは極めて高い。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: 3-YEAR FINANCIALS, BEYOND YAMABUKI & DAY 2 BLUEPRINT -->
+        <section id="financials" class="scroll-mt-20 space-y-8">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#17694f] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200" data-i18n="s6Tag">06 / 3-Year Financials, Beyond Yamabuki & Day 2</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2.5" data-i18n="s6Title">3ヶ年財務計画・山吹以外へのスケール・Day2実装計画</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-4xl" data-i18n="s6Desc">Exhibit 8のコスト基準（エンジニア¥7–10M、MVP ¥3–8M、B2B CAC ¥6–20万等）に基づき、3年目で山吹依存度15%未満の独立成長を実現します。</p>
+            </div>
+
+            <!-- 3-Year Financial Table -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b-2 border-slate-200 text-slate-500">
+                            <th class="pb-3 font-bold" data-i18n="fCol0">指標（仮定：Exhibit 8基準）</th>
+                            <th class="pb-3 font-bold" data-i18n="fCol1">Year 1（実証・初期獲得）</th>
+                            <th class="pb-3 font-bold" data-i18n="fCol2">Year 2（関西拡大・黒字化）</th>
+                            <th class="pb-3 font-bold text-[#17694f]" data-i18n="fCol3">Year 3（広域スケール）</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="py-3 font-bold" data-i18n="fr1">導入店舗数（小売）</td>
+                            <td class="py-3 font-num">5 → 45 <span class="text-xs text-slate-500" data-i18n="fr1s">(山吹＋関西地場)</span></td>
+                            <td class="py-3 font-num">220 <span class="text-xs text-slate-500" data-i18n="fr2s">(関西2,900店の7.5%)</span></td>
+                            <td class="py-3 font-num font-bold text-[#17694f]">650 <span class="text-xs font-normal" data-i18n="fr3s">(関西＋関東展開)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-bold" data-i18n="fr2">B2Bバイヤー（飲食店・加工）</td>
+                            <td class="py-3 font-num">40社</td>
+                            <td class="py-3 font-num">300社</td>
+                            <td class="py-3 font-num font-bold text-[#17694f]">1,000社</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-bold" data-i18n="fr3">年間売上高（SaaS＋手数料）</td>
+                            <td class="py-3 font-num">¥28M</td>
+                            <td class="py-3 font-num">¥185M</td>
+                            <td class="py-3 font-num font-bold text-[#17694f]">¥540M</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-bold" data-i18n="fr4">営業利益（損益分岐：20–24ヶ月目）</td>
+                            <td class="py-3 font-num text-[#e2532d]">-¥18M</td>
+                            <td class="py-3 font-num text-emerald-700">+¥22M</td>
+                            <td class="py-3 font-num font-bold text-[#17694f]">+¥145M (27%)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-bold" data-i18n="fr5">山吹リテール売上比率</td>
+                            <td class="py-3 font-num">~50% (最大¥15M)</td>
+                            <td class="py-3 font-num">~22%</td>
+                            <td class="py-3 font-num font-bold text-[#17694f]">&lt;12%（独立成長達成）</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-4 text-xs text-slate-600">
+                    <span data-i18n="fundNeed"><strong>必要シード資金：¥3,000万円</strong>（MVP開発¥6M、エンジニア2名¥16M、HACCP・安全体制¥2M、パイロット運営・営業¥6M）</span>
+                    <span data-i18n="unitEco"><strong>ユニットエコノミクス：</strong>B2B 1店舗LTV ¥180万 / CAC ¥12万 ＝ <strong>LTV/CAC 15x</strong></span>
+                </div>
+            </div>
+
+            <!-- Risk Mitigation + Day 2 Prototype Blueprint -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Risks -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-extrabold text-base text-slate-900 mb-4" data-i18n="riskTitle">主要リスクと対策（審査員Q&A対応）</h3>
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-sage">
+                            <div class="font-bold text-slate-900" data-i18n="rk1T">1. 現場定着リスク（平均56歳・2023年失敗の再現）</div>
+                            <p class="text-slate-600 mt-0.5" data-i18n="rk1D">大きなボタンの1画面タブレットUI＋写真登録のみ。値札貼り（50分）より確実に短い15分以内を保証。</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-sage">
+                            <div class="font-bold text-slate-900" data-i18n="rk2T">2. 食品安全・寄付の免責リスク（HACCP）</div>
+                            <p class="text-slate-600 mt-0.5" data-i18n="rk2D">消費期限内のみ取扱。帰り便トラックの冷蔵温度ログを自動記録し、B2B/非営利間の責任分界を契約明文化。</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-sage">
+                            <div class="font-bold text-slate-900" data-i18n="rk3T">3. 山吹の契約非更新リスク</div>
+                            <p class="text-slate-600 mt-0.5" data-i18n="rk3D">独占契約なし・IP自社帰属を活かし、6ヶ月の優先交渉期間後は関西2,900スーパー・浪速食品紹介先へ即横展開。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 Prototype Blueprint -->
+                <div class="bg-gradient-to-br from-slate-900 to-[#0f4a37] text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-3">Day 2 Hackathon Blueprint</span>
+                        <h3 class="font-extrabold text-lg mb-2" data-i18n="d2Title">明日（Day 2）構築する動くプロトタイプ</h3>
+                        <p class="text-xs text-emerald-100/90 mb-4" data-i18n="d2Desc">静的モックではなく、山吹の店舗スタッフ・消費者・居酒屋の3者が実際に操作できるエンドツーエンドWebアプリを実装します。</p>
+                        <ul class="space-y-2.5 text-xs">
+                            <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">①</span><span data-i18n="d2i1"><strong>店舗タブレット画面（15分Ops）：</strong>18:30に惣菜余剰を1タップ登録 ➔ 天候・在庫連動AIが5原則に基づき19:00以降の浮動価格を自動算出。</span></li>
+                            <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">②</span><span data-i18n="d2i2"><strong>消費者 Click & Collect 画面：</strong>リアルタイム価格で予約決済 ➔ 店舗受取QRコード発行（レジ待ちゼロ）。</span></li>
+                            <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">③</span><span data-i18n="d2i3"><strong>B2B 14時マッチング＆CFOダッシュボード：</strong>居酒屋向け一括引取アラートと、19時前定価売上（共食いゼロ）のリアルタイム監視画面。</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-14 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="font-bold text-slate-700">FreshFlow — NextGen Hackacase 2026 Case 02 "Beyond the Shelf"</div>
+            <div data-i18n="footerNote">※ 山吹リテールHD等の数値はCase 02公式資料に基づき、スタートアップ財務計画はExhibit 8ベンチマークからの試算仮定です。</div>
+        </div>
+    </footer>
+
+    <script>
+        // Bilingual Dictionary
+        const i18n = {
+            ja: {
+                nav1: "1. 課題・市場", nav2: "2. 解決策・5原則", nav3: "3. 価格デモ", nav4: "4. 収益・競合", nav5: "5. パイロット", nav6: "6. 財務・Day2",
+                btnPrint: "PDF保存",
+                heroBadge: 'NextGen Hackacase 2026 · Case 02 "Beyond the Shelf" · Yamabuki Next Table 応募提案',
+                heroTitle: "FreshFlow：AI浮動価格 × 事前予約で、<br class='hidden sm:inline'>59億円の「6時以降のロス」を利益に変える",
+                heroSub: "山吹リテールHDの営業利益（8.7億円）の約7倍にのぼる食品ロス（59.3億円）を解決する独立スタートアップ。定価売上の共食いを防ぐ「5つのガードレール付きAI浮動価格」と「15分店舗オペレーション」で、山吹のパイロットから関西2,900スーパー・9.5万飲食店へ展開します。",
+                unitOku: "億円", unitMin: "分/日", unitTarget: "防衛",
+                kpiHero1Label: "FY2025 食品ロス総額", kpiHero1Desc: "値引37.6億＋廃棄21.6億 ＝ 営業利益(8.7億/0.7%)の約7倍",
+                kpiHero2Label: "最大ロス源：惣菜・弁当", kpiHero2Desc: "当日販売・予測誤差±27%・1店舗1日約6.5万円のロス",
+                kpiHero3Label: "店舗スタッフ作業時間", kpiHero3Desc: "Next Table上限(30分)を厳守。現行50〜70分のシール作業を代替",
+                kpiHero4Label: "定価売上の共食い目標", kpiHero4Desc: "19時以降・下限50%・残在庫連動でCFOの懸念を完全解消",
+                s1Tag: "01 / Problem, Root Cause & Market", s1Title: "「6時以降のロス」を生む7ステップの悪循環",
+                s1Desc: "山吹の現場データとチームの課題ブレストを統合すると、すべての課題は「勘の発注 → 夜の半額処分 → 安売りデータの誤読による再過剰生産」という1つのループに繋がっています。",
+                loopTitle: "構造的な負のループ（Team Brainstorm × Case 02）", loopKey: "オレンジ＝ループを閉じる致命的ボトルネック",
+                l1T: "店が作りすぎる", l1D: "惣菜の需要予測誤差は1品目1日±27%。前年実績と勘に依存。",
+                l2T: "夜に売れ残る", l2D: "当日限りの惣菜・弁当は翌日販売不可（山吹の社内ルール）。",
+                l3T: "値札貼り＆廃棄作業", l3D: "1店舗1日50〜70分。19時以降は惣菜担当1人（平均56歳）。",
+                l4T: "廃棄増・利益圧迫", l4D: "1店舗1日119kg廃棄。営業利益率は0.7%まで低下。",
+                l5T: "昼の価格が高く感じる", l5D: "2025年食品CPI +6.8%、米+67.5%。1回の買上点数が減少。",
+                l6T: "客が20時の半額を待つ", l6D: "25%が定価購入から乗換懸念（学生31%、子育て世帯29%）。",
+                l7Badge: "データの罠", l7T: "「200円で完売」を「398円の需要」と誤読し、翌日また作りすぎる",
+                l7D: "リアルタイム在庫なし・ロット別バーコード9%・月次廃棄集計のみ。安売りで捌けた実績が定価需要と混ざり、過剰生産ループが永久に止まらない。",
+                ex1Title: "Exhibit 1：山吹 FY2025 カテゴリー別ロス（百万円）", ex1Total: "計 ¥5,927M",
+                cat1: "惣菜・弁当・寿司（当日）", cat2: "青果（2〜7日）", cat3: "鮮魚（1〜4日）", cat4: "精肉（1〜4日）", cat5: "店内ベーカリー（1〜2日）", cat6: "グロサリー・日配他",
+                legMark: "値引き（逸失売上 ¥3,763M）", legDisp: "廃棄（原価 ¥2,164M）",
+                mktTitle: "市場規模（Exhibit 2）", m1L: "日本の食品ロス", m2L: "関西 B2C余剰市場", m3L: "関西 B2B余剰需要", m4L: "関西ターゲット数", m4S: "スーパー / 飲食店",
+                failTitle: "山吹の過去の失敗から得た設計教訓",
+                fail1: "<strong>ネットスーパー（-6.4億円で撤退）：</strong>配送費（¥550–900/件）を賄えず赤字化 ➔ <strong>「店舗受取（Click & Collect）」主軸</strong>で配送赤字を回避。",
+                fail2: "<strong>2023年 値引き端末（12店中9店が6週で離脱）：</strong>天候・行事を無視＆手間増 ➔ <strong>天候・行事連動AI＋1日15分の超簡易操作</strong>。",
+                s2Tag: "02 / Product & Service Solution", s2Title: "FreshFlowの3本柱と「定価を守る5つのガードレール」",
+                s2Desc: "財務（CFO）・現場（平均56歳・夜1人体制）・IT（リアルタイム在庫なし）の3大制約をすべてクリアする設計です。",
+                p1T: "1. ガードレール付きAI浮動価格", p1D: "スポーツ観戦の動的価格をスーパー向けに再設計。CFOの「共食い懸念」と「データ汚染」を5原則で完全に封じます。",
+                g1: "<strong>① 在庫連動（時計連動なし）：</strong>予想以上の余剰時のみ値下げし、待つ習慣を作らない。",
+                g2: "<strong>② 下限50%ルール：</strong>現行シールと同じ50%引きが下限。¥100弁当は作らない。",
+                g3: "<strong>③ 19時以降のみ発動：</strong>夕食ピークの定価客（〜19時）を完全に保護。",
+                g4: "<strong>④ 価格帯別データ分離：</strong>¥398・¥300・¥200の需要を分離記録し±27%誤差を解消。",
+                g5: "<strong>⑤ 共食いKPI監視：</strong>19時前の定価売上が落ちないことを対照店比較で実証。",
+                p2T: "2. B2C事前予約 × B2B 14時マッチング", p2D: "顧客調査（Exhibit 3–4）のリアルなニーズに直結する2つの販売チャネルを統合。",
+                p2B2cT: "🛍️ B2C 店舗受取（Fast Buy）", p2B2cD: "子育て世帯(49%)・若手社会人(58%)の「アプリ予約・並ばず受取」ニーズを獲得。配送赤字を回避しつつ、18時予約で来店率UP。",
+                p2B2bT: "🍽️ B2B 14時一括マッチング", p2B2bD: "居酒屋(関心63%・14時連絡希望)や加工業者(77%・¥30–80/kg)へ、浪速食品の余剰在庫や奈良農協の規格外品(15%)を空の帰り便トラックで配送。",
+                p3T: "3. 15分オペレーション（POS改修不要）", p3D: "「リアルタイム在庫なし」「平均56歳パート」「19時以降1人体制」でも確実に回る超軽量ワークフロー。",
+                w1: "<strong>棚を1枚撮影 or タップ（10分以内）：</strong>余剰バケットを登録。",
+                w2: "<strong>AI自動価格配信（0分）：</strong>過去12ヶ月売上＋天候から最適価格を自動公開。",
+                w3: "<strong>QRで即時お渡し（5分以内）：</strong>事前決済済み。値札貼り50〜70分を代替。",
+                s3Tag: "03 / Interactive Pricing & Net Value Simulator", s3Title: "AI浮動価格 ＆ 山吹への正味価値シミュレーター",
+                s3Desc: "天候・余剰在庫・ガードレールの有無を切り替えて、価格カーブと「定価共食いを差し引いた正味価値」の変化を確認できます。",
+                simWLabel: "天候:", simWSunny: "☀️ 通常", simWRainy: "🌧️ 雨・台風",
+                simSLabel: "18:30余剰:", simSNorm: "📦 通常余剰", simSHigh: "📦📦 大量余剰",
+                simGLabel: "ガードレール:", simGOn: "🛡️ 5原則 ON", simGOff: "⚠️ 無制限値下げ OFF",
+                chartTitle: "弁当（定価 ¥398）時間帯別 価格推移（17:00 – 21:00）", chartBase: "従来(20時半額)", chartDyn: "FreshFlow価格",
+                simDisclaimer: "※ Case 02 Exhibit 5–8のベンチマーク（惣菜ロス¥65k/店/日、焼却¥95/kg等）に基づく概念実証（PoC）試算値です。",
+                mSell: "売り切り率", mTime: "店舗作業時間", mRec: "回収売上（1店舗/日）", mWaste: "廃棄処分費削減（¥95/kg）",
+                mCann: "定価共食い控除（CFO基準）", mNetDay: "正味価値（1店舗/日）", mNetPilotLabel: "5店舗 × 12週間（420店舗日）推定正味価値",
+                s4Tag: "04 / Business Model & Competition", s4Title: "収益モデル（Exhibit 8基準）＆ 競合優位性",
+                r1T: "取引手数料：20%", r1D: "余剰販売の成約手数料。MottaiNow（35%）より低く設定し、小売の導入障壁を下げつつ決済手数料（3.2–3.6%）を十分に吸収。",
+                r2T: "月額SaaS：¥50,000 / 店舗", r2D: "惣菜・生鮮特化の需要予測＆動的価格ダッシュボード。ForecastLab（月¥6万・加工食品中心）に対し、最大ロス源の惣菜で差別化。",
+                r3T: "B2B・帰り便マッチング料", r3D: "浪速食品の余剰在庫や奈良農協の規格外品（15%）を飲食店・加工業者へ仲介。空の店舗配送帰り便を活用し冷蔵物流コストを圧縮。",
+                cm1: "プレーヤー", cm2: "惣菜・生鮮特化", cm3: "共食い防止AI価格", cm4: "他社展開 / B2B連携", cm5: "弱み・限界",
+                cf1: "◎ 当日惣菜・生鮮に特化", cf2: "◎ 5原則＋価格帯別予測", cf3: "◎ 複数小売＋飲食店＋農協", cf4: "初期の店舗・ユーザー獲得（パイロットで実証）",
+                ch3: "✕ 社内専用（外販なし）", ch4: "山吹など他社スーパーは利用不可",
+                cmn2: "✕ 定額詰め合わせ袋", cmn4: "手数料35%・郊外に弱い・品質苦情",
+                cfl1: "✕ 加工食品中心", cfl4: "月¥6万・惣菜に弱く導入が重い", csr4: "取扱量が少なく当日惣菜に不向き",
+                s5Tag: "05 / Yamabuki Next Table Pilot Plan", s5Title: "12週間・5店舗パイロット計画 ＆ KPI合意案",
+                s5Desc: "Next Tableの全条件（無償・30分以内・期限切れ販売禁止・HACCP・国内匿名保管・IP帰属）を完全遵守し、最大1,500万円の初年度契約獲得を目指します。",
+                kpiTblTitle: "パイロットKPI（Exhibit 5–7 現状値 vs 目標値）", kt1: "領域", kt2: "現状（Baseline）", kt3: "12週間目標（Target）",
+                kr1a: "事業KPI①：惣菜ロス削減", kr1b: "¥65k/店/日（年20.25億）", kr1c: "ロス額 20–30%削減",
+                kr2a: "事業KPI②：定価共食い防止", kr2b: "25%乗換リスク（CFO懸念）", kr2c: "19時前定価売上 ≥98%維持",
+                kr3a: "現場KPI：夕方作業時間", kr3b: "50–70分/店/日", kr3c: "≤15分/店/日（上限30分厳守）",
+                kr4a: "社会・環境KPI：廃棄削減量", kr4b: "119kg/店/日・寄付14t/年", kr4c: "可食廃棄 -25%＋帰り便冷蔵寄付",
+                compTitle: "Next Table 制約クリア＆正味価値試算",
+                cp1: "<strong>規模：</strong>5店舗 × 12週間（420店舗日）・惣菜カテゴリー集中",
+                cp2: "<strong>安全・法令：</strong>消費期限内のみ販売・HACCP温度管理ログ記録",
+                cp3: "<strong>データ・知財：</strong>国内匿名保管・NDA締結・IPはスタートアップ帰属",
+                nvBoxT: "山吹への正味価値（全85店舗展開時ポテンシャル）",
+                nvBoxD: "パイロット5店舗で<strong>約590万円の正味価値</strong>を実証後、85店舗展開すれば年間<strong>約2.5〜3.5億円の純増益</strong>（営業利益8.7億円を+30%以上押し上げ）が見込め、初年度最大1,500万円契約のROIは極めて高い。",
+                s6Tag: "06 / 3-Year Financials, Beyond Yamabuki & Day 2", s6Title: "3ヶ年財務計画・山吹以外へのスケール・Day2実装計画",
+                s6Desc: "Exhibit 8のコスト基準（エンジニア¥7–10M、MVP ¥3–8M、B2B CAC ¥6–20万等）に基づき、3年目で山吹依存度15%未満の独立成長を実現します。",
+                fCol0: "指標（仮定：Exhibit 8基準）", fCol1: "Year 1（実証・初期獲得）", fCol2: "Year 2（関西拡大・黒字化）", fCol3: "Year 3（広域スケール）",
+                fr1: "導入店舗数（小売）", fr1s: "(山吹＋関西地場)", fr2s: "(関西2,900店の7.5%)", fr3s: "(関西＋関東展開)",
+                fr2: "B2Bバイヤー（飲食店・加工）", fr3: "年間売上高（SaaS＋手数料）", fr4: "営業利益（損益分岐：20–24ヶ月目）", fr5: "山吹リテール売上比率",
+                fundNeed: "<strong>必要シード資金：¥3,000万円</strong>（MVP開発¥6M、エンジニア2名¥16M、HACCP・安全体制¥2M、パイロット運営・営業¥6M）",
+                unitEco: "<strong>ユニットエコノミクス：</strong>B2B 1店舗LTV ¥180万 / CAC ¥12万 ＝ <strong>LTV/CAC 15x</strong>",
+                riskTitle: "主要リスクと対策（審査員Q&A対応）",
+                rk1T: "1. 現場定着リスク（平均56歳・2023年失敗の再現）", rk1D: "大きなボタンの1画面タブレットUI＋写真登録のみ。値札貼り（50分）より確実に短い15分以内を保証。",
+                rk2T: "2. 食品安全・寄付の免責リスク（HACCP）", rk2D: "消費期限内のみ取扱。帰り便トラックの冷蔵温度ログを自動記録し、B2B/非営利間の責任分界を契約明文化。",
+                rk3T: "3. 山吹の契約非更新リスク", rk3D: "独占契約なし・IP自社帰属を活かし、6ヶ月の優先交渉期間後は関西2,900スーパー・浪速食品紹介先へ即横展開。",
+                d2Title: "明日（Day 2）構築する動くプロトタイプ",
+                d2Desc: "静的モックではなく、山吹の店舗スタッフ・消費者・居酒屋の3者が実際に操作できるエンドツーエンドWebアプリを実装します。",
+                d2i1: "<strong>店舗タブレット画面（15分Ops）：</strong>18:30に惣菜余剰を1タップ登録 ➔ 天候・在庫連動AIが5原則に基づき19:00以降の浮動価格を自動算出。",
+                d2i2: "<strong>消費者 Click & Collect 画面：</strong>リアルタイム価格で予約決済 ➔ 店舗受取QRコード発行（レジ待ちゼロ）。",
+                d2i3: "<strong>B2B 14時マッチング＆CFOダッシュボード：</strong>居酒屋向け一括引取アラートと、19時前定価売上（共食いゼロ）のリアルタイム監視画面。",
+                footerNote: "※ 山吹リテールHD等の数値はCase 02公式資料に基づき、スタートアップ財務計画はExhibit 8ベンチマークからの試算仮定です。"
+            },
+            en: {
+                nav1: "1. Problem", nav2: "2. Solution", nav3: "3. Simulator", nav4: "4. Business", nav5: "5. Pilot", nav6: "6. Financials",
+                btnPrint: "Save PDF",
+                heroBadge: 'NextGen Hackacase 2026 · Case 02 "Beyond the Shelf" · Yamabuki Next Table Proposal',
+                heroTitle: "FreshFlow: Turning ¥5.9B in Post-6 PM Food Shrink<br class='hidden sm:inline'>into Net Profit via Guardrailed Dynamic Pricing",
+                heroSub: "An independent startup tackling Yamabuki Retail HD's ¥5.93B annual food shrink (~7x its ¥870M operating profit). Combining CFO-safe Guardrailed AI Dynamic Pricing with a 15-minute store workflow to scale from Yamabuki's pilot to 2,900 Kansai supermarkets & 95,000 restaurants.",
+                unitOku: "B", unitMin: "min/day", unitTarget: "Target",
+                kpiHero1Label: "FY2025 Total Shrink", kpiHero1Desc: "¥3.76B Markdowns + ¥2.16B Disposal ≈ 7x Operating Profit (¥870M / 0.7%)",
+                kpiHero2Label: "#1 Shrink: Deli & Bento", kpiHero2Desc: "Same-day shelf life · ±27% forecast error · ~¥65k/store/day lost",
+                kpiHero3Label: "Store Staff Workload", kpiHero3Desc: "Strictly within Next Table's ≤30 min limit; replaces 50–70 min sticker work",
+                kpiHero4Label: "Cannibalization Target", kpiHero4Desc: "After 7 PM only, 50% floor, stock-triggered—protecting full-price sales",
+                s1Tag: "01 / Problem, Root Cause & Market", s1Title: "The 7-Step Vicious Loop Behind Post-6 PM Waste",
+                s1Desc: "Combining Case 02 data with our team's brainstorm board reveals a single self-reinforcing loop: guesswork ordering → manual 8 PM markdowns → misreading bargain sales as full-price demand.",
+                loopTitle: "Structural Negative Loop (Team Brainstorm × Case 02)", loopKey: "Orange = Fatal bottleneck closing the loop",
+                l1T: "Store overproduces", l1D: "Deli forecasts are off by ±27% per item/day, relying on gut feel.",
+                l2T: "Night leftovers", l2D: "Same-day deli/bento cannot be sold tomorrow (Yamabuki rule).",
+                l3T: "Stickers & waste box", l3D: "50–70 min/store/day. Only 1 deli staff after 7 PM (avg age 56).",
+                l4T: "Waste & 0.7% margin", l4D: "119 kg wasted/store/day; operating margin squeezed to 0.7%.",
+                l5T: "Daytime feels expensive", l5D: "2025 Food CPI +6.8%, rice +67.5%. Fewer items bought per visit.",
+                l6T: "Shoppers wait for 8 PM", l6D: "25% would shift full-price buying (31% students, 29% families).",
+                l7Badge: "Data Trap", l7T: "Store misreads 'sold out at ¥200' as ¥398 demand & overproduces again",
+                l7D: "No live stock, 9% batch barcodes, monthly waste only. Bargain clearances pollute demand data, locking the store into chronic overproduction.",
+                ex1Title: "Exhibit 1: Yamabuki FY2025 Shrink by Category (¥ Million)", ex1Total: "Total ¥5,927M",
+                cat1: "Deli, bento & sushi (Same day)", cat2: "Fresh produce (2–7 days)", cat3: "Seafood (1–4 days)", cat4: "Meat (1–4 days)", cat5: "In-store bakery (1–2 days)", cat6: "Grocery, dairy & other",
+                legMark: "Markdowns (Forgone Rev ¥3,763M)", legDisp: "Disposal (Cost ¥2,164M)",
+                mktTitle: "Market Opportunity (Exhibit 2)", m1L: "Japan Food Waste", m2L: "Kansai B2C Surplus", m3L: "Kansai B2B Demand", m4L: "Kansai Targets", m4S: "Supermarkets / Restaurants",
+                failTitle: "Design Lessons from Yamabuki's Past Failures",
+                fail1: "<strong>Online Grocery (-¥640M loss):</strong> ¥550–900/order delivery killed margins ➔ <strong>Click & Collect first</strong> to avoid delivery losses.",
+                fail2: "<strong>2023 Markdown Device (9/12 quit in 6 wks):</strong> Ignored weather/events & added work ➔ <strong>Weather-aware AI + 15-min simple UI</strong>.",
+                s2Tag: "02 / Product & Service Solution", s2Title: "3 Core Pillars & 5 Guardrails That Protect Full-Price Sales",
+                s2Desc: "Engineered specifically to satisfy Finance (CFO), Store Ops (avg age 56, 1 staff after 7 PM), and IT (no live stock).",
+                p1T: "1. Guardrailed AI Dynamic Pricing", p1D: "U.S. stadium floating pricing adapted for supermarkets, eliminating CFO cannibalization & data-pollution fears.",
+                g1: "<strong>① Stock-triggered (not clock):</strong> Drops only on excess stock—no schedule to game.",
+                g2: "<strong>② 50% off floor:</strong> Matches current sticker floor. Never ¥100 bento.",
+                g3: "<strong>③ Starts after 7:00 PM only:</strong> Fully protects full-price dinner shoppers.",
+                g4: "<strong>④ Price-level demand split:</strong> Logs ¥398 vs ¥300 vs ¥200 separately to fix ±27% error.",
+                g5: "<strong>⑤ Cannibalization KPI:</strong> Tracks pre-7 PM full-price deli sales vs control stores.",
+                p2T: "2. B2C Pre-Order × B2B 2 PM Matching", p2D: "Dual channels directly addressing Exhibit 3–4 consumer and business research.",
+                p2B2cT: "🛍️ B2C Click & Collect (Fast Buy)", p2B2cD: "Captures 49% family & 58% young worker app-reserve demand with zero checkout wait and zero delivery loss.",
+                p2B2bT: "🍽️ B2B 2 PM Bulk Matching", p2B2bD: "Connects izakayas (63% interested, want 2 PM notice) & processors (77%, ¥30–80/kg) with Naniwa Shokuhin & Nara Co-op (15% rejected produce) via empty return trucks.",
+                p3T: "3. 15-Min Store Ops (No POS Overhaul)", p3D: "Works with Yamabuki's existing 12-month daily sales/markdown data—zero live-stock dependency.",
+                w1: "<strong>1 Shelf Photo or Tap (<10 min):</strong> Log surplus buckets at 18:30.",
+                w2: "<strong>AI Auto-Pricing (0 min):</strong> Publishes weather/stock-adjusted prices at 19:00.",
+                w3: "<strong>QR Fast Pickup (<5 min):</strong> Pre-paid; replaces 50–70 min sticker/waste work.",
+                s3Tag: "03 / Interactive Pricing & Net Value Simulator", s3Title: "AI Dynamic Pricing & Yamabuki Net Value Simulator",
+                s3Desc: "Toggle weather, surplus level, and Guardrails ON/OFF to see how FreshFlow protects full-price sales and maximizes net value.",
+                simWLabel: "Weather:", simWSunny: "☀️ Sunny", simWRainy: "🌧️ Rain / Typhoon",
+                simSLabel: "18:30 Surplus:", simSNorm: "📦 Normal", simSHigh: "📦📦 High Overstock",
+                simGLabel: "Guardrails:", simGOn: "🛡️ 5 Rules ON", simGOff: "⚠️ Uncontrolled OFF",
+                chartTitle: "¥398 Bento Price Curve (17:00 – 21:00)", chartBase: "Traditional (8 PM 50% off)", chartDyn: "FreshFlow Price",
+                simDisclaimer: "* Illustrative PoC estimates based on Case 02 Exhibit 5–8 benchmarks (¥65k/store/day deli shrink, ¥95/kg incineration).",
+                mSell: "Sell-Through", mTime: "Staff Workload", mRec: "Recovered Rev (store/day)", mWaste: "Disposal Saved (¥95/kg)",
+                mCann: "Cannibalization Deduction", mNetDay: "Net Value (store/day)", mNetPilotLabel: "5-Store × 12-Week (420 Store-Days) Est. Net Value",
+                s4Tag: "04 / Business Model & Competition", s4Title: "Revenue Model (Exhibit 8 Benchmarks) & Competitive Edge",
+                r1T: "Take Rate: 20%", r1D: "Commission on B2C/B2B surplus sales—undercutting MottaiNow (35%) while comfortably covering 3.2–3.6% payment fees.",
+                r2T: "Retail SaaS: ¥50,000 / store / mo", r2D: "Deli & fresh demand-forecasting + dynamic pricing dashboard—beating ForecastLab (¥60k/mo, packaged goods only).",
+                r3T: "B2B & Return-Truck Matching Fee", r3D: "Brokering Naniwa Shokuhin overstocks & Nara Co-op imperfect produce (15%) using empty returning delivery trucks.",
+                cm1: "Player", cm2: "Deli & Fresh Focus", cm3: "Guardrailed AI Pricing", cm4: "Multi-Retailer / B2B", cm5: "Key Weakness",
+                cf1: "◎ Built for same-day deli/fresh", cf2: "◎ 5 Rules + price-split data", cf3: "◎ Multi-supermarket + B2B", cf4: "Early store/user acquisition (solved via pilot)",
+                ch3: "✕ Internal only (not for sale)", ch4: "Unavailable to Yamabuki or regional chains",
+                cmn2: "✕ Fixed mystery bags", cmn4: "35% fee, weak suburbs, bag quality complaints",
+                cfl1: "✕ Packaged goods only", cfl4: "¥60k/mo, weak on deli, slow setup", csr4: "Small volumes, unsuitable for same-day deli",
+                s5Tag: "05 / Yamabuki Next Table Pilot Plan", s5Title: "12-Week, 5-Store Pilot Plan & KPIs",
+                s5Desc: "100% compliant with Next Table limits (unpaid, ≤30 min/day, no expired sales, HACCP, Japan data storage, startup retains IP) to earn the up-to-¥15M Year 1 contract.",
+                kpiTblTitle: "Pilot KPIs (Exhibits 5–7 Baseline vs Target)", kt1: "Dimension", kt2: "Baseline", kt3: "12-Week Target",
+                kr1a: "Commercial KPI 1: Deli Shrink", kr1b: "¥65k/store/day (¥2.03B/yr)", kr1c: "20–30% shrink reduction",
+                kr2a: "Commercial KPI 2: Anti-Cannibalization", kr2b: "25% shift risk (CFO fear)", kr2c: "Pre-7 PM full-price sales ≥98%",
+                kr3a: "Ops KPI: Evening Staff Time", kr3b: "50–70 min/store/day", kr3c: "≤15 min/store/day (limit ≤30)",
+                kr4a: "Social/Env KPI: Waste Diverted", kr4b: "119 kg/store/day · 14t donated", kr4c: "-25% edible waste + chilled donation",
+                compTitle: "Next Table Compliance & Net Value",
+                cp1: "<strong>Scope:</strong> 5 stores × 12 weeks (420 store-days), focused on Deli/Bento",
+                cp2: "<strong>Safety:</strong> Strictly within use-by date + HACCP chilled temperature logs",
+                cp3: "<strong>Data & IP:</strong> Anonymized in Japan under NDA; IP stays with FreshFlow",
+                nvBoxT: "Net Value Potential (85-Store Rollout)",
+                nvBoxD: "Proving <strong>~¥5.9M net value</strong> across 5 pilot stores unlocks <strong>¥250–350M/yr net profit</strong> across all 85 stores (+30%+ boost to ¥870M OP), making the up-to-¥15M Year 1 contract an easy ROI.",
+                s6Tag: "06 / 3-Year Financials, Beyond Yamabuki & Day 2", s6Title: "3-Year Financials, Beyond-Yamabuki Scale & Day 2 Blueprint",
+                s6Desc: "Built on Exhibit 8 cost benchmarks (Engineers ¥7–10M, MVP ¥3–8M, B2B CAC ¥60–200k), reducing Yamabuki revenue share below 15% by Year 3.",
+                fCol0: "Metric (Exhibit 8 Assumptions)", fCol1: "Year 1 (Pilot & Launch)", fCol2: "Year 2 (Kansai Scale)", fCol3: "Year 3 (Regional Scale)",
+                fr1: "Retail Stores", fr1s: "(Yamabuki + local)", fr2s: "(7.5% of 2,900 Kansai)", fr3s: "(Kansai + Kanto)",
+                fr2: "B2B Buyers (Restaurants/Proc.)", fr3: "Annual Revenue (SaaS + Fees)", fr4: "Operating Profit (Break-even Mo 20–24)", fr5: "Yamabuki Revenue Share",
+                fundNeed: "<strong>Seed Ask: ¥30M</strong> (MVP ¥6M, 2 Engineers ¥16M, HACCP/Safety ¥2M, Pilot Ops & Sales ¥6M)",
+                unitEco: "<strong>Unit Economics:</strong> B2B Store LTV ¥1.8M / CAC ¥120k = <strong>15x LTV/CAC</strong>",
+                riskTitle: "Key Risks & Mitigations (Judge Q&A)",
+                rk1T: "1. Staff Adoption (Avg Age 56 / 2023 Pilot Failure)", rk1D: "Single-screen large-button tablet + 1 photo. Guaranteed ≤15 min/day—faster than 50-min stickers.",
+                rk2T: "2. HACCP & Donation Liability", rk2D: "Zero expired sales. Automated cold-chain logs on return trucks + clear B2B/non-profit liability terms.",
+                rk3T: "3. Yamabuki Non-Renewal Risk", rk3D: "Non-exclusive with full IP ownership. After 6-mo Kansai first-right, scale rapidly to 2,900 Kansai supermarkets.",
+                d2Title: "Day 2 Working Prototype Blueprint",
+                d2Desc: "Building a live, end-to-end web app (not a static mockup) connecting Store Staff, Shoppers, and Izakayas.",
+                d2i1: "<strong>Store Tablet (15-Min Ops):</strong> 1-tap 18:30 surplus input ➔ Weather/stock AI outputs guardrailed post-7 PM prices.",
+                d2i2: "<strong>Consumer Click & Collect:</strong> Live dynamic pricing reservation ➔ Instant QR pickup pass (zero queue).",
+                d2i3: "<strong>B2B 2 PM Alert & CFO Dashboard:</strong> Izakaya bulk-claim flow + live pre-7 PM full-price cannibalization monitor.",
+                footerNote: "* Yamabuki figures are from Case 02 materials; startup projections are illustrative assumptions based on Exhibit 8 benchmarks."
+            }
+        };
+
+        // Simulator State & Logic
+        let lang = 'ja';
+        let sim = { weather: 'sunny', surplus: 'normal', guard: 'on' };
+
+        const simData = {
+            sunny_normal_on:  { prices: [398, 398, 398, 340, 290, 250, 220], sell: 88, rec: 16200, waste: 1900, cann: 800,  ja: "19時以降・下限50%のガードレールにより、定価売上を守りながら純増益を創出します。", en: "Post-7 PM & 50% floor guardrails protect full-price dinner sales while generating strong net profit." },
+            sunny_high_on:    { prices: [398, 398, 398, 310, 250, 215, 199], sell: 91, rec: 21500, waste: 2800, cann: 1100, ja: "大量余剰を18:30に検知し、19時から下限50%（¥199）まで段階的に値下げ。廃棄を大幅圧縮。", en: "High surplus detected at 18:30: steps down from 19:00 to the 50% floor (¥199), slashing disposal." },
+            rainy_normal_on:  { prices: [398, 398, 398, 320, 265, 225, 199], sell: 85, rec: 15400, waste: 2100, cann: 700,  ja: "雨天の来客減をAIが織り込み、19時直後から素早く最適価格へ移行して売り切ります。", en: "AI factors in rainy foot-traffic drop, adjusting faster right at 19:00 to clear stock safely." },
+            rainy_high_on:    { prices: [398, 398, 398, 295, 235, 205, 199], sell: 89, rec: 20200, waste: 3100, cann: 950,  ja: "雨天×大量余剰の最大ロス局面。下限¥199を守りつつアプリ通知で近隣客へリーチ。", en: "Highest risk (Rain + Overstock): holds ¥199 floor while triggering local pickup alerts." },
+            sunny_normal_off: { prices: [398, 350, 290, 220, 170, 140, 110], sell: 95, rec: 11800, waste: 2100, cann: 9200, ja: "⚠️ 17時台からの無制限値下げにより夕食定価客が流出（共食い-¥9,200）。CFO基準で正味価値が激減！", en: "⚠️ Uncontrolled drops before 7 PM cause severe cannibalization (-¥9,200), destroying net value!" },
+            sunny_high_off:   { prices: [398, 330, 260, 190, 150, 120, 100], sell: 96, rec: 13500, waste: 2900, cann: 11500,ja: "⚠️ 完売しても¥100弁当化で定価売上が崩壊。翌日も過剰生産ループ（Step 7）が悪化します。", en: "⚠️ Sells out at ¥100, but destroys full-price margin and worsens the Step 7 overproduction loop." },
+            rainy_normal_off: { prices: [398, 340, 270, 200, 160, 130, 105], sell: 93, rec: 11000, waste: 2200, cann: 8800, ja: "⚠️ ガードレールなしでは共食い控除が回収売上を相殺し、山吹の利益に貢献できません。", en: "⚠️ Without guardrails, cannibalization wipes out recovered revenue—unacceptable to the CFO." },
+            rainy_high_off:   { prices: [398, 310, 240, 180, 140, 110, 100], sell: 95, rec: 12800, waste: 3200, cann: 10800,ja: "⚠️ 大量余剰でも無制限値下げはブランド毀損と大幅な定価流出を招きます。", en: "⚠️ Even in high overstock, uncontrolled markdowns damage brand freshness and net margin." }
+        };
+
+        function renderChart(prices) {
+            const times = ['17:00', '17:40', '18:20', '19:00', '19:40', '20:20', '21:00'];
+            const trad  = [398, 398, 398, 398, 398, 199, 199];
+            const W = 560, H = 220, padL = 46, padR = 20, padT = 20, padB = 32;
+            const plotW = W - padL - padR, plotH = H - padT - padB;
+            const x = i => padL + (i / (times.length - 1)) * plotW;
+            const y = v => padT + ((420 - v) / 340) * plotH;
+
+            const toPath = arr => arr.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+            const tradPath = toPath(trad);
+            const dynPath = toPath(prices);
+            const dynColor = sim.guard === 'on' ? '#17694f' : '#e2532d';
+
+            let grid = '';
+            [400, 300, 199, 100].forEach(val => {
+                const yy = y(val).toFixed(1);
+                const isFloor = val === 199;
+                grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="${isFloor ? '#f59e0b' : '#e2e8f0'}" stroke-dasharray="${isFloor ? '4,3' : '0'}" stroke-width="1"/>`;
+                grid += `<text x="${padL-6}" y="${Number(yy)+4}" text-anchor="end" font-size="10" fill="${isFloor ? '#b45309' : '#64748b'}" font-weight="${isFloor ? '700' : '500'}">¥${val}</text>`;
+            });
+
+            let xLabels = '';
+            times.forEach((t, i) => {
+                xLabels += `<text x="${x(i).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" fill="${t==='19:00' ? '#17694f' : '#64748b'}" font-weight="${t==='19:00' ? '700' : '500'}">${t}</text>`;
+            });
+
+            const points = prices.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4" fill="${dynColor}" stroke="#fff" stroke-width="1.5"/>`).join('');
+
+            // 19:00 vertical guardrail line
+            const x19 = x(3).toFixed(1);
+            const svg = `
+                <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Dynamic Pricing Curve">
+                    ${grid}
+                    <line x1="${x19}" y1="${padT}" x2="${x19}" y2="${H-padB}" stroke="#17694f" stroke-dasharray="3,3" stroke-opacity="0.4"/>
+                    <path d="${tradPath}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5"/>
+                    <path d="${dynPath}" fill="none" stroke="${dynColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    ${points}
+                    ${xLabels}
+                </svg>`;
+            document.getElementById('svgChartContainer').innerHTML = svg;
+        }
+
+        function updateSimulator() {
+            const key = `${sim.weather}_${sim.surplus}_${sim.guard}`;
+            const d = simData[key];
+            const fee = Math.round(d.rec * 0.20); // 20% take rate
+            const netDay = d.rec + d.waste - d.cann - fee;
+            const netPilot = netDay * 420; // 5 stores x 12 weeks (84 days) = 420 store-days
+
+            renderChart(d.prices);
+            document.getElementById('out-sell').textContent = `${d.sell}%`;
+            document.getElementById('out-rec').textContent = `+¥${d.rec.toLocaleString()}`;
+            document.getElementById('out-waste').textContent = `+¥${d.waste.toLocaleString()}`;
+            document.getElementById('out-cann').textContent = `-¥${d.cann.toLocaleString()}`;
+            document.getElementById('out-net-day').textContent = `${netDay >= 0 ? '+' : ''}¥${netDay.toLocaleString()}`;
+            document.getElementById('out-net-day').className = `font-num text-lg font-extrabold ${netDay >= 0 ? 'text-[#17694f]' : 'text-[#e2532d]'}`;
+
+            const pilotM = (netPilot / 1000000).toFixed(2);
+            const pilotMan = Math.round(netPilot / 10000).toLocaleString();
+            document.getElementById('out-net-pilot').textContent = lang === 'ja'
+                ? `${netPilot >= 0 ? '+' : ''}¥${pilotM}M（約${pilotMan}万円）`
+                : `${netPilot >= 0 ? '+' : ''}¥${pilotM}M`;
+            document.getElementById('out-insight').textContent = d[lang];
+
+            const box = document.getElementById('net-pilot-box');
+            box.className = sim.guard === 'on'
+                ? 'p-4 rounded-2xl bg-[#17694f] text-white'
+                : 'p-4 rounded-2xl bg-[#e2532d] text-white';
+        }
+
+        function setSim(type, val) {
+            sim[type] = val;
+            document.getElementById('w-sunny').className = sim.weather === 'sunny' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-amber-600 shadow-sm' : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500';
+            document.getElementById('w-rainy').className = sim.weather === 'rainy' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-sky-600 shadow-sm' : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500';
+            document.getElementById('s-normal').className = sim.surplus === 'normal' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-[#17694f] shadow-sm' : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500';
+            document.getElementById('s-high').className = sim.surplus === 'high' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-[#e2532d] shadow-sm' : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500';
+            document.getElementById('g-on').className = sim.guard === 'on' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-[#17694f] text-white shadow-sm' : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500';
+            document.getElementById('g-off').className = sim.guard === 'off' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-[#e2532d] text-white shadow-sm' : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500';
+            updateSimulator();
+        }
+
+        function setLanguage(l) {
+            lang = l;
+            document.documentElement.lang = l;
+            document.getElementById('btn-ja').className = l === 'ja' ? 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-[#17694f] text-white shadow-sm' : 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900';
+            document.getElementById('btn-en').className = l === 'en' ? 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-[#17694f] text-white shadow-sm' : 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900';
+
+            const dict = i18n[l];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            updateSimulator();
+        }
+
+        window.onload = function() {
+            updateSimulator();
+        };
+    </script>
+</body>
+</html>
