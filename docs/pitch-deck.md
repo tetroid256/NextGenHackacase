@@ -37,7 +37,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - Problem
 - Each evening a deli chief plans tomorrow’s cooking in a spreadsheet, with forecasts off by ±27%. After 7 p.m., one worker clears the surplus with “50% off” stickers by instinct, 50–70 minutes a night. A 2023 markdown device was dropped because it ignored the weather and local events. Food still ends up in the bin: 38 kg in one store on one October night.
 - ¥2.0bn
-- Discounts ¥1,280m + food binned ¥745m = ¥2,025m a year Per store (85 stores): about ¥24m Yamabuki’s whole profit is ¥870m, so this loss is 2.3× bigger
+- Discounts ¥1,280m + food binned ¥745m = ¥2,025m a year Per store (85 stores): about ¥24m Yamabuki’s operating profit (what’s left after all costs) is ¥870m: this loss is 2.3× bigger
 - ¥745m
 - of deli food binned, at cost: the part we cut first
 - 3.2% vs 6.3%
