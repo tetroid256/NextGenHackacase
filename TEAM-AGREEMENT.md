@@ -36,7 +36,7 @@ Every idea must pass **4 tests from the case**:
 |---|---|---|
 | Evening cooking plan (how much to cook) | **Pilot, the core** | Food not cooked can't be wasted; uses daily sales |
 | QR pre-orders at normal price | **Pilot** | Known demand; no app; no lost full-price sales |
-| Prices for leftovers, 2–3 fixed times, never below 50% off | **Pilot** | Replaces 50–70 min of stickers |
+| Prices for leftovers: depth follows what's left (formula: `docs/ideas/markdown-logic.md`), never above the normal price or below 50% off | **Pilot** | Replaces 50–70 min of stickers |
 | Never above the normal price (cap 0%) | **Pilot** | Team decision: food prices +6.8% and customers falling (Exh. 6); when stock is low, simply no discount |
 | Printed batch labels | **Pilot** | Only 9% of deli items have batch codes (Exh. 5) |
 | One-tap weigh of binned food at close | **Pilot** | Needed to measure the KPIs |
@@ -113,7 +113,7 @@ Links: [Pitch deck](https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ) · [Live 
 |---|---|---|
 | 夕方の製造計画（何個作るか） | **パイロットの中核** | 作らなければ捨てない。日別売上で動く |
 | 通常価格でのQR事前予約 | **パイロット** | 確実な需要がわかる。アプリ不要。定価売上を減らさない |
-| 残りの価格（決まった時刻に2〜3回、50%引きまで） | **パイロット** | 50〜70分のシール貼りを置き換える |
+| 残りの価格（残りの量で値引きの深さを決める。式：`docs/ideas/markdown-logic.md`。通常価格より上げず、50%引きより下げない） | **パイロット** | 50〜70分のシール貼りを置き換える |
 | 通常価格より上げない（上限0%） | **パイロット** | チームで決定：食品価格+6.8%、客数も減少（Exh. 6）。在庫が少ないときは値引きしないだけ |
 | 印刷のバッチラベル | **パイロット** | バッチバーコードがある惣菜は9%だけ（Exh. 5） |
 | 閉店時の廃棄量を1タップで記録 | **パイロット** | KPIを測るために必要 |

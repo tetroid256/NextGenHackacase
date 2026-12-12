@@ -89,7 +89,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - 3 · Product
 - **Users:** the deli chief and deli worker (tablet), shoppers (QR pre-order page, no app), the store manager and head office (dashboard)
 - Evening · plan
-- Tomorrow’s number per item: the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don’t count as demand. The chief decides.
+- Tomorrow’s number per item: the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don’t count as demand. The chief decides; one tap records why they changed it.
 - By 2 p.m. · pre-order
 - Shoppers scan a QR code and reserve tomorrow’s bento at the normal price, locked. Tonight’s plan includes them.
 - 6–9 p.m. · price what’s left
@@ -141,7 +141,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - 5 · Financial viability
 - **Sales formula:** paying stores × ¥50,000 × 12 months. FY2028: 200 × ¥50k × 12 = ¥120m. From year 3, plus marketplace orders × average order × 15% (not included).
 - *Year one: Yamabuki’s Next Table contract (up to ¥15m = 25 stores × ¥600k). FY2028: all 85 Yamabuki stores plus 115 at other chains. Costs: 4 → 7 → 10 staff, cloud, sales and onboarding, plus ≈¥100k a year to serve each store.
-- **Key assumption, store growth:** with half the stores in FY2028 (100), we lose ¥5m and break even in FY2029; the ¥40m seed still covers it.
+- **Key assumption, store growth:** with half the stores in FY2028 (100), we lose ¥5m and break even in FY2029; the ¥40m seed still covers it. Even if every new store cost the full ¥200k to win (¥35m in FY2028), FY2028 still makes +¥10m.
 - Unit economics, per store
 - LTV = ¥500k gross profit a year (¥600k − ¥100k to serve) × 3 years = ¥1.5m. CAC up to ¥200k. **LTV ÷ CAC ≈ 7.5×**, above the 3× rule; payback in about 5 months.
 - Raise ¥40m seed

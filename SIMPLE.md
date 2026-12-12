@@ -79,6 +79,15 @@ The simplest explanation of our idea: what we do, what we suggest, a real-day ex
 
 **データはある？** あります。パイロットでは品目ごと・日ごとの売上と値引きの12か月分がもらえます（Exh. 9）。ないのは日中のリアルタイム在庫だけ。だから18:30に残りを手で数えます。
 
+### ⭐ いちばんの売り：チーフの「なぜ変えたか」を集める
+
+AIの予測と値引きは、他社（大手）もやっています。私たちの違いは、**チーフがAIの提案を変えるたびに、1タップで理由を記録すること**（例：近くで特売、地域のイベント、調理の人が休み、材料が余っている、その他）。
+経験のあるチーフ（廃棄3.2%）の判断が、他の店（6.3%）にも届きます。他社は「AIの理由を見せる」。私たちは「**人の理由を集める**」。これが真似されにくい資産です。詳しく：`docs/frameworks.md` §10
+
+### 🏷️ 値引き率はどう決めるの？（チームの提案）
+
+候補（0・20・30・50%）ごとに「閉店までにいくら入るか」を計算して、一番多いものを選びます。残りが売れる見込みより少なければ、自動的に**値引きなし**。50%引きは最後の60分だけ。詳しい式と例：`docs/ideas/markdown-logic.md`
+
 ### 😩➡️😊 使う前と後
 
 **ひとことで：チーフの「勘とスプレッドシート」を、AIの提案に置き換えます。でも決めるのはチーフです。** 🧑‍🍳
@@ -225,6 +234,8 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 |---|---|
 | AIはどうやって作る数を決めるの？ | 直近4週の同じ曜日の平均に、天気・イベント・予約を足し引き。半額で売れた分は需要と数えない。最後はチーフが決める。 |
 | 他に良くなることは？ | 作る数が前の日の夕方に決まるので、材料（鶏肉・米・野菜）の発注も合わせられます。材料の無駄も減るおまけ。ケースに数字がないので、金額には入れていません。 |
+| 予約が100件あったら、探すのに時間がかかる？ | 探しません。予約分は朝に作ってラベル（番号と受取時間）を貼り、番号順の受取棚に並べます。客はスマホの番号を見て棚から取り、レジでQRを読むだけ。目標2%なら1店1日約26件で、受取時間も分かれます。 |
+| 大手（バローやソフトバンクなど）と何が違う？ | 彼らはAIの理由を見せる。私たちはチーフの理由を1タップで集め、他の店に広げる。 |
 | なぜ値上げしないの？ | 食品価格が上がり、客数も減っているから。通常価格より高くしません。 |
 | 2023年の端末は失敗したのに、なぜうまくいく？ | 夜に1人で使うのではなく、夕方にチーフが計画で使うから。決めるのはチーフです。 |
 | 本当に30分以内？ | パイロットは上位10品目だけ。始める前に2店で時間を測ります。 |
@@ -232,7 +243,7 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 | 山吹以外にも売れる？ | 関西にスーパー約2,900店、全国に約22,000店。2年目から他のチェーンへ。 |
 
 ### 📚 もっと詳しく
-1枚の計画 → `TEAM-AGREEMENT.md` ・ 決めたことの記録 → `docs/progress.md` ・ スライド全文 → `docs/pitch-deck.md`
+1枚の計画 → `TEAM-AGREEMENT.md` ・ 思考法での点検 → `docs/frameworks.md` ・ 値引きの式 → `docs/ideas/markdown-logic.md` ・ 決めたことの記録 → `docs/progress.md` ・ スライド全文 → `docs/pitch-deck.md`
 
 ---
 
@@ -307,6 +318,15 @@ The dashboard shows, for example, "Yesterday: −2.1 kg waste, −¥4,800 in dis
 **Example:** the last 4 Saturdays averaged 50 karaage; rain is forecast (× 0.85) → about 42. Add 3 pre-orders → **45**. The chief checks and decides.
 
 **Do we have the data?** Yes. The pilot gives 12 months of daily sales and markdowns per item (Exh. 9). The only thing missing is live stock during the day, which is why leftovers are counted by hand at 6:30 p.m.
+
+### ⭐ Our highlight: collecting why chiefs change the plan
+
+Big players already do AI forecasting and markdowns. Our difference: **every time a chief changes the AI's suggestion, one tap records why** (e.g. a nearby sale, a local event, a cook off sick, spare ingredients, other).
+That spreads experienced chiefs' judgement (3.2% waste) to other stores (6.3%). Others **show the AI's reasons**; we **collect people's reasons**. That's the asset that's hard to copy. More: `docs/frameworks.md` §10
+
+### 🏷️ How is the markdown rate chosen? (team proposal)
+
+For each option (0 / 20 / 30 / 50%), compute how much money comes in by closing, and pick the largest. If less is left than we expect to sell, the answer is automatically **no discount**. 50% off only in the last 60 minutes. Full formula and examples: `docs/ideas/markdown-logic.md`
 
 ### 😩➡️😊 Before and after
 
@@ -454,6 +474,8 @@ What we don't know yet, the pilot is designed to measure. That's not a weak answ
 |---|---|
 | How does the AI decide the number? | The average of the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don't count as demand. The chief makes the final call. |
 | What else does it improve? | The cooking plan is set the evening before, so ingredient orders (chicken, rice, vegetables) can follow it. Less ingredient waste is a bonus. The case has no numbers for it, so we don't count it in the money. |
+| With 100 pre-orders, won't finding them take forever? | Nobody searches. Pre-ordered packs are made in the morning, labelled with a number and pickup time, and lined up on a pickup shelf in number order. Shoppers check the number on their phone, take their pack, and scan the QR at the till. At our 2% target it's about 26 a store a day, spread over pickup times. |
+| How are you different from big players (e.g. Valor, SoftBank)? | They show the AI's reasons. We collect the chief's reasons with one tap and spread them to other stores. |
 | Why not raise prices? | Food prices went up and customer numbers are falling. We never charge more than the normal price. |
 | The 2023 device failed. Why will this work? | It's used for planning in the evening by the chief, not by one tired worker at night. The chief decides. |
 | Is it really ≤30 minutes? | The pilot covers the top 10 items only, and we time the work in 2 stores before starting. |
@@ -461,4 +483,4 @@ What we don't know yet, the pilot is designed to measure. That's not a weak answ
 | Can you sell beyond Yamabuki? | About 2,900 supermarkets in Kansai and 22,000 in Japan. Other chains from year 2. |
 
 ### 📚 More detail
-One-page plan → `TEAM-AGREEMENT.md` · Decision log → `docs/progress.md` · Full slide text → `docs/pitch-deck.md`
+One-page plan → `TEAM-AGREEMENT.md` · Framework check → `docs/frameworks.md` · Markdown formula → `docs/ideas/markdown-logic.md` · Decision log → `docs/progress.md` · Full slide text → `docs/pitch-deck.md`
