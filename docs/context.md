@@ -147,8 +147,7 @@ Fictional company and data.
 
 ## 5. Open decisions
 
-- Product name: FreshFlow or Yūgata; team name for the cover.
-- One set of numbers (deck vs FreshFlow v2); take rate %; pre-order target %.
+- Numbers: the deck's set is the team's single set (FreshFlow v2's numbers are not used). Full slide text: `docs/pitch-deck.md`; decision log: `docs/progress.md`.
 - Decided (team, 12 Dec): **never above the normal price (cap 0%).** An earlier draft allowed a capped rise at peak demand; it was dropped because food prices rose 6.8% and rice 67.5% in 2025, shoppers buy fewer items, and customer transactions fell from 55.2m to 54.2m (Exh. 6). When stock is low, the AI simply doesn't discount.
 - Decided: product **FreshFlow**, team **Team FreshFlow**, take rate **15%** in year 3, pre-order target **5%** of deli sales in the pilot.
 - **Settled with `docs/alternatives.md`:**
