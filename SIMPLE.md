@@ -1,508 +1,461 @@
-# 🍱 FreshFlow in 2 minutes / 2分でわかるFreshFlow
+# 🍱 FreshFlow まとめ（これ1つで全部わかる）
 
-The simplest explanation of our idea: what we do, what we suggest, a real-day example, and every number with its source. If you read only one file, read this. You've got this! 💪
-いちばん簡単な説明です。1つだけ読むなら、これを読んでください。がんばろう！💪
+**English version: [SIMPLE.en.md](SIMPLE.en.md)**（内容は同じです）
 
-[English below](#english)
+チームの全員が「何をしているか・何を提案しているか・数字はどこから来たか・何が残っているか」をわかるための1ファイルです。12月12日 16:30時点の最新。がんばろう！💪
+
+**読み方：** 時間がなければ **第1章（1分）** だけ。ピッチ前は **第11章（スライド1枚ずつ）** と **第13章（Q&A）**。やることは **第14章・第15章**。
 
 ---
 
-## 日本語
+## 目次
+1. [1分でわかるFreshFlow](#1-1分でわかるfreshflow)
+2. [私たちは今、何をしているのか](#2-私たちは今何をしているのか)
+3. [問題](#3-問題)
+4. [解決策：FreshFlow](#4-解決策freshflow)
+5. [パイロット（最初の実験）](#5-パイロット最初の実験)
+6. [ビジネスモデル（だれが、いくら払うか）](#6-ビジネスモデルだれがいくら払うか)
+7. [競合と戦略](#7-競合と戦略)
+8. [財務（3年間のお金）](#8-財務3年間のお金)
+9. [実行計画とリスク](#9-実行計画とリスク)
+10. [すべての数字と出どころ](#10-すべての数字と出どころ)
+11. [スライド1枚ずつ：何を言っているか](#11-スライド1枚ずつ何を言っているか)
+12. [審査カードでの点の取り方](#12-審査カードでの点の取り方)
+13. [Q&A：聞かれそうな質問と答え](#13-qa聞かれそうな質問と答え)
+14. [残っている問題と、その解決方法](#14-残っている問題とその解決方法)
+15. [今日と明日のやることリスト](#15-今日と明日のやることリスト)
+16. [用語集](#16-用語集)
+17. [ファイルの地図](#17-ファイルの地図)
 
-### 🆕 最新の変更（12月12日 16:15時点）
+---
 
-- ⭐ プロダクト（5枚目）：「チーフが提案を変えた理由を1タップで記録」が一番の売り
-- 🏷️ 夜の値引き：残りの量・売れ方・**当日の天気**で決める。式は `docs/ideas/markdown-logic.md`
-- 💰 ビジネスモデル（4枚目）：支払い意欲の証拠、**¥4万と¥6万の価格テスト**、成長の3つの道、ワークショップの型（置き換える × サブスク）
-- 🔄 戦略（6枚目）：**フライホイール（データ）と最初のひと押し**
-- 📈 財務（8枚目）：店が半分でも大丈夫。**新しい店すべてにCAC20万円かかっても2年目は+1,000万円**
-- ✅ 実行（9枚目）：KPIの測り方と、続ける／やめるの基準
-- 🍱 予約の目標は**5%→2%**（1店1日約26件）。受取棚で探す手間なし
+## 1. 1分でわかるFreshFlow
 
-### 😱 問題
-スーパー「山吹」の惣菜売場は、**勘で作るので作りすぎます。**
-夜に残りを「半額」にして、それでも売れない分は**捨てています。**
-値引きと廃棄で**年20億円**の損。会社の利益の2倍以上です。
+| | |
+|---|---|
+| 😱 **問題** | スーパー「山吹」の惣菜売場は、**勘で作るので作りすぎる**。夜に「半額」シールを貼り、それでも売れない分は**捨てる**。値引き＋廃棄で**年20億円**の損。会社の利益（8.7億円）の2倍以上。 |
+| 💡 **答え** | **FreshFlowは「明日いくつ作るか」を教える**ソフト（店のタブレットで使う）。残った分には値引きを提案。**通常価格より高くはしない。** |
+| ✅ **なぜ効く** | **作らなければ、捨てることもない。** |
+| 🧪 **最初にやること** | 山吹の**5店で12週間**、作業は**1日30分以内**の実験（パイロット）。 |
+| 💰 **お金** | 店は**月5万円**払う。店は年に約**260万円**得をする（約4倍）。 |
 
-### 💡 私たちの答え
-**FreshFlowは、惣菜を「明日いくつ作るか」を教えます。**
-それでも残った分には、値引きを提案します。**通常価格より高くはしません。**
+**ひとことで：「惣菜売場がちょうどいい量を作れるようにして、捨てる食べ物を減らします。」**
 
-### ✅ なぜうまくいくのか
-**作らなければ、捨てることもありません。** お金はそこにあります。
-
-### 🧪 まず何をするか（パイロット）
-- 山吹の**5店**で**12週間**、作業は**1日30分以内**
-- タブレット1台：作る数の提案と、残った分の値引き
-
-### 🏪 実際の使われ方：豊中店のある1日（例）
-
-数字はイメージのための例です。
-
-> 🍱 **ポイント：** 弁当は**その日に作って、その日に売ります**（翌日には売れません）。前の日の夕方に決めるのは「**いくつ作るか**」という計画だけです（ケースp.5）。だから、作る前の計画を正しくするのが一番効きます。
-
-**前の日の夕方 17:00：作る数を決める（約10分）**
-惣菜チーフがキッチンのタブレットを開きます。画面にはこう出ます：
-> 明日の唐揚げ：**40パック**（いつもは55）
-> 理由：明日は雨の予報 ・ 先週の雨の日は12パック残った ・ 予約が6パック入っている
-
-チーフは「明日は近くの小学校で運動会がある」と知っているので、**45**に変えて「イベント」をタップ。AIはこの理由を覚えて、次から使います。**最後に決めるのはチーフです。**
-
-**当日 〜14:00：お客さんが予約する**
-レジのレシートや棚にQRコード。お客さんはスマホで読み取り、明日の弁当を**通常価格で**予約します（アプリのインストールは不要）。予約は今夜の計画に自動で入ります。
-
-**当日 18:30：残りを数える（約5分）**
-担当者が、よく売れる上位10品目の残りをタブレットに入力します。
-
-**当日 19:00〜21:00：残った分に値段をつける（約10分）**
-タブレットが提案します：
-> 唐揚げ 残り8パック → **20%引き**（いまの売れ方と、夕方から雨が降ってきたことを考えて。少し早めに値引き）
-> 寿司 残り3パック → **値引きなし**（もうすぐ売り切れる）
-
-☔ **天気は2回使います：** 前の日は「天気予報」で作る数を決め、当日の夜は「実際の天気」で値段を調整します。予報が外れても、夜の値付けで取り戻せます。
-
-ボタン1つでシールを印刷して貼るだけ。50%引きより下げず、**通常価格より高くはしません。**
-
-**閉店：捨てた分を記録する（約5分）**
-捨てた量をタブレットで1タップ記録。明日の「作る数」の提案がもっと正確になります。
-
-**次の朝：店長と本部が見る**
-ダッシュボードに「昨日の廃棄 −2.1kg、値引き −¥4,800」のように表示。FreshFlowを使っていない**対照店**と比べるので、本当に効果があるかがわかります。
-
-### 🧮 AIはどうやって「作る数」を決めるの？
-
-**① 基本：直近4週の同じ曜日の平均。** 土曜日は他の土曜日と似ています。「前の日」だと、静かな金曜日のせいで忙しい土曜日に作る数が少なくなってしまいます。
-
-**② 調整する：**
-- ☔ 天気：雨の予報 → 客が減る → 少なめに
-- 🎉 イベント：近くで運動会 → 多めに（チーフが入力）
-- 📈 最近の傾向：ここ数日いつもより忙しい → 少し多めに
-- 📅 去年の同じ日：お盆や正月は特別（チーフもすでに去年の売上を使っています、ケースp.5）
-- 📱 予約：6個予約あり → 確実に6個足す
-
-**③ 大事なコツ：半額で売れた分は「本当の需要」と数えない。** 15個売れても、そのうち10個が夜の半額なら、定価で必要だったのは5〜10個くらい。全部を需要と数えると、また作りすぎます（スライド3のループ）。だからFreshFlowは、**値引きでやっと売れた分を「作りすぎのサイン」**として扱います。
-
-**式（2日目のプロトタイプでも使う）：**
-> **明日の数 ＝（直近4週の同じ曜日の平均。定価で売れた分を重く数える）× 天気 × イベント ＋ 予約 → チーフが調整**
-
-**例：** 直近4回の土曜日の唐揚げ平均50個、雨の予報（×0.85）→ 約42個。予約3個を足して**45個**。チーフが確認して決定。
-
-**データはある？** あります。パイロットでは品目ごと・日ごとの売上と値引きの12か月分がもらえます（Exh. 9）。ないのは日中のリアルタイム在庫だけ。だから18:30に残りを手で数えます。
-
-### ⭐ いちばんの売り：チーフの「なぜ変えたか」を集める
-
-AIの予測と値引きは、他社（大手）もやっています。私たちの違いは、**チーフがAIの提案を変えるたびに、1タップで理由を記録すること**（例：近くで特売、地域のイベント、調理の人が休み、材料が余っている、その他）。
-経験のあるチーフ（廃棄3.2%）の判断が、他の店（6.3%）にも届きます。他社は「AIの理由を見せる」。私たちは「**人の理由を集める**」。これが真似されにくい資産です。詳しく：`docs/frameworks.md` §10
-
-### 🏷️ 値引き率はどう決めるの？（チームの提案）
-
-候補（0・20・30・50%）ごとに「閉店までにいくら入るか」を計算して、一番多いものを選びます。残りが売れる見込みより少なければ、自動的に**値引きなし**。50%引きは最後の60分だけ。詳しい式と例：`docs/ideas/markdown-logic.md`
-
-### 😩➡️😊 使う前と後
-
-**ひとことで：チーフの「勘とスプレッドシート」を、AIの提案に置き換えます。でも決めるのはチーフです。** 🧑‍🍳
-
-| | 😩 今まで | 😊 FreshFlowを使うと |
-|---|---|---|
-| 📋 作る数 | チーフの勘とスプレッドシート | 売上・天気・イベント・予約からAIが提案 → チーフが決める |
-| 🏷️ 夜の値引き | 1人が勘で「半額」シール | AIが品目ごとに提案、ボタン1つで印刷 |
-| ⏱️ 作業時間 | 値引きだけで50〜70分 | 全部で30分以内 |
-| 🗑️ 捨てる量 | わからない（月ごと・部門ごとだけ） | 品目ごとに毎日わかる |
-| 🛒 お客さん | 半額を待って夜8時に来る | 夕方6時に通常価格で予約できる |
-| 💴 お店のお金 | 値引き＋廃棄で毎年20億円の損 | 1店あたり年約260万円の得 |
-| 🌍 地球 | 食べられる食品を焼却 | 作りすぎが減り、捨てる量も減る |
-
-### 🗂️ 商品マスター（元の値段のデータベース）
-
-AIは必ず「元の値段」から計算します。そのための表が**商品マスター**です（例）：
-
-| 商品 | 通常価格 | 原価（約52%） | 売れる期限 |
-|---|---|---|---|
-| 唐揚げ弁当 | ¥398 | ¥207 | 当日 |
-| 寿司パック | ¥598 | ¥311 | 当日 |
-
-ゼロから作る必要はありません。山吹のレジがすでに全商品の通常価格を知っています。原価は惣菜の粗利48%（Exh. 7）から計算。値段は例です。2日目のプロトタイプでは、この表を模擬データで作り、シミュレーターに「雨」スイッチを付けます。
-
-### 🏆 審査カードでの点の取り方（6項目×5点＝30点）
-
-公式の1日目審査カードの「5点」の条件と、私たちのデッキのどこで答えているか：
-
-| 項目 | 5点の条件（要約） | 私たちの答え（スライド） |
-|---|---|---|
-| 01 問題と市場 | ケースの証拠で市場規模を出し、なぜこの層が見過ごされているか説明 | 20億円の損、3.2%対6.3%、関西約2,900店・約130億円、大手向けツールは地方チェーンに合わない（2・3枚目） |
-| 02 プロダクト | 機能がどうつながり、使う人と払う人の両方に価値があるか | 計画→予約→値付け→記録のループ。チーフは30分以内、会社は1店年約260万円（5枚目） |
-| 03 ビジネスモデル | 価値と支払い意欲の証拠、**価格の仮説をテストする** | 月5万円、同類ツールは月4〜8万円、価値は約4倍。**パイロット後に¥4万と¥6万を試す**（4枚目） |
-| 04 商業戦略 | 獲得・提供・拡大をケースの証拠で。パートナー依存も | Next Table→山吹85店→他の地方チェーン。配送はパートナー（6枚目） |
-| 05 財務 | ユニットエコノミクス・3年計画・資金がつながり、**主要な仮定がどう影響するか** | 売上の式、LTV÷CAC約7.5倍、110店で黒字。**店舗数が半分なら？** → 2年目は500万円の赤字、3年目に黒字、シード4,000万円で足りる（8枚目） |
-| 06 実行と効果 | 資源とリスク対策がマイルストーンにつながり、KPIが成長の判断に使われる | KPIの測り方（閉店時の計量を対照店と比較）。**続ける条件：廃棄15%以上減＋5店中5店が使い続ける**なら25店へ（9枚目） |
-
-**真似されない理由（Q&A用）：** 誰も記録していないデータを持つから。作った数、チーフが計画を変えた理由、品目ごとの廃棄。
-
-### 🎓 ワークショップの教えと、私たちの答え
-
-**WS1：問題文の6つの部品**（だれが・いつ・何に困る・今どうしている・なぜ足りない・何を失う）
-> **山吹の惣菜チーフ**は、**前の日の夕方**に明日の製造数を決めるとき、**作りすぎてしまいます**。今は**去年の売上・天気・勘をスプレッドシートで**使って決めていますが、**夕方6時にどの店に何が余っているか誰にもわからない**ので足りません。その結果、**値引きと廃棄で年20億円**、経験の浅いチーフの店は経験のあるチーフの**約2倍（6.3%対3.2%）**捨てています。
-
-**本当に困っている証拠（WS1）：** すでに自分なりの対処（スプレッドシート、手で貼るシール）があること。講義いわく「対処法があるのが、本物の問題の証拠」。
-
-**WS2：使う人と払う人**：使うのは惣菜チーフと担当者、払うのは山吹の本部。
-
-**WS2：損益分岐点 ＝ 固定費 ÷（価格 − 1店あたりの変動費）**
-> 5,500万円 ÷（60万円 − 10万円）＝ **110店**（8枚目のタイトルと同じ）
-
-**WS2：「お客が半分でも続くか」** → はい。2年目の店舗数が半分（100店）なら500万円の赤字、3年目に黒字、シード4,000万円で足りる（8枚目）。
-
-**WS2：17の型** → 置き換える × サブスク。お店はダイナミックプライシングを使い、2年目に能力を売る（需要データ）、3年目に二面プラットフォーム。全17の比較：`docs/ideas/business-model-types.md`
-
-**WS2：フライホイールと最初のひと押し**（6枚目）→ 力は**データ**。店が増える → データが増える → 計画が良くなる → 節約が増える → 店が増える。最初のひと押しは、パイロット5店を私たちが手で導入すること。2日目のプロトタイプはこの「ひと押し」を見せます。
-
-### 💰 お金
-- 店は**月5万円**払います
-- 店は年に約**260万円**得をします（払う額の約4倍）
-
-### 🔢 覚える数字は3つだけ
+**覚える数字は3つだけ：**
 1. **20億円**：惣菜の値引き＋廃棄の損（毎年）
 2. **3.2%対6.3%**：経験のあるチーフは、他の人の半分しか捨てない。私たちはその技を全店に広げる
 3. **月5万円**：店が払う額。得するのはその約4倍
 
-### 📊 すべての数字と、その出どころ
+---
 
-数字は3種類だけです。**📄 ケースPDF（公式）**、**🎓 ワークショップ資料**、**🧮 私たちが決めた仮定**。仮定は、ケースの数字をもとに「控えめに」決めました。
+## 2. 私たちは今、何をしているのか
 
-#### 📄 ケースPDFの数字（公式・そのまま使う）
+- **イベント：** NextGen Hackacase 2026（12月12〜13日）。私たちは **Case 02「Beyond the Shelf」**（架空のスーパー山吹リテールHDの食品ロス）を選んだ。
+- **私たちの役：** 山吹の「Next Table」プログラムに応募する、**新しいスタートアップの創業チーム**。
+- **ケースの条件：** パイロットは**最大5店・12週間・1店1日30分の作業まで**。KPIはケースの数字（Exh. 5〜7）を基準にする。山吹以外の顧客と売上も示す。
+- **1日目（今日）：** スライドをPDFで**17:15までにGoogleフォームで提出**。**3分ピッチ**＋Q&A。審査は6項目×5点＝30点（第12章）。
+- **2日目（明日）：** プロトタイプ（試作品）を作って見せる。17:00提出。
 
-| 数字 | 意味 | 出典 |
-|---|---|---|
-| 85店 | 山吹の店舗数 | p.1 |
-| 161.98億円 | 惣菜の年間売上 | Exh. 7 |
-| 48% | 惣菜の粗利率（→原価は約52%） | Exh. 7 |
-| 12.8億円 | 惣菜の値引き（もらえなかった売上） | Exh. 7 |
-| 7.45億円 | 惣菜の廃棄（原価） | Exh. 7 |
-| **約20億円** | 12.8億＋7.45億＝20.25億 | Exh. 7から計算 |
-| 8.7億円 | 会社全体の営業利益（→損は利益の約2.3倍） | Exh. 6 |
-| 3.5億円 | 廃棄物の処理費（会社全体） | Exh. 6 |
-| **3.2%対6.3%** | 経験のあるチーフと他の人の廃棄率 | Exh. 5 |
-| 50〜70分 | 夜の値引き作業の時間 | Exh. 5 |
-| 12店中3店 | 2023年の値引き端末を使い続けた店 | Exh. 5 |
-| 119kg | 1店1日あたりの食品廃棄 | Exh. 5 |
-| 2,876トン | 年間の焼却量 | Exh. 5 |
-| 約2,900店／約22,000店 | 関西／全国のスーパー | Exh. 2 |
-| 月4〜8万円／店 | 需要予測ソフトの相場 | Exh. 8 |
-| 6〜20万円 | 企業の顧客を1社取る費用（CAC） | Exh. 8 |
-| 時給1,200〜1,600円 | パートの時給 | Exh. 8 |
-| 3.2〜3.6% | 決済手数料 | Exh. 8 |
-| 最大1,500万円 | Next Table 1年目の契約 | Exh. 8 |
-| 5店・12週・1日30分 | パイロットの上限 | p.8 |
-| 12か月分 | 品目ごと・日ごとの売上データ | Exh. 9 |
-| 月6万円／35% | ForecastLabの価格／MottaiNowの手数料 | Exh. 10 |
-| 5.53億円 | 店内ベーカリーの値引き＋廃棄 | Exh. 7 |
-| +6.8% | 2025年の食品価格の上昇 | p.2 |
-
-#### 🎓 ワークショップの決まり（考え方として使う）
-
-| 決まり | 私たちの答え | 出典 |
-|---|---|---|
-| 売上 ＝ 客数 × 価格 × 頻度 | 店数 × 5万円 × 12か月 | WS2 |
-| LTV ≥ CAC × 3 | 150万円 ÷ 20万円 ＝ 7.5倍 | WS2 |
-| 損益分岐点 ＝ 固定費 ÷（価格 − 変動費） | 5,500万 ÷（60万 − 10万）＝ 110店 | WS2 |
-| お客が半分でも続くか | 2年目500万円の赤字、3年目に黒字 | WS2 |
-| （追加チェック）CACを全部入れても？ | 新しい175店 × 20万円 ＝ 3,500万円を足しても、2年目は+1,000万円 | WS2の考え方 |
-| 17の型・フライホイール | 置き換える × サブスク、力はデータ | WS2 |
-| 問題文の6つの部品、対処法＝本物の問題の証拠 | スプレッドシートと手貼りシール | WS1 |
-
-#### 🧮 私たちが決めた仮定（と、決め方）
-
-| 仮定 | 決め方 |
-|---|---|
-| **月5万円**／店 | 相場4〜8万円の中、ForecastLab（6万円）より安く。店の得は約4倍 |
-| 廃棄 **−20%** | 経験のあるチーフはすでに半分（3.2%）。−20%はその差の半分にも届かない、控えめな目標 |
-| 値引き **−15%、半分だけ数える** | 値引きが減っても一部は売れ残るかもしれないので、半分だけ得として数える |
-| **25%** の共食い | 定価で買う人の一部が値引き品に移る分を差し引く。対照店で実際に測る |
-| 時給 **1,400円** | ケースの1,200〜1,600円の真ん中 |
-| 予約 **2%** | 1店1日約26個（惣菜売上は1日約52万円） |
-| 手数料 **15%**（3年目） | MottaiNow（35%）よりずっと安く、店が乗り換えやすい |
-| 1店あたり年 **10万円** の運営費、**3年**使い続ける | クラウドとサポートの見積もり／控えめな利用期間 |
-| 店数 **25 → 200 → 400** | 25＝1,500万円 ÷ 60万円。200＝山吹85店＋他チェーン115店。400＝その倍 |
-| シード **4,000万円** | 1年目の赤字2,500万円＋予備 |
-| 雨 **×0.85** | 例としての数字。本番はデータから学ぶ |
-
-#### 1店あたり年約260万円の計算（4枚目）
-1. 捨てる惣菜の原価：7.45億 ÷ 85店 ＝ 約880万円 → **20%減で約175万円**
-2. 値引き：12.8億 ÷ 85店 ＝ 約1,510万円 → 15%減＝約226万円 → **半分だけ数えて約113万円**
-3. 処理費の削減：**約28万円**
-4. 合計 約316万円 → **共食い25%を引いて約240万円**
-5. 作業時間：1日30分 × 365日 × 時給1,400円 ＝ **約26万円**
-6. **合計 約260万円**。料金は年60万円なので **約4倍**
-
-### 🙋 審査員に難しいことを聞かれたら
-> **「良い質問です。それはパイロットで、対照店と比べて測ります。」**
-
-わからないことは、パイロットで測るために実験します。これは弱い答えではなく、正しい答えです。
-
-### 💬 よくある質問と短い答え
-
-| 質問 | 答え |
-|---|---|
-| AIはどうやって作る数を決めるの？ | 直近4週の同じ曜日の平均に、天気・イベント・予約を足し引き。半額で売れた分は需要と数えない。最後はチーフが決める。 |
-| 他に良くなることは？ | 作る数が前の日の夕方に決まるので、材料（鶏肉・米・野菜）の発注も合わせられます。材料の無駄も減るおまけ。ケースに数字がないので、金額には入れていません。 |
-| 予約が100件あったら、探すのに時間がかかる？ | 探しません。予約分は朝に作ってラベル（番号と受取時間）を貼り、番号順の受取棚に並べます。客はスマホの番号を見て棚から取り、レジでQRを読むだけ。目標2%なら1店1日約26件で、受取時間も分かれます。 |
-| 大手（バローやソフトバンクなど）と何が違う？ | 彼らはAIの理由を見せる。私たちはチーフの理由を1タップで集め、他の店に広げる。 |
-| なぜ値上げしないの？ | 食品価格が上がり、客数も減っているから。通常価格より高くしません。 |
-| 2023年の端末は失敗したのに、なぜうまくいく？ | 夜に1人で使うのではなく、夕方にチーフが計画で使うから。決めるのはチーフです。 |
-| 本当に30分以内？ | パイロットは上位10品目だけ。始める前に2店で時間を測ります。 |
-| 他の会社と何が違う？ | 他社は捨てる前の「残り」を売るだけ。私たちは「作る前」に動きます。 |
-| 山吹以外にも売れる？ | 関西にスーパー約2,900店、全国に約22,000店。2年目から他のチェーンへ。 |
-
-### 📚 もっと詳しく
-1枚の計画 → `TEAM-AGREEMENT.md` ・ 思考法での点検 → `docs/frameworks.md` ・ 値引きの式 → `docs/ideas/markdown-logic.md` ・ 決めたことの記録 → `docs/progress.md` ・ スライド全文 → `docs/pitch-deck.md`
+**今の状態：** 解決策は決まっている。スライドは完成して確認済み（9枚）。残りは **練習・提出・明日の準備**（第14章）。
 
 ---
 
-## English
+## 3. 問題
 
-### 🆕 Latest changes (12 Dec, 16:15)
+### 3.1 何が起きているか（ケースの話）
+- 惣菜チーフは**前の日の夕方**に、明日作る数を**スプレッドシート**で決める。使うのは去年の売上・天気予報・勘。予測は**±27%**ずれる（Exh. 5）。
+- 夜7時以降、**1人の担当者**が勘で「半額」シールを貼る。**毎晩50〜70分**（Exh. 5）。天気やイベントは考えない。
+- それでも捨てる。ある10月の夜、豊中店だけで**38kg**（p.2）。1店1日平均**119kg**の食品廃棄（Exh. 5）。
+- 本部は廃棄を**月ごと・部門ごと**にしか見えない。夕方6時に「どの店に何が余っているか」誰にもわからない（p.5）。
 
-- ⭐ Product (slide 5): "one tap records why the chief changed the suggestion" is our highlight
-- 🏷️ Evening prices: based on what's left, sales pace and **today's weather**. Formula in `docs/ideas/markdown-logic.md`
-- 💰 Business model (slide 4): willingness to pay, a **¥40k vs ¥60k price test**, 3 growth paths, the workshop type (Replace × Subscription)
-- 🔄 Strategy (slide 6): **data flywheel and first push**
-- 📈 Finance (slide 8): survives half the stores, and **FY2028 still makes +¥10m even if every new store costs the full ¥200k to win**
-- ✅ Implementation (slide 9): how KPIs are measured, and a go/no-go rule
-- 🍱 Pre-order target **5% → 2%** (about 26 a store a day); a pickup shelf means no searching
+### 3.2 根本原因：ループ（スライド3）
+1. **作りすぎ**（予測が±27%ずれる）
+2. **夜に残る**（弁当はその日のうちに売るしかない）
+3. **シールとゴミ箱**（50〜70分、1店1日119kg）
+4. **半額で売り切れると「需要があった」に見える** → また作りすぎる ↺
 
-### 😱 The problem
-Yamabuki's supermarket delis **guess how much to cook, so they cook too much.**
-At night, leftovers get "50% off" stickers, and what still doesn't sell is **thrown away.**
-Discounts plus waste cost **¥2bn a year**. That's more than twice the company's profit.
+> 🍱 弁当は**その日に作って、その日に売る**。前の日の夕方に決めるのは「いくつ作るか」という計画だけ。だから**作る前の計画**を正しくするのが一番効く。
 
-### 💡 Our answer
-**FreshFlow tells the deli how much to cook tomorrow.**
-For anything still left over, it suggests a discount. **It never charges more than the normal price.**
+### 3.3 問題文（ワークショップ1の6つの部品）
+> **山吹の惣菜チーフ**は、**前の日の夕方**に明日の製造数を決めるとき、**作りすぎてしまう**。今は**去年の売上・天気・勘をスプレッドシートで**使っているが、**夕方6時にどの店に何が余っているか誰にもわからない**ので足りない。その結果、**値引きと廃棄で年20億円**を失い、経験の浅いチーフの店は経験のあるチーフの**約2倍（6.3%対3.2%）**捨てている。
 
-### ✅ Why it works
-**Food that isn't cooked can't be thrown away.** That's where the money is.
+### 3.4 本当に困っている証拠
+- ワークショップ1：「**自分なりの対処法があること**が、本物の問題の証拠」。山吹にはスプレッドシートと手貼りシールという対処法がすでにある。
+- 「言葉」ではなく「**行動**」の証拠：毎晩50〜70分の作業、38kgの廃棄、2023年の端末は12店中9店がやめた、ネットスーパーで6.4億円の損（p.2、Exh. 5）。
 
-### 🧪 What we do first (the pilot)
-- **5** Yamabuki stores, **12 weeks**, **30 minutes a day** or less
-- One tablet: it suggests how much to cook, and discounts for leftovers
-
-### 🏪 How it's really used: one day at the Toyonaka store (example)
-
-The numbers are examples to make it concrete.
-
-> 🍱 **Key point:** bento are **cooked and sold on the same day** (they can't be sold tomorrow). Only the **plan, how many to cook,** is made the evening before (case p.5). That's why getting the plan right, before anything is cooked, works best.
-
-**The evening before, 5:00 p.m.: decide how much to cook (about 10 minutes)**
-The deli chief opens the tablet in the kitchen. It shows:
-> Karaage tomorrow: **40 packs** (usually 55)
-> Why: rain is forecast · last rainy day, 12 packs were left · 6 packs are pre-ordered
-
-The chief knows the local school has a sports day tomorrow, so they change it to **45** and tap "event". The AI remembers that reason for next time. **The chief always makes the final call.**
-
-**The day itself, by 2:00 p.m.: shoppers pre-order**
-A QR code is printed on receipts and shelves. Shoppers scan it with their phone and reserve tomorrow's bento **at the normal price** (no app to install). Pre-orders go straight into tonight's plan.
-
-**6:30 p.m.: count what's left (about 5 minutes)**
-A worker types in how many of the top 10 items are left.
-
-**7:00–9:00 p.m.: price what's left (about 10 minutes)**
-The tablet suggests:
-> Karaage, 8 packs left → **20% off** (today's sales pace, and it started raining at 4 p.m., so discount a little earlier)
-> Sushi, 3 packs left → **no discount** (selling out soon anyway)
-
-☔ **Weather is used twice:** the forecast decides how much to cook the evening before, and the real weather adjusts prices that evening. If the forecast was wrong, evening pricing catches it.
-
-One button prints the stickers. Never below 50% off, and **never above the normal price.**
-
-**Closing: record what was thrown away (about 5 minutes)**
-One tap records what went in the bin. Tomorrow's cooking suggestion gets more accurate.
-
-**Next morning: the manager and head office check**
-The dashboard shows, for example, "Yesterday: −2.1 kg waste, −¥4,800 in discounts". It compares with **control stores** that don't use FreshFlow, so we know the effect is real.
-
-### 🧮 How does the AI decide how much to cook?
-
-**① Base: the average of the last 4 same weekdays.** A Saturday looks like other Saturdays. Using "the day before" would let a quiet Friday make us cook too little on a busy Saturday.
-
-**② Adjust it:**
-- ☔ Weather: rain forecast → fewer shoppers → cook less
-- 🎉 Events: a school sports day nearby → cook more (the chief adds it)
-- 📈 Recent trend: the last few days were busier than usual → a little more
-- 📅 Last year, same date: holidays like Obon or New Year are different (chiefs already use last year's sales, case p.5)
-- 📱 Pre-orders: 6 reserved → add 6 for sure
-
-**③ The key trick: don't count half-price sales as real demand.** If 15 sold but 10 of them were half price at night, the store really needed only about 5–10 at full price. Counting all 15 makes it cook too much again (the loop on slide 3). So FreshFlow treats food that **only sold because it was discounted as a sign of overcooking.**
-
-**Formula (also used in the Day 2 prototype):**
-> **Tomorrow = (average of the last 4 same weekdays, counting full-price sales more) × weather × event + pre-orders → the chief adjusts**
-
-**Example:** the last 4 Saturdays averaged 50 karaage; rain is forecast (× 0.85) → about 42. Add 3 pre-orders → **45**. The chief checks and decides.
-
-**Do we have the data?** Yes. The pilot gives 12 months of daily sales and markdowns per item (Exh. 9). The only thing missing is live stock during the day, which is why leftovers are counted by hand at 6:30 p.m.
-
-### ⭐ Our highlight: collecting why chiefs change the plan
-
-Big players already do AI forecasting and markdowns. Our difference: **every time a chief changes the AI's suggestion, one tap records why** (e.g. a nearby sale, a local event, a cook off sick, spare ingredients, other).
-That spreads experienced chiefs' judgement (3.2% waste) to other stores (6.3%). Others **show the AI's reasons**; we **collect people's reasons**. That's the asset that's hard to copy. More: `docs/frameworks.md` §10
-
-### 🏷️ How is the markdown rate chosen? (team proposal)
-
-For each option (0 / 20 / 30 / 50%), compute how much money comes in by closing, and pick the largest. If less is left than we expect to sell, the answer is automatically **no discount**. 50% off only in the last 60 minutes. Full formula and examples: `docs/ideas/markdown-logic.md`
-
-### 😩➡️😊 Before and after
-
-**In one line: we replace the chief's gut feel and spreadsheet with AI suggestions. The chief still decides.** 🧑‍🍳
-
-| | 😩 Today | 😊 With FreshFlow |
+### 3.5 だれが困っているか（使う人と払う人は別）
+| 人 | 困りごと | 立場 |
 |---|---|---|
-| 📋 How much to cook | The chief's gut feel and a spreadsheet | AI suggests from sales, weather, events and pre-orders → the chief decides |
-| 🏷️ Evening discounts | One worker, "50% off" stickers by instinct | AI suggests per item, one button prints them |
-| ⏱️ Staff time | 50–70 min on discounts alone | 30 min or less for everything |
-| 🗑️ Waste | Unknown (only monthly, by department) | Known daily, item by item |
-| 🛒 Shoppers | Wait until 8 p.m. for half price | Pre-order at 6 p.m. at the normal price |
-| 💴 Store's money | ¥2bn lost a year on discounts + waste | About ¥2.6m saved per store a year |
-| 🌍 Planet | Edible food gets burned | Less overcooking, less waste |
+| 夜の惣菜担当 | 毎晩50〜70分のシール貼り | **使う人** |
+| 惣菜チーフ | 勘とスプレッドシートで計画、予測が外れる | **使う人** |
+| 本部・CFO | 20億円の損、廃棄が月単位でしか見えない | **払う人** |
+| お客さん | 夜まで半額を待つ | 困りごとは弱い（だから予約は主役にしない） |
 
-### 🗂️ Item master (the "original price" database)
+---
 
-The AI always starts from the normal price. That list is called the **item master** (example):
+## 4. 解決策：FreshFlow
 
-| Item | Normal price | Cost (≈52%) | Sells until |
+### 4.1 何か
+**惣菜売場向けのソフト。** 店のキッチンのタブレットで動く。お客さんはアプリ不要（QRコードからWebページ）。
+
+| だれが | 何を使う | 何ができる |
+|---|---|---|
+| 惣菜チーフ | タブレット | **メイン：** 明日作る数の提案。変えたら理由を1タップ |
+| 夜の担当者 | 同じタブレット | 残った分の値引き提案、シール印刷 |
+| お客さん | QRコード → Webページ | 明日の弁当を通常価格で予約 |
+| 店長・本部 | ダッシュボード | 廃棄と節約額を、対照店と比べて見る |
+
+### 4.2 4つのステップ（スライド5）
+1. **夕方・計画：** 明日の品目ごとの数を提案。チーフが決める。変えたら理由を1タップで記録。
+2. **14時まで・予約：** QRで明日の弁当を通常価格で予約。今夜の計画に入る。
+3. **18〜21時・残りに値段：** 残りの量・売れ方・当日の天気から値引きを提案。通常価格より上げず、50%引きより下げない。残りが少なければ値引きなし。
+4. **閉店・学ぶ：** 捨てた量を1タップで記録。明日の計画が良くなる。
+
+### 4.3 実際の1日：豊中店（数字は例）
+- **前の日 17:00（約10分）：** タブレットに「明日の唐揚げ **40パック**（いつもは55）。理由：雨の予報・先週の雨の日は12パック残った・予約6パック」。チーフは近くの小学校で運動会があると知っているので**45**に変えて「イベント」をタップ。AIはこの理由を覚える。**最後に決めるのはチーフ。**
+- **当日 〜14:00：** お客さんがレシートや棚のQRを読み、明日の弁当を**通常価格で**予約。
+- **18:30（約5分）：** 上位10品目の残りを入力。
+- **19:00〜21:00（約10分）：** 「唐揚げ 残り8 → **20%引き**（夕方から雨なので少し早めに）」「寿司 残り3 → **値引きなし**（もうすぐ売り切れる）」。ボタン1つでシール印刷。
+- **閉店（約5分）：** 捨てた量を1タップで記録。
+- **次の朝：** ダッシュボードに「昨日 廃棄−2.1kg、値引き−¥4,800」。FreshFlowを使っていない**対照店**と比べる。
+- 合計**約30分**。パイロットの約束どおり。
+
+### 4.4 AIはどうやって「作る数」を決めるか
+1. **基本：直近4週の同じ曜日の平均。** 土曜日は土曜日に似ている。「前の日」だと静かな金曜日のせいで忙しい土曜日に足りなくなる。
+2. **調整：** ☔天気（雨→少なめ）・🎉イベント（チーフが入力）・📈最近の傾向・📅去年の同じ日（お盆・正月）・📱予約（確実に足す）
+3. **大事なコツ：半額で売れた分は需要と数えない。** 15個売れても10個が夜の半額なら、定価で必要だったのは5〜10個くらい。値引きでやっと売れた分は「**作りすぎのサイン**」。
+
+> **明日の数 ＝（直近4週の同じ曜日の平均。定価で売れた分を重く）× 天気 × イベント ＋ 予約 → チーフが調整**
+> 例：土曜の唐揚げ平均50個、雨（×0.85）→ 約42個、予約3個を足して **45個**。
+
+データ：パイロットでは品目ごと・日ごとの売上と値引きが**12か月分**もらえる（Exh. 9）。ないのは日中のリアルタイム在庫だけ → 18:30に手で数える。
+
+### 4.5 値引き率はどう決めるか（チームの提案）
+- 候補 **0・20・30・50%** ごとに「閉店までにいくら入るか」を計算し、一番多いものを選ぶ。
+- 残りが売れる見込みより少なければ、計算すると自動的に**値引きなし**。
+- 50%引きは**最後の60分だけ**。値引きは最大2回、2回目が1回目より浅くならない。
+- 詳しい式と例：`docs/ideas/markdown-logic.md`
+
+☔ **天気は2回使う：** 前の日は「予報」で作る数を決め、当日の夜は「実際の天気」で値段を調整。予報が外れても夜に取り戻せる。
+
+### 4.6 商品マスター（元の値段のデータベース）
+AIは必ず通常価格から計算する。山吹のレジがすでに全商品の通常価格を持っている。原価は惣菜の粗利48%（Exh. 7）から約52%。
+
+| 商品（例） | 通常価格 | 原価 | 売れる期限 |
 |---|---|---|---|
-| Karaage bento | ¥398 | ¥207 | Same day |
-| Sushi pack | ¥598 | ¥311 | Same day |
+| 唐揚げ弁当 | ¥398 | ¥207 | 当日 |
+| 寿司パック | ¥598 | ¥311 | 当日 |
 
-We don't build it from scratch: Yamabuki's tills already know every item's normal price, and cost comes from the 48% deli margin (Exh. 7). Prices are examples. In the Day 2 prototype we fill it with simulated data and add a "rain" switch to the simulator.
+### 4.7 予約の受け取り（100件あっても探さない）
+予約分は朝に作って**番号と受取時間のラベル**を貼り、**番号順の受取棚**に並べる。お客さんはスマホの番号を見て棚から取り、レジでQRを読むだけ。目標2%なら**1店1日約26件**で、受取時間も分かれる。
 
-### 🏆 How we score on the judging card (6 criteria × 5 points = 30)
+### 4.8 ⭐ いちばんの売り：チーフの「なぜ変えたか」を集める
+AIの予測と値引きは大手もやっている（例：バロー×ソフトバンク）。私たちの違いは、**チーフがAIの提案を変えるたびに理由を1タップで記録する**こと（選択肢：近くで特売・地域のイベント・調理の人が休み・材料が余っている・その他）。
+経験のあるチーフ（3.2%）の判断が、他の店（6.3%）に届く。**他社は「AIの理由を見せる」。私たちは「人の理由を集める」。** これが真似されにくい資産。詳しく：`docs/frameworks.md` §10
 
-What the official Day 1 judging card wants for 5 points, and where our deck answers it:
-
-| Criterion | 5 points means (short) | Our answer (slide) |
+### 4.9 使う前と後
+| | 😩 今まで | 😊 FreshFlowを使うと |
 |---|---|---|
-| 01 Problem & market | A market estimate from case evidence, and why this segment is underserved | ¥2bn loss, 3.2% vs 6.3%, ~2,900 Kansai stores ≈ ¥13bn, big-chain tools don't fit regional chains (slides 2–3) |
-| 02 Product & user value | How the functions work together, valuable to both user and customer | Plan → pre-order → price → learn loop; ≤30 min for the chief, ≈¥2.6m a year per store for the company (slide 5) |
-| 03 Business model & pricing | Evidence of value and willingness to pay, and **tests a key pricing assumption** | ¥50k a month; similar tools charge ¥40–80k; value ≈4×. **After the pilot we test ¥40k vs ¥60k** (slide 4) |
-| 04 Commercial strategy | Acquisition, delivery and expansion from case evidence, incl. partner dependencies | Next Table → all 85 Yamabuki stores → other regional chains; delivery through partners (slide 6) |
-| 05 Financial viability | Unit economics, projections and funding reconcile, and **how a key assumption affects viability** | Sales formula, LTV ÷ CAC ≈ 7.5×, break-even at 110 stores. **Half the stores?** → −¥5m in year 2, break-even in year 3, the ¥40m seed still covers it (slide 8) |
-| 06 Implementation & impact | Resources and risk fixes tied to milestones; KPI targets guide growth decisions | How KPIs are measured (closing weigh-in vs control stores). **Go/no-go: grow to 25 stores only if disposal falls 15%+ and 5 of 5 stores still use it** (slide 9) |
+| 📋 作る数 | 勘とスプレッドシート | AIが提案 → チーフが決める |
+| 🏷️ 夜の値引き | 1人が勘で「半額」 | 品目ごとに提案、ボタン1つ |
+| ⏱️ 作業時間 | 値引きだけで50〜70分 | 全部で30分以内 |
+| 🗑️ 捨てる量 | 月ごと・部門ごとしか不明 | 品目ごとに毎日わかる |
+| 🛒 お客さん | 夜8時に半額を待つ | 夕方6時に通常価格で予約 |
+| 💴 お金 | 毎年20億円の損 | 1店あたり年約260万円の得 |
+| 🌍 地球 | 食べられる食品を焼却 | 作りすぎと廃棄が減る |
 
-**Why no one can copy us (for Q&A):** we hold data nobody records today: how much was cooked, why chiefs changed the plan, and item-level waste.
+### 4.10 やらないこと（決定済み）
+- **通常価格より高くしない**（値上げの上限0%）。理由：食品価格が2025年に+6.8%、客数も減っている（p.2、Exh. 6）。
+- パイロットでは**電子棚札・配達・マーケットプレイスはやらない**（2〜3年目）。
+- 材料（鶏肉・米など）の発注も計画に合わせられるが、ケースに数字がないので**お金には入れない**（おまけ）。
 
-### 🎓 What the workshops taught, and our answers
+---
 
-**WS1: a problem statement has 6 parts** (who, when, what hurts, what they do now, why it's not enough, what they lose)
-> **A Yamabuki deli chief**, planning tomorrow's cooking **the evening before**, **cooks too much**. Today they use **last year's sales, the weather and gut feel in a spreadsheet**, but it isn't enough because **at 6 p.m. nobody knows which store has too much of what**. As a result, Yamabuki loses **¥2bn a year to markdowns and waste**, and less experienced chiefs throw away **about twice as much (6.3% vs 3.2%)**.
+## 5. パイロット（最初の実験）
 
-**Proof it's a burning need (WS1):** stores already cope in their own way (spreadsheets, hand-applied stickers). The lecture says a workaround is the proof of a real problem.
+- **範囲：** 山吹の**5店・12週間・1日30分以内**。上位10品目から。対照店と比べる。
+- **始める前（0週目）：** 2店で作業時間を測り、30分以内を確認。
 
-**WS2: user vs payer:** the deli chief and workers use it; Yamabuki head office pays.
-
-**WS2: break-even = fixed costs ÷ (price − variable cost per store)**
-> ¥55m ÷ (¥600k − ¥100k) = **110 stores** (matches slide 8's title)
-
-**WS2: "Does it still work with half the customers?"** → Yes. With half the stores in year 2 (100), we lose ¥5m, break even in year 3, and the ¥40m seed covers it (slide 8).
-
-**WS2: the 17 types** → Replace × Subscription. Stores use dynamic pricing; selling our capability (demand data) in year 2; two-sided platform in year 3. All 17 compared: `docs/ideas/business-model-types.md`
-
-**WS2: flywheel and first push** (slide 6) → the power source is **data**. More stores → more data → better plans → bigger savings → more stores. The first push: we onboard the 5 pilot stores by hand. The Day 2 prototype shows this first push.
-
-### 💰 The money
-- Each store pays **¥50,000 a month**
-- Each store saves about **¥2.6m a year** (about 4× what it pays)
-
-### 🔢 Remember just 3 numbers
-1. **¥2bn**: what deli discounts plus waste cost every year
-2. **3.2% vs 6.3%**: experienced chiefs throw away half as much as others. We spread their know-how to every store
-3. **¥50,000 a month**: what a store pays. It saves about 4× that
-
-### 📊 Every number and where it comes from
-
-There are only 3 kinds of numbers: **📄 the case PDF (official)**, **🎓 the workshop slides**, and **🧮 assumptions we set**. We set the assumptions cautiously, starting from the case numbers.
-
-#### 📄 From the case PDF (official, used as is)
-
-| Number | Meaning | Source |
+### KPI（成功の目安）
+| KPI | 今 | 目標 |
 |---|---|---|
-| 85 stores | Yamabuki's store count | p.1 |
-| ¥16,198m | Deli sales a year | Exh. 7 |
-| 48% | Deli gross margin (→ cost is about 52%) | Exh. 7 |
-| ¥1,280m | Deli markdowns (sales given up) | Exh. 7 |
-| ¥745m | Deli food thrown away (at cost) | Exh. 7 |
-| **≈ ¥2bn** | ¥1,280m + ¥745m = ¥2,025m | Calculated from Exh. 7 |
-| ¥870m | Company operating profit (→ the loss is ≈ 2.3× profit) | Exh. 6 |
-| ¥350m | Waste disposal fees (whole company) | Exh. 6 |
-| **3.2% vs 6.3%** | Waste rate, experienced chiefs vs others | Exh. 5 |
-| 50–70 min | Evening markdown work | Exh. 5 |
-| 3 of 12 stores | Kept using the 2023 markdown device | Exh. 5 |
-| 119 kg | Food waste per store per day | Exh. 5 |
-| 2,876 t | Incinerated a year | Exh. 5 |
-| ~2,900 / ~22,000 | Supermarkets in Kansai / Japan | Exh. 2 |
-| ¥40–80k per store a month | Forecasting software price range | Exh. 8 |
-| ¥60–200k | Cost to win one business client (CAC) | Exh. 8 |
-| ¥1,200–1,600 an hour | Part-time wage | Exh. 8 |
-| 3.2–3.6% | Payment fees | Exh. 8 |
-| Up to ¥15m | Next Table year-one contract | Exh. 8 |
-| 5 stores, 12 weeks, 30 min a day | Pilot limits | p.8 |
-| 12 months | Daily item-level sales data | Exh. 9 |
-| ¥60k / 35% | ForecastLab's price / MottaiNow's commission | Exh. 10 |
-| ¥553m | In-store bakery markdowns + waste | Exh. 7 |
-| +6.8% | Food price rise in 2025 | p.2 |
+| 惣菜の廃棄率 | 3.2〜6.3% | −20%（3.2%に近づける） |
+| 惣菜の値引き（売上比） | 7.9% | −15% |
+| 計画と値付けの作業時間 | 50〜70分（値引きだけ） | 30分以内 |
+| 定価の売上と18時の売り切れ | 対照店 | 悪くならない |
+| 毎週使い続ける店 | 12店中3店（2023年の端末） | 5店中5店 |
+| 予約の売上比 | 0% | 2% |
 
-#### 🎓 Workshop rules (used as methods)
+### パイロットの効果（スライド7）
+1. 5店×12週で、捨てる惣菜は原価で約1,010万円、値引きは約1,740万円
+2. 廃棄20%減：約200万円＋処理費約30万円
+3. 値引き15%減、半分だけ数える：約130万円
+4. 共食い25%を引いて **約270万円**
+5. 85店で1年なら **約2億円**（営業利益の約23%）
 
-| Rule | Our answer | Source |
+### 続ける／やめるの基準
+**廃棄が15%以上減り、5店すべてが使い続けていれば**25店に広げる。測り方は閉店時の計量を対照店と比べる。
+
+---
+
+## 6. ビジネスモデル（だれが、いくら払うか）
+
+- **払う人：** 山吹の本部（使うのはチーフと担当者）。
+- **価格：** **1店 月5万円**（年60万円）。相場は月4〜8万円（Exh. 8）、ForecastLabは月6万円（Exh. 10）。
+- **1年目：** Next Tableの契約（最大1,500万円 ＝ 25店 × 60万円）。
+- **3年目から：** マーケットプレイスの注文に**手数料15%**（MottaiNowは35%）。
+- **支払い意欲の証拠：** 店はすでに予測ソフトに月4〜8万円払っている。FreshFlowで約4倍戻ってくる。
+- **価格のテスト：** パイロット後、最初の外部チェーンに**¥4万と¥6万**を試し、価値が3倍以上残る価格にする。
+- **成長の3つの道：** 店が増える → 品目が増える（店内ベーカリー：値引き＋廃棄5.53億円、Exh. 7）→ 収入源が増える（2年目：仕入れ先に需要予測、3年目：マーケットプレイス）。
+- **ワークショップ2の17の型：** **置き換える（勘→AI）× サブスク（B-1）**。お店はダイナミックプライシング（B-9）を使う。2年目に自社の能力を売る（A-5）、3年目に二面プラットフォーム（A-2）。比較：`docs/ideas/business-model-types.md`
+
+### 1店あたり年約260万円の計算（スライド4）
+1. 捨てる惣菜の原価：7.45億 ÷ 85店 ＝ 約880万円 → **20%減で約175万円**
+2. 値引き：12.8億 ÷ 85店 ＝ 約1,510万円 → 15%減＝約226万円 → **半分だけ数えて約113万円**
+3. 処理費の削減：**約28万円**
+4. 小計 約316万円 → **共食い25%を引いて約240万円**
+5. 作業時間：1日30分 × 365日 × 時給1,400円 ＝ **約26万円**
+6. **合計 約260万円。** 料金は年60万円なので **約4倍**
+
+---
+
+## 7. 競合と戦略
+
+| 他の方法 | 何をしている | 私たちが埋める穴 |
 |---|---|---|
-| Sales = customers × price × frequency | stores × ¥50k × 12 months | WS2 |
-| LTV ≥ CAC × 3 | ¥1.5m ÷ ¥200k = 7.5× | WS2 |
-| Break-even = fixed costs ÷ (price − variable cost) | ¥55m ÷ (¥600k − ¥100k) = 110 stores | WS2 |
-| Still works with half the customers? | −¥5m in year 2, profit in year 3 | WS2 |
-| (Extra check) What if we add full CAC? | 175 new stores × ¥200k = ¥35m; FY2028 still makes +¥10m | WS2 method |
-| 17 types, flywheel | Replace × Subscription; power source: data | WS2 |
-| 6-part problem statement; a workaround proves the problem | Spreadsheets and hand stickers | WS1 |
+| 手貼りシール（今） | 毎晩50〜70分、勘 | データで、30分以内 |
+| ホシノの自社AI | 60店、他社には売らない | すべての地方チェーンに売る |
+| ForecastLab（月6万円） | 包装食品に強い、導入が長い | 惣菜と生鮮、予約で本当の需要 |
+| MottaiNow（手数料35%） | 捨てる前の残りを別ブランドで売る | 作る前に動く、店のブランドのまま |
 
-#### 🧮 Assumptions we set (and how)
+- **市場への入り方：** Next Tableパイロット → 山吹と契約 → 他の地方チェーン（2年目）→ コンビニとのマーケットプレイス、配達はパートナー（3年目）。パートナー：ラベルプリンター・POS会社、仕入れ先（ナニワ食品など）。
+- **フライホイール（力はデータ）：** 店が増える → 作った数と廃棄のデータが増える → 計画が良くなる → 節約が増える → 店が増える（CACも下がる）。
+- **最初のひと押し：** パイロット5店は私たちが手で導入。タブレットは1店だけでも初日から役に立つ。
+- **市場の大きさ：** 関西約2,900店・全国約22,000店（Exh. 2）。全国22,000店 × 5万円 × 12か月 ≈ **年130億円**（私たちの計算）。
+- **注意：** 山吹は関西で6か月の優先交渉権を求めるので、最初の外部顧客は関西の外になるかも（Exh. 9）。
 
-| Assumption | How we chose it |
+---
+
+## 8. 財務（3年間のお金）
+
+| | 2027年度 | 2028年度 | 2029年度 |
+|---|---|---|---|
+| 払う店（平均） | 25 | 200 | 400 |
+| 売上 | 1,500万円 | 1.2億円 | 2.4億円 |
+| 費用 | 4,000万円 | 7,500万円 | 1.15億円 |
+| 営業損益 | −2,500万円 | **+4,500万円** | **+1.25億円** |
+
+- **売上の式：** 店数 × 5万円 × 12か月。例：200 × 5万 × 12 ＝ 1.2億円。3年目から＋マーケットプレイスの注文 × 平均額 × 15%（表には入れていない）。
+- **店数の決め方：** 25＝1,500万円 ÷ 60万円。200＝山吹85店＋他チェーン115店。400＝その倍。
+- **費用：** 社員4 → 7 → 10人、クラウド、営業と導入、＋1店あたり年10万円の運営費。
+- **損益分岐点：** 固定費5,500万円 ÷（60万円 − 10万円）＝ **110店**。
+- **LTV ÷ CAC：** LTV ＝ 年50万円 × 3年 ＝ 150万円。CACは最大20万円。**7.5倍**（目安は3倍以上）。約5か月で回収。
+- **店が半分なら？** 2年目100店で500万円の赤字、3年目に黒字。シードで足りる。
+- **CACを全部入れても？** 新しい175店 × 20万円 ＝ 3,500万円を足しても、2年目は**+1,000万円**。
+- **資金調達：** シード**4,000万円**（製品とデータ55%・パイロットと導入15%・営業20%・予備10%）。
+
+---
+
+## 9. 実行計画とリスク
+
+| いつ | 何を |
 |---|---|
-| **¥50k a month** per store | Inside the ¥40–80k range, cheaper than ForecastLab (¥60k). Stores get back about 4× |
-| Waste **−20%** | Experienced chiefs already waste half (3.2%). −20% doesn't even close half that gap: a cautious target |
-| Markdowns **−15%, counted at half** | Some food may still go unsold when markdowns drop, so we count only half as savings |
-| **25%** cannibalisation | Some full-price buyers switch to discounted food; we subtract that. Control stores measure it |
-| **¥1,400** an hour | Middle of the case's ¥1,200–1,600 |
-| Pre-orders **2%** | About 26 a store a day (deli sales ≈ ¥522k a day) |
-| **15%** take rate (year 3) | Far below MottaiNow's 35%, so stores have a reason to switch |
-| **¥100k** a year to serve a store; stores stay **3 years** | Cloud + support estimate / a cautious lifetime |
-| Stores **25 → 200 → 400** | 25 = ¥15m ÷ ¥600k. 200 = Yamabuki's 85 + 115 at other chains. 400 = double |
-| **¥40m** seed | Year-one loss of ¥25m plus a buffer |
-| Rain **× 0.85** | An example. The real system learns it from data |
+| 2027年3月 | Next Tableに応募 |
+| 2027年4〜6月 | 5店で12週間のパイロット |
+| 2027年度下期 | 山吹の最大25店（1,500万円の契約）、2年目に85店すべて |
+| 2年目 | 他の地方チェーン、仕入れ先に需要データ、帰り便で余剰を運ぶ |
+| 3年目 | コンビニとのマーケットプレイス、配達はパートナー |
 
-#### How we get ≈ ¥2.6m per store a year (slide 4)
-1. Food binned, at cost: ¥745m ÷ 85 stores ≈ ¥8.8m → **−20% ≈ ¥1.75m**
-2. Markdowns: ¥1,280m ÷ 85 ≈ ¥15.1m → −15% ≈ ¥2.26m → **counted at half ≈ ¥1.13m**
-3. Lower disposal fees: **≈ ¥0.28m**
-4. Subtotal ≈ ¥3.16m → **minus 25% cannibalisation ≈ ¥2.4m**
-5. Staff time: 30 min × 365 days × ¥1,400 an hour ≈ **¥0.26m**
-6. **Total ≈ ¥2.6m.** The fee is ¥600k a year, so **about 4×**
+**KPI：** 商業＝惣菜の廃棄−20%。環境＝焼却を避けた食品のトン数（山吹は年2,876トン焼却）。
 
-### 🙋 If a judge asks something hard
-> **"Good question. Our pilot measures exactly that, using control stores."**
-
-What we don't know yet, the pilot is designed to measure. That's not a weak answer; it's the right one.
-
-### 💬 Common questions, short answers
-
-| Question | Answer |
+| リスク | 対策 |
 |---|---|
-| How does the AI decide the number? | The average of the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don't count as demand. The chief makes the final call. |
-| What else does it improve? | The cooking plan is set the evening before, so ingredient orders (chicken, rice, vegetables) can follow it. Less ingredient waste is a bonus. The case has no numbers for it, so we don't count it in the money. |
-| With 100 pre-orders, won't finding them take forever? | Nobody searches. Pre-ordered packs are made in the morning, labelled with a number and pickup time, and lined up on a pickup shelf in number order. Shoppers check the number on their phone, take their pack, and scan the QR at the till. At our 2% target it's about 26 a store a day, spread over pickup times. |
-| How are you different from big players (e.g. Valor, SoftBank)? | They show the AI's reasons. We collect the chief's reasons with one tap and spread them to other stores. |
-| Why not raise prices? | Food prices went up and customer numbers are falling. We never charge more than the normal price. |
-| The 2023 device failed. Why will this work? | It's used for planning in the evening by the chief, not by one tired worker at night. The chief decides. |
-| Is it really ≤30 minutes? | The pilot covers the top 10 items only, and we time the work in 2 stores before starting. |
-| How are you different from others? | Others sell leftovers after the fact. We act before cooking. |
-| Can you sell beyond Yamabuki? | About 2,900 supermarkets in Kansai and 22,000 in Japan. Other chains from year 2. |
+| 共食い（定価の客が値引きを待つ） | 50%引きが下限、対照店で測る |
+| 価格への信頼（食品+6.8%） | 通常価格より上げない、予約は価格固定 |
+| 店員が使わない（2023年は12店中3店） | チーフが夕方に計画して決める、30分以内、毎週の利用をKPIに |
+| 配達の損失（以前6.4億円） | 自社の車を持たない、3年目からパートナー |
+| 食品の安全 | 期限を過ぎたものに値段をつけない |
 
-### 📚 More detail
-One-page plan → `TEAM-AGREEMENT.md` · Framework check → `docs/frameworks.md` · Markdown formula → `docs/ideas/markdown-logic.md` · Decision log → `docs/progress.md` · Full slide text → `docs/pitch-deck.md`
+---
+
+## 10. すべての数字と出どころ
+
+数字は3種類だけ：**📄 ケースPDF（公式）**・**🎓 ワークショップ**・**🧮 私たちの仮定（控えめに決めた）**。
+
+### 📄 ケースPDF
+| 数字 | 意味 | 出典 |
+|---|---|---|
+| 85店 | 山吹の店舗数 | p.1 |
+| 161.98億円 | 惣菜の年間売上（1店1日約52万円） | Exh. 7 |
+| 48% | 惣菜の粗利率（原価約52%） | Exh. 7 |
+| 12.8億円 | 惣菜の値引き | Exh. 7 |
+| 7.45億円 | 惣菜の廃棄（原価） | Exh. 7 |
+| **約20億円** | 12.8億＋7.45億 | Exh. 7から計算 |
+| 8.7億円 | 営業利益（損は約2.3倍） | Exh. 6 |
+| 3.5億円 | 廃棄物の処理費（会社全体） | Exh. 6 |
+| **3.2%対6.3%** | 経験のあるチーフと他の人の廃棄率 | Exh. 5 |
+| ±27% | 予測のずれ | Exh. 5 |
+| 50〜70分 | 夜の値引き作業 | Exh. 5 |
+| 12店中3店 | 2023年の端末を使い続けた店 | Exh. 5 |
+| 119kg ／ 38kg | 1店1日の廃棄 ／ 豊中店のある夜 | Exh. 5 ／ p.2 |
+| 2,876トン | 年間の焼却量 | Exh. 5 |
+| 約2,900／約22,000 | 関西／全国のスーパー | Exh. 2 |
+| 月4〜8万円 | 予測ソフトの相場 | Exh. 8 |
+| 6〜20万円 | 企業顧客を1社取る費用 | Exh. 8 |
+| 時給1,200〜1,600円 | パート | Exh. 8 |
+| 3.2〜3.6% | 決済手数料 | Exh. 8 |
+| 最大1,500万円 | Next Table 1年目の契約 | Exh. 8 |
+| 5店・12週・30分 | パイロットの上限 | p.8 |
+| 12か月分 | 品目・日ごとの売上データ | Exh. 9 |
+| 月6万円／35%／60店 | ForecastLab／MottaiNow／ホシノ | Exh. 10 |
+| 5.53億円 | 店内ベーカリーの値引き＋廃棄 | Exh. 7 |
+| 6.4億円 | ネットスーパーの損失 | p.2 |
+| +6.8% | 2025年の食品価格 | p.2 |
+
+### 🎓 ワークショップ
+| 決まり | 私たちの答え | 出典 |
+|---|---|---|
+| 売上 ＝ 客数 × 価格 × 頻度 | 店数 × 5万円 × 12か月 | WS2 |
+| LTV ≥ CAC × 3 | 7.5倍 | WS2 |
+| 損益分岐点 ＝ 固定費 ÷（価格 − 変動費） | 110店 | WS2 |
+| お客が半分でも続くか | 2年目−500万円、3年目に黒字 | WS2 |
+| 17の型・フライホイール | 置き換える×サブスク、力はデータ | WS2 |
+| 問題文の6部品、対処法＝本物の問題 | スプレッドシートと手貼りシール | WS1 |
+
+### 🧮 私たちの仮定と、決め方
+| 仮定 | 決め方 |
+|---|---|
+| 月5万円 | 相場4〜8万円の中、ForecastLabより安い |
+| 廃棄−20% | 経験のあるチーフはすでに半分。その差の半分にも届かない控えめな目標 |
+| 値引き−15%、半分だけ数える | 一部は売れ残るかもしれないので半分だけ |
+| 共食い25% | 定価の客の一部が値引きに移る分。対照店で測る |
+| 時給1,400円 | ケースの1,200〜1,600円の真ん中 |
+| 予約2% | 1店1日約26件 |
+| 手数料15% | MottaiNow（35%）よりずっと安い |
+| 1店年10万円の運営費、3年利用 | クラウドとサポートの見積もり、控えめな期間 |
+| 店数25 → 200 → 400 | 第8章のとおり |
+| シード4,000万円 | 1年目の赤字2,500万円＋予備 |
+| 雨×0.85 | 例。本番はデータから学ぶ |
+
+---
+
+## 11. スライド1枚ずつ：何を言っているか
+
+スライドは審査員がPDFで後から読むので細かい。**話すのは「ひとこと」だけでいい。** 時間の合計は約3分05秒 → 2枚目と5枚目を5秒ずつ短くして3分以内に。
+
+| 枚 | タイトル | ひとこと（話すこと） | 秒 |
+|---|---|---|---|
+| 1 | FreshFlow | 「私たちはTeam FreshFlowです。ちょうどいい量を作り、残りに値段をつけます。」 | 10 |
+| 2 | 問題 | 「惣菜は勘で作り、勘で値引きしています。損は年20億円、会社の利益の2倍以上。経験のあるチーフは半分しか捨てません。」 | 20 |
+| 3 | 根本原因と市場 | 「原因はループ：作りすぎ→残る→捨てる→半額の売り切れを需要と勘違い→また作りすぎ。全国2万2千店が対象です。」 | 15 |
+| 4 | ビジネスモデル | 「1店月5万円。店は年約260万円、約4倍得をします。」 | 25 |
+| 5 | プロダクト | 「タブレットが明日作る数を提案し、チーフが決めます。変えた理由は1タップで記録。残りには値引きを提案。」 | 25 |
+| 6 | 戦略 | 「他社は捨てる前に売るだけ。私たちは作る前に動きます。データが増えるほど賢くなります。」 | 20 |
+| 7 | パイロット | 「5店・12週・30分以内。効果は約270万円、85店なら年2億円。対照店で測ります。」 | 25 |
+| 8 | 財務 | 「2年目、約110店で黒字。店が半分でも続けられます。」 | 20 |
+| 9 | 実行 | 「テスト → 山吹全店 → 他のスーパー。明日はチーフの画面とシミュレーターを作ります。」 | 15 |
+
+---
+
+## 12. 審査カードでの点の取り方
+
+| 項目 | 5点の条件（要約） | 私たちの答え |
+|---|---|---|
+| 01 問題と市場 | ケースの証拠で市場規模、なぜこの層が見過ごされているか | 20億円、3.2%対6.3%、約2,900店・130億円、大手向けツールは地方チェーンに合わない（2・3枚目） |
+| 02 プロダクト | 機能がつながり、使う人と払う人の両方に価値 | 計画→予約→値付け→記録。チーフは30分以内、会社は1店年260万円（5枚目） |
+| 03 ビジネスモデル | 支払い意欲の証拠、価格の仮説をテスト | 月5万円、相場4〜8万円、約4倍。¥4万と¥6万を試す（4枚目） |
+| 04 商業戦略 | 獲得・提供・拡大をケースの証拠で、パートナー依存も | Next Table→山吹85店→他チェーン、配達はパートナー（6枚目） |
+| 05 財務 | 数字がつながり、主要な仮定の影響を説明 | 110店で黒字、7.5倍、店が半分・CAC全部でもOK（8枚目） |
+| 06 実行と効果 | マイルストーン・リスク対策・KPIが判断に使われる | 測り方と続ける／やめるの基準（9枚目） |
+
+---
+
+## 13. Q&A：聞かれそうな質問と答え
+
+**困ったらこれ：「良い質問です。それはパイロットで、対照店と比べて測ります。」** わからないことを測るのがパイロットの目的。弱い答えではなく正しい答え。チームメイトに回してもOK。
+
+| 質問 | 答え |
+|---|---|
+| AIはどうやって作る数を決める？ | 直近4週の同じ曜日の平均に、天気・イベント・予約を足し引き。半額で売れた分は需要と数えない。最後はチーフが決める。 |
+| 値引き率はどう決める？ | 0・20・30・50%のうち、閉店までに一番お金が入るものを選ぶ。残りが少なければ値引きなし。 |
+| 大手（バロー、ソフトバンクなど）と何が違う？ | 彼らはAIの理由を見せる。私たちはチーフの理由を1タップで集めて他の店に広げる。 |
+| 他の会社と何が違う？ | 他社は捨てる前の残りを売るだけ。私たちは作る前に動く。 |
+| なぜ値上げしないの？ | 食品価格が上がり、客数も減っているから。通常価格より高くしない。 |
+| 2023年の端末は失敗したのに？ | 夜に1人で使うのではなく、夕方にチーフが計画で使う。決めるのはチーフ。毎週の利用をKPIにする。 |
+| 本当に30分以内？ | パイロットは上位10品目だけ。始める前に2店で時間を測る。 |
+| 25%や48%は正しいの？ | どちらも目安（アンケートと参考の粗利）。だから対照店で測る。 |
+| 予約が100件あったら探すのが大変？ | 探さない。番号順の受取棚。目標2%なら1店1日約26件。 |
+| 他に良くなることは？ | 材料の発注も計画に合わせられる。数字がないのでお金には入れていない。 |
+| 山吹以外にも売れる？ | 関西約2,900店、全国約22,000店。2年目から他のチェーンへ。 |
+| お客が半分なら？ | 2年目は500万円の赤字、3年目に黒字。シードで足りる。 |
+| 真似されない理由は？ | 誰も記録していないデータ：作った数、チーフが変えた理由、品目ごとの廃棄。 |
+
+---
+
+## 14. 残っている問題と、その解決方法
+
+### ✅ 決まったこと（もう議論しない）
+名前FreshFlow／Team FreshFlow・値上げしない（上限0%）・手数料15%（3年目）・予約目標2%・ビジネスモデルの型・スライドの数字（このファイルの数字が唯一の正解）。
+
+### ⏳ まだ残っていること
+| # | 問題 | どう解決する | だれ | いつまで |
+|---|---|---|---|---|
+| 1 | だれがどのスライドを話すか決まっていない | 1人2〜3枚に分ける。第11章の「ひとこと」を言うだけ | チーム | 今すぐ |
+| 2 | ピッチが3分05秒で少し長い | 2枚目と5枚目を5秒ずつ短く。1回通しで時間を測る | 話す人 | 提出の前後 |
+| 3 | スライドPDFをまだ提出していない | デッキを開き直す → 「ダウンロード → PDF」→ 9枚ぜんぶ見て文字切れがないか確認 → Googleフォームで提出 | 1人決める | **17:15まで** |
+| 4 | ケースPDFが公開リポジトリにある（だれでもダウンロードできる） | リポジトリをprivateにする（Settings → Danger Zone → Change visibility）。主催者に公開してよいか聞く | リポジトリの持ち主 | 今日中 |
+| 5 | 値引きの式のチーム決定（4つ：式を使うか・最初の仮定・候補0/20/30/50%・廃棄1個あたりの追加の重み） | `docs/ideas/markdown-logic.md` を読んで決める。おすすめ：明日のシミュレーターで使う、重みは最初は0 | チーム | 今夜 |
+| 6 | 「30分以内」が本当か（作業を足すと38〜63分になるかもという指摘） | パイロットは上位10品目だけ、0週目に2店で測る。Q&Aではそう答える | Q&A担当 | ピッチ前に確認 |
+| 7 | 2日目に何を作るか、だれが作るか | 第15章の案から決める | チーム | 今夜 |
+
+---
+
+## 15. 今日と明日のやることリスト
+
+### 今日（12月12日）
+1. 🎤 話す担当を決める（第11章）
+2. ⏱️ 1回通しで練習、3分以内
+3. 📄 PDFをダウンロードして確認 → **17:15までに提出**
+4. 🎤 ピッチとQ&A（困ったら第13章の一言）
+5. 🔒 リポジトリをprivateに
+6. 🌙 夜：2日目の作るものと担当を決める
+
+### 明日（12月13日、17:00提出）作るもの（案）
+1. **チーフの計画画面：** 明日の数と1行の理由、「なぜ変えたか」のボタン（いちばんの売りを見せる）
+2. **効果シミュレーター：** 廃棄・値引き・共食いの数字を動かすと効果が変わる。「雨」スイッチ、値引きの式
+3. **余裕があれば：** QR予約ページと受取番号
+- データはケースの数字から作った模擬データ。作る数の式は第4.4章、値引きの式は `docs/ideas/markdown-logic.md`。
+
+---
+
+## 16. 用語集
+| 言葉 | 意味 |
+|---|---|
+| パイロット | 小さく試す実験（5店・12週） |
+| 対照店 | FreshFlowを使わない店。比べて本当の効果を見る |
+| KPI | 成功を測る数字（例：廃棄率） |
+| 共食い（カニバリゼーション） | 定価で買う人が値引き品を待つようになること |
+| 値引き（マークダウン） | 夜の「20%引き」「半額」など |
+| CAC | 顧客を1つ取るのにかかるお金 |
+| LTV | 1つの顧客が使っている間にくれる利益の合計 |
+| 損益分岐点 | 赤字と黒字の境目（私たちは約110店） |
+| 手数料率（テイクレート） | 注文1件ごとに私たちがもらう割合（15%） |
+| シード | 最初の資金調達（4,000万円） |
+| フライホイール | 回すほど強くなる仕組み（私たちはデータ） |
+| 商品マスター | 全商品の通常価格と原価の表 |
+
+---
+
+## 17. ファイルの地図
+| ファイル | 中身 |
+|---|---|
+| `SIMPLE.md`（これ）／`SIMPLE.en.md` | 全部のまとめ（日本語／英語） |
+| `TEAM-AGREEMENT.md` | チームの合意（1枚） |
+| `docs/pitch-deck.md` | スライドの全文と話す内容 |
+| `docs/progress.md` | いつ何を決めたか |
+| `docs/open-issues.md` | 残りの課題のチェックリスト |
+| `docs/frameworks.md` | 思考法での点検（いちばんの売りの理由） |
+| `docs/ideas/markdown-logic.md` | 値引き率の式 |
+| `docs/ideas/business-model-types.md` | 17の型との比較 |
+| `docs/counter-review.md` | 反対意見からの点検 |
+| デッキ（スライド本体） | https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ |
