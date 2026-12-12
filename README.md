@@ -21,6 +21,7 @@ docs/
   context.ja.md  同じ内容の日本語版
   review-notes.md ケースPDFとの照合メモ
   alternatives.md 別アプローチの敵対的検討と統合案
+  problem-analysis.md / .ja.md 問題の洗い出しと本質（英語・日本語）
 app/             2日目のプロトタイプ（未着手）
 ```
 

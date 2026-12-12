@@ -143,8 +143,12 @@ Fictional company and data.
 - **Conflicts with `docs/alternatives.md`:**
   - It recommends dropping above-normal prices; the team decision above allows them.
   - It recommends making production planning the core product.
-  - It notes that cutting markdowns adds little profit at a 48% deli gross margin (Exh. 2), so most of the value comes from cutting disposal.
+  - It notes that cutting markdowns adds little profit at a 48% deli gross margin (Exh. 7), so most of the value comes from cutting disposal.
   - Pick one answer for each before the pitch.
+- **Proposal in `docs/problem-analysis.md` (problems and their root causes):**
+  - Most of the loss comes from poor markdowns rather than from binning, but that is a symptom. The root causes: nobody can see stock or sell-through, the real cost of a markdown (lost full-price sales) is invisible, and stickers plus one worker can't act on a better price.
+  - Only two parts of the ¥1,280m markdown are a real loss: lost full-price sales and discounts deeper than needed.
+  - Treat production and markdowns as one problem: "how much to make and how much to mark down are decided by gut feel, without seeing the real costs."
 - Day 2 scope: suggested QR pre-order page + pricing simulator, plus the store tablet if time allows.
 
 ## 6. Folder map
