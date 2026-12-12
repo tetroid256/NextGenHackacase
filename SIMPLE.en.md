@@ -446,6 +446,46 @@ Names FreshFlow / Team FreshFlow · never above the normal price (cap 0%) · 15%
 | Flywheel | A loop that gets stronger as it turns (ours: data) |
 | Item master | The list of every item's normal price and cost |
 
+### 16.2 Business words (for reading the number tables)
+| Word | Meaning | Example (case) |
+|---|---|---|
+| ¥m | Million yen. 1,280 = ¥1.28bn | Markdowns ¥1,280m |
+| FY | The company's year. FY2025 = fiscal 2025 | |
+| Sales (revenue) | Everything customers paid at the tills | ≈ ¥124,600m |
+| Cost of goods | What it cost to buy or make the products | Deli: about 52% of sales |
+| Gross profit | Sales − cost of goods | ¥33,517m |
+| Gross margin | Gross profit ÷ sales: what's left from ¥100 of sales | Company 26.9%; deli 48% |
+| Personnel / rent / energy | Wages / store rent / electricity and gas | ¥16,900m / ¥5,340m / ¥2,990m |
+| Logistics / waste disposal / technology | Trucks and delivery / paying to have rubbish taken away and burned / IT systems | ¥2,640m / **¥350m** / ¥540m |
+| Depreciation | Spreading the cost of big purchases (like fridges) over the years they're used | Inside "other costs" |
+| Operating profit | What's left from running the business after all operating costs | **¥870m** |
+| Operating margin | Operating profit ÷ sales | **0.7%** (70 sen per ¥100) |
+| Net profit | What's left after interest and taxes too | ¥458m |
+| Customer transactions | How many times people paid at a till | 55.2m → 54.2m (falling) |
+| Average basket | Average spend per visit | ¥2,145 → ¥2,300 (up with prices) |
+| Markdown | Sales lost by selling cheaper | Deli ¥1,280m |
+| Disposal | The cost of food thrown away | Deli ¥745m |
+| Shrink | Money lost to markdowns + disposal etc. | Deli ≈ ¥2bn |
+| Fixed / variable costs | Costs that don't change with customers / costs that grow with them | Ours: ≈ ¥55m fixed; ¥100k per store |
+| Payback | Time to earn back what it cost to win a customer | About 5 months |
+| B2B | A business selling to businesses | We sell to Yamabuki (a company) |
+
+### 16.3 How to read Yamabuki's income statement (Exh. 6)
+An income statement is a **waterfall of money**: read it **top to bottom**, starting from money coming in and subtracting costs.
+
+1. **Sales** ≈ ¥124,600m (what customers paid)
+2. − cost of goods → **gross profit** ¥33,517m (26.9%)
+3. − wages, rent, energy, logistics, waste disposal, IT, other → **operating profit ¥870m (0.7%)**
+4. − interest and taxes → **net profit** ¥458m
+
+**The 4 things that matter for us:**
+1. Operating profit fell fast: **¥2,250m → ¥1,460m → ¥870m**. That's why the deli's **¥2bn of losses, 2.3× the company's profit,** is such a big deal.
+2. Waste disposal rose **¥300m → ¥350m**. Our "lower disposal fees" saving comes from this ¥350m.
+3. Customer visits fell **55.2m → 54.2m**. That's one reason we **never raise prices**.
+4. Average basket rose **¥2,145 → ¥2,300**, mostly because food prices went up (+6.8% in 2025).
+
+**If a judge asks:** "Yamabuki's operating profit fell to ¥870m, a 0.7% margin. The deli alone loses ¥2bn a year to discounts and waste, so cutting waste is the fastest way to make the company more profitable."
+
 ---
 
 ## 17. File map
