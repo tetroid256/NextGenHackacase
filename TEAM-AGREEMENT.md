@@ -37,7 +37,7 @@ Every idea must pass **4 tests from the case**:
 | Evening cooking plan (how much to cook) | **Pilot, the core** | Food not cooked can't be wasted; uses daily sales |
 | QR pre-orders at normal price | **Pilot** | Known demand; no app; no lost full-price sales |
 | Prices for leftovers, 2–3 fixed times, never below 50% off | **Pilot** | Replaces 50–70 min of stickers |
-| Peak price rise, capped, AI decides how high | **Pilot** | Team decision; cheap basics stay fixed |
+| Never above the normal price (cap 0%) | **Pilot** | Team decision: food prices +6.8% and customers falling (Exh. 6); when stock is low, simply no discount |
 | Printed batch labels | **Pilot** | Only 9% of deli items have batch codes (Exh. 5) |
 | One-tap weigh of binned food at close | **Pilot** | Needed to measure the KPIs |
 | Net-value simulator and dashboard | **Pilot + Day 2** | Answers the CFO |
@@ -54,6 +54,8 @@ Every idea must pass **4 tests from the case**:
 - Pilot net value: **¥2.7m** (5 stores, 12 weeks); all 85 stores ≈ **¥200m a year**.
 - Most of it comes from **food we stop throwing away**, not from smaller discounts (deli margin 48%, Exh. 7).
 - Store pays **¥50,000 a month** and gets back ≈ **¥2.6m a year** (about 4×).
+- **Sales formula:** paying stores × ¥50,000 × 12 months. Example: 200 stores × ¥50k × 12 = **¥120m** (year 2). Year 3 adds marketplace orders × average order × 15%.
+- **LTV ≥ CAC × 3 check** (investor rule: a customer must be worth at least 3× what it costs to win). LTV (what one store is worth to us) = ¥500k gross profit a year × 3 years = **¥1.5m**. CAC (cost to win one store) = up to **¥200k** (Exh. 8). LTV ÷ CAC ≈ **7.5×** ✅
 - **Business model type** (from the "17 business models" list): **#17 Subscription** now (¥50,000 per store a month), plus **#12 Marketplace** in year 3 (15% take rate). All 17 compared: `docs/ideas/business-model-types.md`
 
 ### 5. Only 5 things are still open. Decide them, then stop.
@@ -62,7 +64,7 @@ Every idea must pass **4 tests from the case**:
 |---|---|---|---|
 | **Product name** | The name on the cover and in the pitch. | FreshFlow | ✅ **FreshFlow** |
 | **Team name** | Our team's name on the cover slide. | — | ✅ **Team FreshFlow** |
-| **Peak price cap** | When a bento is almost sold out at a busy time, the AI may raise its price a little. The cap is the **most** it may go up. Example: a ¥400 bento with a +10% cap can cost at most ¥440. | +10% | ⏳ Discussing: +10% or **0%** (normal price is the ceiling) |
+| **Peak price cap** | When a bento is almost sold out at a busy time, the AI may raise its price a little. The cap is the **most** it may go up. Example: a ¥400 bento with a +10% cap can cost at most ¥440. | +10% | ✅ **0%**: never above the normal price |
 | **Take rate in year 3** | In year 3, shoppers can buy surplus food from many stores in our app. The take rate is the **cut we keep from each sale**. Example: a ¥400 bento with a 15% take rate means we keep ¥60 and the store gets ¥340. The competitor MottaiNow takes 35% (case). | 15% | ✅ **15%** |
 | **Pre-order target in the pilot** | Shoppers can reserve tomorrow's bento with a QR code. The target is **what share of deli sales comes from pre-orders**. Example: a store sells ¥1,000,000 of deli food a week; with 5%, ¥50,000 of it is pre-ordered. Today it is 0%. | 5% of deli sales | ✅ **5%** |
 
@@ -112,7 +114,7 @@ Links: [Pitch deck](https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ) · [Live 
 | 夕方の製造計画（何個作るか） | **パイロットの中核** | 作らなければ捨てない。日別売上で動く |
 | 通常価格でのQR事前予約 | **パイロット** | 確実な需要がわかる。アプリ不要。定価売上を減らさない |
 | 残りの価格（決まった時刻に2〜3回、50%引きまで） | **パイロット** | 50〜70分のシール貼りを置き換える |
-| ピーク時の値上げ（上限付き、どこまで上げるかはAIが判断） | **パイロット** | チームで決定。安い定番品は価格固定 |
+| 通常価格より上げない（上限0%） | **パイロット** | チームで決定：食品価格+6.8%、客数も減少（Exh. 6）。在庫が少ないときは値引きしないだけ |
 | 印刷のバッチラベル | **パイロット** | バッチバーコードがある惣菜は9%だけ（Exh. 5） |
 | 閉店時の廃棄量を1タップで記録 | **パイロット** | KPIを測るために必要 |
 | 正味価値シミュレーターとダッシュボード | **パイロット＋2日目** | CFOの疑問に答える |
@@ -129,6 +131,8 @@ Links: [Pitch deck](https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ) · [Live 
 - パイロットの正味価値：**270万円**（5店・12週間）。85店なら年約**2億円**。
 - 大部分は**捨てなくてよくなった食品**から来ます。値引きを減らした分ではありません（惣菜の粗利率48%、Exh. 7）。
 - 店は**月5万円**払い、年約**260万円**が戻ります（約4倍）。
+- **売上の式：** 有料の店舗数 × 月5万円 × 12か月。例：200店 × 5万円 × 12 = **1.2億円**（2年目）。3年目はマーケットの注文数 × 平均注文額 × 15%を追加。
+- **LTV ≥ CAC × 3 のチェック**（投資家の目安：1人の顧客の価値は、獲得費用の3倍以上あるべき）。LTV（1店が私たちにもたらす価値）＝年50万円の粗利 × 3年 ＝ **150万円**。CAC（1店を獲得する費用）＝最大**20万円**（Exh. 8）。LTV ÷ CAC ≈ **7.5倍** ✅
 - **ビジネスモデルの型**（「17のビジネスモデル」より）：今は**17 サブスクリプション**（1店月5万円）、3年目に**12 マーケットプレイス**（手数料15%）を追加。17の比較：`docs/ideas/business-model-types.md`
 
 ### 5. 決まっていないのは5つだけ。決めたら終わり。
@@ -137,7 +141,7 @@ Links: [Pitch deck](https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ) · [Live 
 |---|---|---|---|
 | **プロダクト名** | 表紙とピッチで使う名前。 | FreshFlow | ✅ **FreshFlow** |
 | **チーム名** | 表紙に書くチームの名前。 | — | ✅ **Team FreshFlow** |
-| **ピーク時の値上げ上限** | 混んでいる時間に弁当が売り切れそうなとき、AIが少しだけ値上げできます。上限は、**最大でどこまで上げてよいか**です。例：400円の弁当で上限+10%なら、最高でも440円。 | +10% | ⏳ 検討中：+10%か**0%**（定価が上限）か |
+| **ピーク時の値上げ上限** | 混んでいる時間に弁当が売り切れそうなとき、AIが少しだけ値上げできます。上限は、**最大でどこまで上げてよいか**です。例：400円の弁当で上限+10%なら、最高でも440円。 | +10% | ✅ **0%**：通常価格より上げない |
 | **3年目の手数料率** | 3年目には、客がアプリで複数の店の余剰品を買えるようにします。手数料率は、**1回の売上から私たちが受け取る割合**です。例：400円の弁当で手数料15%なら、私たちが60円、店が340円を受け取ります。競合のMottaiNowは35%（ケース）。 | 15% | ✅ **15%** |
 | **パイロットでの予約比率の目標** | 客はQRコードで翌日の弁当を予約できます。目標は、**惣菜の売上のうち何%を予約が占めるか**です。例：1週間の惣菜売上が100万円の店で5%なら、そのうち5万円が予約。今は0%です。 | 惣菜売上の5% | ✅ **5%** |
 
