@@ -27,7 +27,7 @@ Tick an item when it is done. 終わったらチェックしてください。
 
 ### 確認が必要なこと
 
-- [ ] **7. 「17のビジネスモデル」は講義と同じ一覧か**：私たちはBplans／LivePlanの一覧を使いました（`docs/ideas/business-model-types.md`）。違えば写真を送ってください。
+- [x] **7. 「17のビジネスモデル」は講義と同じ一覧か** → **違ったので、講義（WS2）の一覧に合わせ直しました**：私たちはBplans／LivePlanの一覧を使いました（`docs/ideas/business-model-types.md`）。違えば写真を送ってください。
 - [ ] **8. ケースPDFを公開リポジトリに置いてよいか**：運営に確認。だめならリポジトリを非公開にするか、PDFを外す。
 
 ### 今夜（2日目の準備）
@@ -60,7 +60,7 @@ Tick an item when it is done. 終わったらチェックしてください。
 
 ### To confirm
 
-- [ ] **7. Is the "17 business models" list the one from the lecture?** We used the Bplans / LivePlan list (`docs/ideas/business-model-types.md`). If not, send a photo.
+- [x] **7. Is the "17 business models" list the one from the lecture?** → **It wasn't; re-matched to the Workshop 2 list** We used the Bplans / LivePlan list (`docs/ideas/business-model-types.md`). If not, send a photo.
 - [ ] **8. May the case PDF sit in a public repo?** Ask the organizers. If not, make the repo private or remove the PDF.
 
 ### Tonight (Day 2 prep)

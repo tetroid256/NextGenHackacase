@@ -56,7 +56,7 @@ Every idea must pass **4 tests from the case**:
 - Store pays **¥50,000 a month** and gets back ≈ **¥2.6m a year** (about 4×).
 - **Sales formula:** paying stores × ¥50,000 × 12 months. Example: 200 stores × ¥50k × 12 = **¥120m** (year 2). Year 3 adds marketplace orders × average order × 15%.
 - **LTV ≥ CAC × 3 check** (investor rule: a customer must be worth at least 3× what it costs to win). LTV (what one store is worth to us) = ¥500k gross profit a year × 3 years = **¥1.5m**. CAC (cost to win one store) = up to **¥200k** (Exh. 8). LTV ÷ CAC ≈ **7.5×** ✅
-- **Business model type** (from the "17 business models" list): **#17 Subscription** now (¥50,000 per store a month), plus **#12 Marketplace** in year 3 (15% take rate). All 17 compared: `docs/ideas/business-model-types.md`
+- **Business model type** (Workshop 2's 17 types): **Replace × Subscription (B-1)** now (¥50,000 per store a month); stores use **Dynamic pricing (B-9)**; **Selling your capability (A-5)** in year 2; **Two-sided platform (A-2)** in year 3 (15% take rate). Flywheel: data. All 17 compared: `docs/ideas/business-model-types.md`
 
 ### 5. Only 5 things are still open. Decide them, then stop.
 
@@ -133,7 +133,7 @@ Links: [Pitch deck](https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ) · [Live 
 - 店は**月5万円**払い、年約**260万円**が戻ります（約4倍）。
 - **売上の式：** 有料の店舗数 × 月5万円 × 12か月。例：200店 × 5万円 × 12 = **1.2億円**（2年目）。3年目はマーケットの注文数 × 平均注文額 × 15%を追加。
 - **LTV ≥ CAC × 3 のチェック**（投資家の目安：1人の顧客の価値は、獲得費用の3倍以上あるべき）。LTV（1店が私たちにもたらす価値）＝年50万円の粗利 × 3年 ＝ **150万円**。CAC（1店を獲得する費用）＝最大**20万円**（Exh. 8）。LTV ÷ CAC ≈ **7.5倍** ✅
-- **ビジネスモデルの型**（「17のビジネスモデル」より）：今は**17 サブスクリプション**（1店月5万円）、3年目に**12 マーケットプレイス**（手数料15%）を追加。17の比較：`docs/ideas/business-model-types.md`
+- **ビジネスモデルの型**（ワークショップ2の17の型）：今は**置き換える × サブスクリプション（B-1）**（1店月5万円）。お店は**ダイナミックプライシング（B-9）**を使う。2年目に**自社の能力を売る（A-5）**、3年目に**二面プラットフォーム（A-2）**（手数料15%）。フライホイールの力はデータ。17の比較：`docs/ideas/business-model-types.md`
 
 ### 5. 決まっていないのは5つだけ。決めたら終わり。
 

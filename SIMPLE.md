@@ -119,6 +119,24 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 
 **真似されない理由（Q&A用）：** 誰も記録していないデータを持つから。作った数、チーフが計画を変えた理由、品目ごとの廃棄。
 
+### 🎓 ワークショップの教えと、私たちの答え
+
+**WS1：問題文の6つの部品**（だれが・いつ・何に困る・今どうしている・なぜ足りない・何を失う）
+> **山吹の惣菜チーフ**は、**前の日の夕方**に明日の製造数を決めるとき、**作りすぎてしまいます**。今は**去年の売上・天気・勘をスプレッドシートで**使って決めていますが、**夕方6時にどの店に何が余っているか誰にもわからない**ので足りません。その結果、**値引きと廃棄で年20億円**、経験の浅いチーフの店は経験のあるチーフの**約2倍（6.3%対3.2%）**捨てています。
+
+**本当に困っている証拠（WS1）：** すでに自分なりの対処（スプレッドシート、手で貼るシール）があること。講義いわく「対処法があるのが、本物の問題の証拠」。
+
+**WS2：使う人と払う人**：使うのは惣菜チーフと担当者、払うのは山吹の本部。
+
+**WS2：損益分岐点 ＝ 固定費 ÷（価格 − 1店あたりの変動費）**
+> 5,500万円 ÷（60万円 − 10万円）＝ **110店**（7枚目のタイトルと同じ）
+
+**WS2：「お客が半分でも続くか」** → はい。2年目の店舗数が半分（100店）なら500万円の赤字、3年目に黒字、シード4,000万円で足りる（7枚目）。
+
+**WS2：17の型** → 置き換える × サブスク。お店はダイナミックプライシングを使い、2年目に能力を売る（需要データ）、3年目に二面プラットフォーム。全17の比較：`docs/ideas/business-model-types.md`
+
+**WS2：フライホイールと最初のひと押し**（6枚目）→ 力は**データ**。店が増える → データが増える → 計画が良くなる → 節約が増える → 店が増える。最初のひと押しは、パイロット5店を私たちが手で導入すること。2日目のプロトタイプはこの「ひと押し」を見せます。
+
 ### 💰 お金
 - 店は**月5万円**払います
 - 店は年に約**260万円**得をします（払う額の約4倍）
@@ -261,6 +279,24 @@ What the official Day 1 judging card wants for 5 points, and where our deck answ
 | 06 Implementation & impact | Resources and risk fixes tied to milestones; KPI targets guide growth decisions | How KPIs are measured (closing weigh-in vs control stores). **Go/no-go: grow to 25 stores only if disposal falls 15%+ and 5 of 5 stores still use it** (slide 8) |
 
 **Why no one can copy us (for Q&A):** we hold data nobody records today: how much was cooked, why chiefs changed the plan, and item-level waste.
+
+### 🎓 What the workshops taught, and our answers
+
+**WS1: a problem statement has 6 parts** (who, when, what hurts, what they do now, why it's not enough, what they lose)
+> **A Yamabuki deli chief**, planning tomorrow's cooking **the evening before**, **cooks too much**. Today they use **last year's sales, the weather and gut feel in a spreadsheet**, but it isn't enough because **at 6 p.m. nobody knows which store has too much of what**. As a result, Yamabuki loses **¥2bn a year to markdowns and waste**, and less experienced chiefs throw away **about twice as much (6.3% vs 3.2%)**.
+
+**Proof it's a burning need (WS1):** stores already cope in their own way (spreadsheets, hand-applied stickers). The lecture says a workaround is the proof of a real problem.
+
+**WS2: user vs payer:** the deli chief and workers use it; Yamabuki head office pays.
+
+**WS2: break-even = fixed costs ÷ (price − variable cost per store)**
+> ¥55m ÷ (¥600k − ¥100k) = **110 stores** (matches slide 7's title)
+
+**WS2: "Does it still work with half the customers?"** → Yes. With half the stores in year 2 (100), we lose ¥5m, break even in year 3, and the ¥40m seed covers it (slide 7).
+
+**WS2: the 17 types** → Replace × Subscription. Stores use dynamic pricing; selling our capability (demand data) in year 2; two-sided platform in year 3. All 17 compared: `docs/ideas/business-model-types.md`
+
+**WS2: flywheel and first push** (slide 6) → the power source is **data**. More stores → more data → better plans → bigger savings → more stores. The first push: we onboard the 5 pilot stores by hand. The Day 2 prototype shows this first push.
 
 ### 💰 The money
 - Each store pays **¥50,000 a month**

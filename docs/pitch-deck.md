@@ -72,7 +72,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - 2 · Business model
 - Concept
 - Deli software for supermarkets. It plans how much to cook from sales, weather, events and pre-orders, then prices what’s left, between the normal price and 50% off.
-- **Model type:** subscription now, marketplace from year 3.
+- **Model type:** Replace (AI instead of gut and spreadsheets) × Subscription. Stores get dynamic pricing; two-sided platform from year 3.
 - Value to a store
 - ≈¥2.6m a year
 - Less food binned and fewer markdowns, after lost full-price sales (¥2.4m), plus 30 staff minutes saved a night (¥0.3m). Pre-orders are extra upside.
@@ -104,6 +104,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 - 4 · Commercial strategy
 - **Go to market:** Next Table pilot → Yamabuki contract → other regional chains (year 2) → marketplace with convenience stores, delivery through partners (year 3). Partners: label-printer and POS vendors, suppliers such as Naniwa Shokuhin.
+- **Flywheel (data):** more stores → more cooking and waste data → better plans → bigger savings → more stores, at a lower CAC. **First push:** we onboard the 5 pilot stores by hand; the tablet helps one store on day one, before any marketplace.
 
 | Alternative | What it does | Gap we fill |
 |---|---|---|
