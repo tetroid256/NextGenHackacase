@@ -2,6 +2,8 @@
 
 関西のスーパー「山吹リテールHD」（架空）の食品ロス問題に取り組むスタートアップ提案と、2日目のプロトタイプの置き場です。
 
+> **いちばん簡単な説明は [SIMPLE.md](SIMPLE.md)（2分・日英）。** Simplest explanation: [SIMPLE.md](SIMPLE.md) (2 minutes).
+>
 > **まず [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) を読んでください（1枚・日英）。** 追いつくには [docs/progress.md](docs/progress.md)、スライド全文は [docs/pitch-deck.md](docs/pitch-deck.md)。
 > Read [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) first. To catch up: [docs/progress.md](docs/progress.md). Full slide text: [docs/pitch-deck.md](docs/pitch-deck.md).
 
