@@ -1,6 +1,6 @@
 # 🍱 FreshFlow in 2 minutes / 2分でわかるFreshFlow
 
-The simplest explanation of our idea, with a real-day example. If you read only one file, read this. You've got this! 💪
+The simplest explanation of our idea: what we do, what we suggest, a real-day example, and every number with its source. If you read only one file, read this. You've got this! 💪
 いちばん簡単な説明です。1つだけ読むなら、これを読んでください。がんばろう！💪
 
 [English below](#english)
@@ -145,6 +145,74 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 1. **20億円**：惣菜の値引き＋廃棄の損（毎年）
 2. **3.2%対6.3%**：経験のあるチーフは、他の人の半分しか捨てない。私たちはその技を全店に広げる
 3. **月5万円**：店が払う額。得するのはその約4倍
+
+### 📊 すべての数字と、その出どころ
+
+数字は3種類だけです。**📄 ケースPDF（公式）**、**🎓 ワークショップ資料**、**🧮 私たちが決めた仮定**。仮定は、ケースの数字をもとに「控えめに」決めました。
+
+#### 📄 ケースPDFの数字（公式・そのまま使う）
+
+| 数字 | 意味 | 出典 |
+|---|---|---|
+| 85店 | 山吹の店舗数 | p.1 |
+| 161.98億円 | 惣菜の年間売上 | Exh. 7 |
+| 48% | 惣菜の粗利率（→原価は約52%） | Exh. 7 |
+| 12.8億円 | 惣菜の値引き（もらえなかった売上） | Exh. 7 |
+| 7.45億円 | 惣菜の廃棄（原価） | Exh. 7 |
+| **約20億円** | 12.8億＋7.45億＝20.25億 | Exh. 7から計算 |
+| 8.7億円 | 会社全体の営業利益（→損は利益の約2.3倍） | Exh. 6 |
+| 3.5億円 | 廃棄物の処理費（会社全体） | Exh. 6 |
+| **3.2%対6.3%** | 経験のあるチーフと他の人の廃棄率 | Exh. 5 |
+| 50〜70分 | 夜の値引き作業の時間 | Exh. 5 |
+| 12店中3店 | 2023年の値引き端末を使い続けた店 | Exh. 5 |
+| 119kg | 1店1日あたりの食品廃棄 | Exh. 5 |
+| 2,876トン | 年間の焼却量 | Exh. 5 |
+| 約2,900店／約22,000店 | 関西／全国のスーパー | Exh. 2 |
+| 月4〜8万円／店 | 需要予測ソフトの相場 | Exh. 8 |
+| 6〜20万円 | 企業の顧客を1社取る費用（CAC） | Exh. 8 |
+| 時給1,200〜1,600円 | パートの時給 | Exh. 8 |
+| 3.2〜3.6% | 決済手数料 | Exh. 8 |
+| 最大1,500万円 | Next Table 1年目の契約 | Exh. 8 |
+| 5店・12週・1日30分 | パイロットの上限 | p.8 |
+| 12か月分 | 品目ごと・日ごとの売上データ | Exh. 9 |
+| 月6万円／35% | ForecastLabの価格／MottaiNowの手数料 | Exh. 10 |
+| 5.53億円 | 店内ベーカリーの値引き＋廃棄 | Exh. 7 |
+| +6.8% | 2025年の食品価格の上昇 | p.2 |
+
+#### 🎓 ワークショップの決まり（考え方として使う）
+
+| 決まり | 私たちの答え | 出典 |
+|---|---|---|
+| 売上 ＝ 客数 × 価格 × 頻度 | 店数 × 5万円 × 12か月 | WS2 |
+| LTV ≥ CAC × 3 | 150万円 ÷ 20万円 ＝ 7.5倍 | WS2 |
+| 損益分岐点 ＝ 固定費 ÷（価格 − 変動費） | 5,500万 ÷（60万 − 10万）＝ 110店 | WS2 |
+| お客が半分でも続くか | 2年目500万円の赤字、3年目に黒字 | WS2 |
+| 17の型・フライホイール | 置き換える × サブスク、力はデータ | WS2 |
+| 問題文の6つの部品、対処法＝本物の問題の証拠 | スプレッドシートと手貼りシール | WS1 |
+
+#### 🧮 私たちが決めた仮定（と、決め方）
+
+| 仮定 | 決め方 |
+|---|---|
+| **月5万円**／店 | 相場4〜8万円の中、ForecastLab（6万円）より安く。店の得は約4倍 |
+| 廃棄 **−20%** | 経験のあるチーフはすでに半分（3.2%）。−20%はその差の半分にも届かない、控えめな目標 |
+| 値引き **−15%、半分だけ数える** | 値引きが減っても一部は売れ残るかもしれないので、半分だけ得として数える |
+| **25%** の共食い | 定価で買う人の一部が値引き品に移る分を差し引く。対照店で実際に測る |
+| 時給 **1,400円** | ケースの1,200〜1,600円の真ん中 |
+| 予約 **2%** | 1店1日約26個（惣菜売上は1日約52万円） |
+| 手数料 **15%**（3年目） | MottaiNow（35%）よりずっと安く、店が乗り換えやすい |
+| 1店あたり年 **10万円** の運営費、**3年**使い続ける | クラウドとサポートの見積もり／控えめな利用期間 |
+| 店数 **25 → 200 → 400** | 25＝1,500万円 ÷ 60万円。200＝山吹85店＋他チェーン115店。400＝その倍 |
+| シード **4,000万円** | 1年目の赤字2,500万円＋予備 |
+| 雨 **×0.85** | 例としての数字。本番はデータから学ぶ |
+
+#### 1店あたり年約260万円の計算（4枚目）
+1. 捨てる惣菜の原価：7.45億 ÷ 85店 ＝ 約880万円 → **20%減で約175万円**
+2. 値引き：12.8億 ÷ 85店 ＝ 約1,510万円 → 15%減＝約226万円 → **半分だけ数えて約113万円**
+3. 処理費の削減：**約28万円**
+4. 合計 約316万円 → **共食い25%を引いて約240万円**
+5. 作業時間：1日30分 × 365日 × 時給1,400円 ＝ **約26万円**
+6. **合計 約260万円**。料金は年60万円なので **約4倍**
 
 ### 🙋 審査員に難しいことを聞かれたら
 > **「良い質問です。それはパイロットで、対照店と比べて測ります。」**
@@ -306,6 +374,74 @@ What the official Day 1 judging card wants for 5 points, and where our deck answ
 1. **¥2bn**: what deli discounts plus waste cost every year
 2. **3.2% vs 6.3%**: experienced chiefs throw away half as much as others. We spread their know-how to every store
 3. **¥50,000 a month**: what a store pays. It saves about 4× that
+
+### 📊 Every number and where it comes from
+
+There are only 3 kinds of numbers: **📄 the case PDF (official)**, **🎓 the workshop slides**, and **🧮 assumptions we set**. We set the assumptions cautiously, starting from the case numbers.
+
+#### 📄 From the case PDF (official, used as is)
+
+| Number | Meaning | Source |
+|---|---|---|
+| 85 stores | Yamabuki's store count | p.1 |
+| ¥16,198m | Deli sales a year | Exh. 7 |
+| 48% | Deli gross margin (→ cost is about 52%) | Exh. 7 |
+| ¥1,280m | Deli markdowns (sales given up) | Exh. 7 |
+| ¥745m | Deli food thrown away (at cost) | Exh. 7 |
+| **≈ ¥2bn** | ¥1,280m + ¥745m = ¥2,025m | Calculated from Exh. 7 |
+| ¥870m | Company operating profit (→ the loss is ≈ 2.3× profit) | Exh. 6 |
+| ¥350m | Waste disposal fees (whole company) | Exh. 6 |
+| **3.2% vs 6.3%** | Waste rate, experienced chiefs vs others | Exh. 5 |
+| 50–70 min | Evening markdown work | Exh. 5 |
+| 3 of 12 stores | Kept using the 2023 markdown device | Exh. 5 |
+| 119 kg | Food waste per store per day | Exh. 5 |
+| 2,876 t | Incinerated a year | Exh. 5 |
+| ~2,900 / ~22,000 | Supermarkets in Kansai / Japan | Exh. 2 |
+| ¥40–80k per store a month | Forecasting software price range | Exh. 8 |
+| ¥60–200k | Cost to win one business client (CAC) | Exh. 8 |
+| ¥1,200–1,600 an hour | Part-time wage | Exh. 8 |
+| 3.2–3.6% | Payment fees | Exh. 8 |
+| Up to ¥15m | Next Table year-one contract | Exh. 8 |
+| 5 stores, 12 weeks, 30 min a day | Pilot limits | p.8 |
+| 12 months | Daily item-level sales data | Exh. 9 |
+| ¥60k / 35% | ForecastLab's price / MottaiNow's commission | Exh. 10 |
+| ¥553m | In-store bakery markdowns + waste | Exh. 7 |
+| +6.8% | Food price rise in 2025 | p.2 |
+
+#### 🎓 Workshop rules (used as methods)
+
+| Rule | Our answer | Source |
+|---|---|---|
+| Sales = customers × price × frequency | stores × ¥50k × 12 months | WS2 |
+| LTV ≥ CAC × 3 | ¥1.5m ÷ ¥200k = 7.5× | WS2 |
+| Break-even = fixed costs ÷ (price − variable cost) | ¥55m ÷ (¥600k − ¥100k) = 110 stores | WS2 |
+| Still works with half the customers? | −¥5m in year 2, profit in year 3 | WS2 |
+| 17 types, flywheel | Replace × Subscription; power source: data | WS2 |
+| 6-part problem statement; a workaround proves the problem | Spreadsheets and hand stickers | WS1 |
+
+#### 🧮 Assumptions we set (and how)
+
+| Assumption | How we chose it |
+|---|---|
+| **¥50k a month** per store | Inside the ¥40–80k range, cheaper than ForecastLab (¥60k). Stores get back about 4× |
+| Waste **−20%** | Experienced chiefs already waste half (3.2%). −20% doesn't even close half that gap: a cautious target |
+| Markdowns **−15%, counted at half** | Some food may still go unsold when markdowns drop, so we count only half as savings |
+| **25%** cannibalisation | Some full-price buyers switch to discounted food; we subtract that. Control stores measure it |
+| **¥1,400** an hour | Middle of the case's ¥1,200–1,600 |
+| Pre-orders **2%** | About 26 a store a day (deli sales ≈ ¥522k a day) |
+| **15%** take rate (year 3) | Far below MottaiNow's 35%, so stores have a reason to switch |
+| **¥100k** a year to serve a store; stores stay **3 years** | Cloud + support estimate / a cautious lifetime |
+| Stores **25 → 200 → 400** | 25 = ¥15m ÷ ¥600k. 200 = Yamabuki's 85 + 115 at other chains. 400 = double |
+| **¥40m** seed | Year-one loss of ¥25m plus a buffer |
+| Rain **× 0.85** | An example. The real system learns it from data |
+
+#### How we get ≈ ¥2.6m per store a year (slide 4)
+1. Food binned, at cost: ¥745m ÷ 85 stores ≈ ¥8.8m → **−20% ≈ ¥1.75m**
+2. Markdowns: ¥1,280m ÷ 85 ≈ ¥15.1m → −15% ≈ ¥2.26m → **counted at half ≈ ¥1.13m**
+3. Lower disposal fees: **≈ ¥0.28m**
+4. Subtotal ≈ ¥3.16m → **minus 25% cannibalisation ≈ ¥2.4m**
+5. Staff time: 30 min × 365 days × ¥1,400 an hour ≈ **¥0.26m**
+6. **Total ≈ ¥2.6m.** The fee is ¥600k a year, so **about 4×**
 
 ### 🙋 If a judge asks something hard
 > **"Good question. Our pilot measures exactly that, using control stores."**
