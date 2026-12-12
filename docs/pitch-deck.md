@@ -31,7 +31,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 ### Slide 2: Cooked by guesswork, cleared by sticker gun: ¥2.0bn a year
 
-- 1 · Problem
+- Problem
 - Each evening a deli chief plans tomorrow’s cooking in a spreadsheet, with forecasts off by ±27%. After 7 p.m., one worker clears the surplus with “50% off” stickers by instinct, 50–70 minutes a night, ignoring weather and events. Food still ends up in the bin: 38 kg in one store on one October night.
 - ¥2.0bn
 - deli markdowns and disposal a year: 2.3× operating profit (¥870m)
@@ -45,7 +45,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 ### Slide 3: Stores make too much, then read late discounts as demand
 
-- 1 · Root cause and market
+- Root cause and market
 - 1
 - Make too much: forecasts off by ±27%
 - →
@@ -69,7 +69,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 ### Slide 4: A monthly fee per store that pays back about 4×
 
-- 2 · Business model
+- Business model
 - Concept
 - Deli software for supermarkets. It plans how much to cook from sales, weather, events and pre-orders, then prices what’s left, between the normal price and 50% off.
 - **Model type:** Replace (AI instead of gut and spreadsheets) × Subscription. Stores get dynamic pricing; two-sided platform from year 3.
@@ -86,7 +86,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 ### Slide 5: Cook the right amount. Price what’s left.
 
-- 3 · Product
+- Product
 - **Users:** the deli chief and deli worker (tablet), shoppers (QR pre-order page, no app), the store manager and head office (dashboard)
 - Evening · plan
 - Tomorrow’s number per item: the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don’t count as demand. The chief decides; one tap records why they changed it.
@@ -102,7 +102,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 ### Slide 6: Before the waste, not after it
 
-- 4 · Commercial strategy
+- Commercial strategy
 - **Go to market:** Next Table pilot → Yamabuki contract → other regional chains (year 2) → marketplace with convenience stores, delivery through partners (year 3). Partners: label-printer and POS vendors, suppliers such as Naniwa Shokuhin.
 - **Flywheel (data):** more stores → more cooking and waste data → better plans → bigger savings → more stores, at a lower CAC. **First push:** we onboard the 5 pilot stores by hand; the tablet helps one store on day one, before any marketplace.
 
@@ -117,7 +117,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 ### Slide 7: 5 stores, 12 weeks, 30 minutes a day or less
 
-- 4 · Next Table pilot
+- Next Table pilot
 - 5 stores, 12 weeks: ≈¥10.1m of deli food binned (at cost), ≈¥17.4m of markdowns
 - Bin 20% less: ¥2.0m, plus ¥0.3m burning fees
 - Markdowns −15%, half counted: ¥1.3m
@@ -138,7 +138,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 ### Slide 8: Break-even at about 110 stores, in year 2
 
-- 5 · Financial viability
+- Financial viability
 - **Sales formula:** paying stores × ¥50,000 × 12 months. FY2028: 200 × ¥50k × 12 = ¥120m. From year 3, plus marketplace orders × average order × 15% (not included).
 - *Year one: Yamabuki’s Next Table contract (up to ¥15m = 25 stores × ¥600k). FY2028: all 85 Yamabuki stores plus 115 at other chains. Costs: 4 → 7 → 10 staff, cloud, sales and onboarding, plus ≈¥100k a year to serve each store.
 - **Key assumption, store growth:** with half the stores in FY2028 (100), we lose ¥5m and break even in FY2029; the ¥40m seed still covers it. Even if every new store cost the full ¥200k to win (¥35m in FY2028), FY2028 still makes +¥10m.
@@ -159,7 +159,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 
 ### Slide 9: From 5 Yamabuki stores to a marketplace
 
-- 6 · Implementation
+- Implementation
 - Mar 2027
 - Apply to Next Table
 - Apr–Jun 2027

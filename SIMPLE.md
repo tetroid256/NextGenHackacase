@@ -13,10 +13,10 @@ The simplest explanation of our idea: what we do, what we suggest, a real-day ex
 
 - ⭐ プロダクト（5枚目）：「チーフが提案を変えた理由を1タップで記録」が一番の売り
 - 🏷️ 夜の値引き：残りの量・売れ方・**当日の天気**で決める。式は `docs/ideas/markdown-logic.md`
-- 💰 ビジネスモデル（3枚目）：支払い意欲の証拠、**¥4万と¥6万の価格テスト**、成長の3つの道、ワークショップの型（置き換える × サブスク）
-- 🔄 戦略（4枚目）：**フライホイール（データ）と最初のひと押し**
-- 📈 財務（6枚目）：店が半分でも大丈夫。**新しい店すべてにCAC20万円かかっても2年目は+1,000万円**
-- ✅ 実行（7枚目）：KPIの測り方と、続ける／やめるの基準
+- 💰 ビジネスモデル（4枚目）：支払い意欲の証拠、**¥4万と¥6万の価格テスト**、成長の3つの道、ワークショップの型（置き換える × サブスク）
+- 🔄 戦略（6枚目）：**フライホイール（データ）と最初のひと押し**
+- 📈 財務（8枚目）：店が半分でも大丈夫。**新しい店すべてにCAC20万円かかっても2年目は+1,000万円**
+- ✅ 実行（9枚目）：KPIの測り方と、続ける／やめるの基準
 - 🍱 予約の目標は**5%→2%**（1店1日約26件）。受取棚で探す手間なし
 
 ### 😱 問題
@@ -133,8 +133,8 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 | 02 プロダクト | 機能がどうつながり、使う人と払う人の両方に価値があるか | 計画→予約→値付け→記録のループ。チーフは30分以内、会社は1店年約260万円（5枚目） |
 | 03 ビジネスモデル | 価値と支払い意欲の証拠、**価格の仮説をテストする** | 月5万円、同類ツールは月4〜8万円、価値は約4倍。**パイロット後に¥4万と¥6万を試す**（4枚目） |
 | 04 商業戦略 | 獲得・提供・拡大をケースの証拠で。パートナー依存も | Next Table→山吹85店→他の地方チェーン。配送はパートナー（6枚目） |
-| 05 財務 | ユニットエコノミクス・3年計画・資金がつながり、**主要な仮定がどう影響するか** | 売上の式、LTV÷CAC約7.5倍、110店で黒字。**店舗数が半分なら？** → 2年目は500万円の赤字、3年目に黒字、シード4,000万円で足りる（7枚目） |
-| 06 実行と効果 | 資源とリスク対策がマイルストーンにつながり、KPIが成長の判断に使われる | KPIの測り方（閉店時の計量を対照店と比較）。**続ける条件：廃棄15%以上減＋5店中5店が使い続ける**なら25店へ（8枚目） |
+| 05 財務 | ユニットエコノミクス・3年計画・資金がつながり、**主要な仮定がどう影響するか** | 売上の式、LTV÷CAC約7.5倍、110店で黒字。**店舗数が半分なら？** → 2年目は500万円の赤字、3年目に黒字、シード4,000万円で足りる（8枚目） |
+| 06 実行と効果 | 資源とリスク対策がマイルストーンにつながり、KPIが成長の判断に使われる | KPIの測り方（閉店時の計量を対照店と比較）。**続ける条件：廃棄15%以上減＋5店中5店が使い続ける**なら25店へ（9枚目） |
 
 **真似されない理由（Q&A用）：** 誰も記録していないデータを持つから。作った数、チーフが計画を変えた理由、品目ごとの廃棄。
 
@@ -148,9 +148,9 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 **WS2：使う人と払う人**：使うのは惣菜チーフと担当者、払うのは山吹の本部。
 
 **WS2：損益分岐点 ＝ 固定費 ÷（価格 − 1店あたりの変動費）**
-> 5,500万円 ÷（60万円 − 10万円）＝ **110店**（7枚目のタイトルと同じ）
+> 5,500万円 ÷（60万円 − 10万円）＝ **110店**（8枚目のタイトルと同じ）
 
-**WS2：「お客が半分でも続くか」** → はい。2年目の店舗数が半分（100店）なら500万円の赤字、3年目に黒字、シード4,000万円で足りる（7枚目）。
+**WS2：「お客が半分でも続くか」** → はい。2年目の店舗数が半分（100店）なら500万円の赤字、3年目に黒字、シード4,000万円で足りる（8枚目）。
 
 **WS2：17の型** → 置き換える × サブスク。お店はダイナミックプライシングを使い、2年目に能力を売る（需要データ）、3年目に二面プラットフォーム。全17の比較：`docs/ideas/business-model-types.md`
 
@@ -262,12 +262,12 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 
 ### 🆕 Latest changes (12 Dec, 16:15)
 
-- ⭐ Product: "one tap records why the chief changed the suggestion" is our highlight
+- ⭐ Product (slide 5): "one tap records why the chief changed the suggestion" is our highlight
 - 🏷️ Evening prices: based on what's left, sales pace and **today's weather**. Formula in `docs/ideas/markdown-logic.md`
-- 💰 Business model: willingness to pay, a **¥40k vs ¥60k price test**, 3 growth paths, the workshop type (Replace × Subscription)
-- 🔄 Strategy: **data flywheel and first push**
-- 📈 Finance: survives half the stores, and **FY2028 still makes +¥10m even if every new store costs the full ¥200k to win**
-- ✅ Implementation: how KPIs are measured, and a go/no-go rule
+- 💰 Business model (slide 4): willingness to pay, a **¥40k vs ¥60k price test**, 3 growth paths, the workshop type (Replace × Subscription)
+- 🔄 Strategy (slide 6): **data flywheel and first push**
+- 📈 Finance (slide 8): survives half the stores, and **FY2028 still makes +¥10m even if every new store costs the full ¥200k to win**
+- ✅ Implementation (slide 9): how KPIs are measured, and a go/no-go rule
 - 🍱 Pre-order target **5% → 2%** (about 26 a store a day); a pickup shelf means no searching
 
 ### 😱 The problem
@@ -384,8 +384,8 @@ What the official Day 1 judging card wants for 5 points, and where our deck answ
 | 02 Product & user value | How the functions work together, valuable to both user and customer | Plan → pre-order → price → learn loop; ≤30 min for the chief, ≈¥2.6m a year per store for the company (slide 5) |
 | 03 Business model & pricing | Evidence of value and willingness to pay, and **tests a key pricing assumption** | ¥50k a month; similar tools charge ¥40–80k; value ≈4×. **After the pilot we test ¥40k vs ¥60k** (slide 4) |
 | 04 Commercial strategy | Acquisition, delivery and expansion from case evidence, incl. partner dependencies | Next Table → all 85 Yamabuki stores → other regional chains; delivery through partners (slide 6) |
-| 05 Financial viability | Unit economics, projections and funding reconcile, and **how a key assumption affects viability** | Sales formula, LTV ÷ CAC ≈ 7.5×, break-even at 110 stores. **Half the stores?** → −¥5m in year 2, break-even in year 3, the ¥40m seed still covers it (slide 7) |
-| 06 Implementation & impact | Resources and risk fixes tied to milestones; KPI targets guide growth decisions | How KPIs are measured (closing weigh-in vs control stores). **Go/no-go: grow to 25 stores only if disposal falls 15%+ and 5 of 5 stores still use it** (slide 8) |
+| 05 Financial viability | Unit economics, projections and funding reconcile, and **how a key assumption affects viability** | Sales formula, LTV ÷ CAC ≈ 7.5×, break-even at 110 stores. **Half the stores?** → −¥5m in year 2, break-even in year 3, the ¥40m seed still covers it (slide 8) |
+| 06 Implementation & impact | Resources and risk fixes tied to milestones; KPI targets guide growth decisions | How KPIs are measured (closing weigh-in vs control stores). **Go/no-go: grow to 25 stores only if disposal falls 15%+ and 5 of 5 stores still use it** (slide 9) |
 
 **Why no one can copy us (for Q&A):** we hold data nobody records today: how much was cooked, why chiefs changed the plan, and item-level waste.
 
@@ -399,9 +399,9 @@ What the official Day 1 judging card wants for 5 points, and where our deck answ
 **WS2: user vs payer:** the deli chief and workers use it; Yamabuki head office pays.
 
 **WS2: break-even = fixed costs ÷ (price − variable cost per store)**
-> ¥55m ÷ (¥600k − ¥100k) = **110 stores** (matches slide 7's title)
+> ¥55m ÷ (¥600k − ¥100k) = **110 stores** (matches slide 8's title)
 
-**WS2: "Does it still work with half the customers?"** → Yes. With half the stores in year 2 (100), we lose ¥5m, break even in year 3, and the ¥40m seed covers it (slide 7).
+**WS2: "Does it still work with half the customers?"** → Yes. With half the stores in year 2 (100), we lose ¥5m, break even in year 3, and the ¥40m seed covers it (slide 8).
 
 **WS2: the 17 types** → Replace × Subscription. Stores use dynamic pricing; selling our capability (demand data) in year 2; two-sided platform in year 3. All 17 compared: `docs/ideas/business-model-types.md`
 
