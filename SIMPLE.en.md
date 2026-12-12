@@ -380,6 +380,7 @@ The slides are detailed because judges read the PDF afterwards. **You only need 
 
 | Question | Answer |
 |---|---|
+| ⭐ (asked by judges on Day 1) Why not let head office do the forecasting? What's different? | ① Waste is decided in each store, per item, every evening, by the chief and one worker at night (p.7). We put the forecast in their hands (the kitchen tablet), not on an office screen. ② Head office can't see a nearby sports day; the chief's one tap collects local knowledge and we learn from it. ③ Yamabuki already tried: the 2023 device was dropped by 9 of 12 stores because it ignored weather and events (p.2, Exh. 5). Planning is still spreadsheets and stock is counted by hand once a day (Exh. 5). ④ A forecast from sales data alone counts half-price sell-outs as demand; we separate them. ⑤ Building in-house needs engineers (¥7–10m a year each, Exh. 8) and time; we learn from many chains. |
 | How does the AI decide how much to cook? | The average of the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don't count as demand. The chief makes the final call. |
 | How is the discount chosen? | Of 0 / 20 / 30 / 50%, the one that brings in the most money by closing. No discount when little is left. |
 | How are you different from big players (Valor, SoftBank…)? | They show the AI's reasons. We collect the chief's reasons with one tap and spread them to other stores. |
