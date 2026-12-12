@@ -2,10 +2,13 @@
 
 関西のスーパー「山吹リテールHD」（架空）の食品ロス問題に取り組むスタートアップ提案と、2日目のプロトタイプの置き場です。
 
-## 方針（暫定）
+> **まず [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) を読んでください（1枚・日英）。** 追いつくには [docs/progress.md](docs/progress.md)、スライド全文は [docs/pitch-deck.md](docs/pitch-deck.md)。
+> Read [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) first. To catch up: [docs/progress.md](docs/progress.md). Full slide text: [docs/pitch-deck.md](docs/pitch-deck.md).
 
-- 対象：19時以降の惣菜売場。1人の担当が勘で値引きしている（惣菜ロス年20億円）
-- コア：鮮度と売れ行きで動く浮動価格 ＋ 定価での事前予約
+## 方針（12月12日にチームで合意。詳しくは TEAM-AGREEMENT.md）
+
+- 対象：惣菜売場。勘で作りすぎ、19時以降に1人の担当が勘で値引きしている（惣菜の値引き＋廃棄は年20億円）
+- コア：夕方の製造計画（何個作るか）。残った分に値段をつける（上限付きのピーク値上げを含む）＋ 定価での事前予約
 - パイロット：山吹5店舗・12週間・店舗作業1日30分以内、対照店舗で定価売上への影響を測定
 - 2年目以降：卸・農協の余剰、帰り便の活用、他チェーン展開。3年目：マルチチェーンのマーケットプレイス
 
@@ -19,9 +22,13 @@ docs/
   brainstorm.md  チームのブレスト・まとめ（Docからの転記）
   context.md     全体の文脈まとめ（英語。ケース数値はPDFで確認済み）
   context.ja.md  同じ内容の日本語版
+  pitch-deck.md  ピッチデッキの全文（日本語の要約つき）
+  progress.md    進捗ログ：いつ何をなぜ決めたか（日英）
+  ideas/        検討中のアイデア（日英。例：電子棚札）
   review-notes.md ケースPDFとの照合メモ
   alternatives.md 別アプローチの敵対的検討と統合案
   problem-analysis.md / .ja.md 問題の洗い出しと本質（英語・日本語）
+  counter-review.md / .ja.md 問題分析と解決策への敵対的検討（英語・日本語）
 app/             2日目のプロトタイプ（未着手）
 ```
 
