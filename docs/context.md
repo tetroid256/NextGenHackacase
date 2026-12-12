@@ -1,7 +1,7 @@
 # Team context: Case 02 (NextGen Hackacase 2026)
 
 Full context for teammates and for any Claude chat that joins the project.
-Last updated 12 Dec 2026, around 13:00 JST (Day 1).
+Last updated 12 Dec 2026, around 14:00 JST (Day 1).
 
 ## 1. Team rules
 
@@ -105,7 +105,9 @@ Fictional company and data.
 
 **Merged plan:** every team idea has a place, phased.
 - **Pilot, 12 weeks, 5 Yamabuki stores:**
-  - floating prices on a tablet (freshness, sell-through, weather, events; never below 50% off)
+  - **core:** an evening cooking plan on a tablet (sales, weather, events, pre-orders); the chief makes the final call and one tap records why
+  - prices for what's left (never below 50% off; a capped rise at peak demand, set by the AI)
+  - one-tap weigh of binned food and sell-out times at close
   - batch labels at production
   - QR pre-orders (no app) with a pickup shelf
   - pre-orders set cooking amounts
@@ -115,18 +117,25 @@ Fictional company and data.
 - **Year 3:** FreshFlow marketplace across chains and convenience stores, delivery through partners, electronic shelf labels, take rate on app orders.
 - **Dropped:** own delivery fleet (the ¥640m lesson), live stock as a price input (not in pilot data), launching near offices first (the case requires a Yamabuki pilot).
 
-**Pitch line:** "Pre-orders tell the store what to cook; floating prices clear what's left."
+**Pitch line:** "Cook the right amount. Price what's left."
 
 **Deck** (https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ, 9 slides, about 3 minutes) already follows the merged plan:
 1. Cover
 2. Problem
 3. Loop and market
-4. Business model (¥50k per store per month, about 5× payback; take rate from year 3)
-5. Product (pre-order → cook → price → pickup)
+4. Business model (¥50k per store per month; ≈¥2.6m value per store a year, about 4× payback; take rate from year 3)
+5. Product (plan → pre-order → price what's left → learn)
 6. Strategy
-7. Pilot: KPIs, net value ¥3.1m over 12 weeks and ≈¥228m a year across 85 stores, after 25% lost full-price sales
+7. Pilot: KPIs, net value ¥2.7m over 12 weeks and ≈¥200m a year across 85 stores (see below)
 8. Financials: break-even about 110 stores; ¥40m seed
 9. Roadmap
+
+**Where the money comes from** (checked against the case PDF):
+- Disposal (¥745m in deli) is already counted at cost; markdowns (¥1,280m) are revenue forgone (Exh. 1 note).
+- The deli margin is 48% (Exh. 7). A half-price bento we no longer cook saves its cost (≈52% of price) but loses a sale worth 50%: roughly zero. So most of the value is food we stop binning, plus burning fees.
+- Pilot (5 stores, 12 weeks): ≈¥10.1m binned at cost, ≈¥17.4m markdowns. Bin 20% less = ¥2.0m, plus ¥0.3m fees (deli's share of the ¥350m disposal fees, Exh. 6); markdowns −15%, counted at half = ¥1.3m; minus 25% lost full-price sales = **¥2.7m net**. All 85 stores for a year ≈ ¥200m (about 23% of operating profit).
+- Pilot KPIs: disposal rate −20% toward 3.2%; markdowns −15% (from 7.9% of deli sales); staff time 30 min or less; full-price sales and 6 p.m. sell-outs no worse than control stores; 5 of 5 stores still using it each week (2023 device: 3 of 12).
+- The cuts, the fee split and the 25% are our assumptions. Peak-price margin is not counted.
 
 **FreshFlow v2** (`docs/proposal/freshflow_deck_v2.html`) is a teammate's richer proposal.
 - It adds 5 guardrails, an 18:30 shelf photo to log surplus, and a net-value simulator.
@@ -139,17 +148,15 @@ Fictional company and data.
 
 - Product name: FreshFlow or Yūgata; team name for the cover.
 - One set of numbers (deck vs FreshFlow v2); take rate %; pre-order target %.
-- Decided: a floating price may go above the normal price at peak demand. The AI tunes the rise within a cap ([+__%], still to set) so price-sensitive shoppers don't leave: cheap basics stay fixed, pre-orders lock the normal price, and the AI lowers the price if units sold or returning loyalty members drop.
-- **Conflicts with `docs/alternatives.md`:**
-  - It recommends dropping above-normal prices; the team decision above allows them.
-  - It recommends making production planning the core product.
-  - It notes that cutting markdowns adds little profit at a 48% deli gross margin (Exh. 7), so most of the value comes from cutting disposal.
-  - Pick one answer for each before the pitch.
-- **Proposal in `docs/problem-analysis.md` (problems and their root causes):**
-  - Most of the loss comes from poor markdowns rather than from binning, but that is a symptom. The root causes: nobody can see stock or sell-through, the real cost of a markdown (lost full-price sales) is invisible, and stickers plus one worker can't act on a better price.
-  - Only two parts of the ¥1,280m markdown are a real loss: lost full-price sales and discounts deeper than needed.
-  - Treat production and markdowns as one problem: "how much to make and how much to mark down are decided by gut feel, without seeing the real costs."
-- Day 2 scope: suggested QR pre-order page + pricing simulator, plus the store tablet if time allows.
+
+- Decided and confirmed by the team: a floating price may go above the normal price at peak demand, as long as the AI judges how high. The AI tunes the rise within a cap ([+__%], still to set) so price-sensitive shoppers don't leave: cheap basics stay fixed, pre-orders lock the normal price, and the AI lowers the price if units sold or returning loyalty members drop.
+- **Settled with `docs/alternatives.md`:**
+  - Above-normal prices stay: the team confirmed it, as long as the AI judges how high (alternatives.md suggested dropping them).
+  - The evening cooking plan is now the core product; prices handle what's left.
+  - Value is led by cutting disposal, and markdown cuts are counted at half (48% deli margin, Exh. 7).
+- Still open: the price cap %, the take rate %, the pre-order target %.
+- Day 2 scope: the chief's cooking-plan screen + a net-value simulator; the QR pre-order page if time allows.
+
 
 ## 6. Folder map
 
