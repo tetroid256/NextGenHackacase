@@ -9,6 +9,16 @@ The simplest explanation of our idea: what we do, what we suggest, a real-day ex
 
 ## 日本語
 
+### 🆕 最新の変更（12月12日 16:15時点）
+
+- ⭐ プロダクト（5枚目）：「チーフが提案を変えた理由を1タップで記録」が一番の売り
+- 🏷️ 夜の値引き：残りの量・売れ方・**当日の天気**で決める。式は `docs/ideas/markdown-logic.md`
+- 💰 ビジネスモデル（3枚目）：支払い意欲の証拠、**¥4万と¥6万の価格テスト**、成長の3つの道、ワークショップの型（置き換える × サブスク）
+- 🔄 戦略（4枚目）：**フライホイール（データ）と最初のひと押し**
+- 📈 財務（6枚目）：店が半分でも大丈夫。**新しい店すべてにCAC20万円かかっても2年目は+1,000万円**
+- ✅ 実行（7枚目）：KPIの測り方と、続ける／やめるの基準
+- 🍱 予約の目標は**5%→2%**（1店1日約26件）。受取棚で探す手間なし
+
 ### 😱 問題
 スーパー「山吹」の惣菜売場は、**勘で作るので作りすぎます。**
 夜に残りを「半額」にして、それでも売れない分は**捨てています。**
@@ -196,6 +206,7 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 | LTV ≥ CAC × 3 | 150万円 ÷ 20万円 ＝ 7.5倍 | WS2 |
 | 損益分岐点 ＝ 固定費 ÷（価格 − 変動費） | 5,500万 ÷（60万 − 10万）＝ 110店 | WS2 |
 | お客が半分でも続くか | 2年目500万円の赤字、3年目に黒字 | WS2 |
+| （追加チェック）CACを全部入れても？ | 新しい175店 × 20万円 ＝ 3,500万円を足しても、2年目は+1,000万円 | WS2の考え方 |
 | 17の型・フライホイール | 置き換える × サブスク、力はデータ | WS2 |
 | 問題文の6つの部品、対処法＝本物の問題の証拠 | スプレッドシートと手貼りシール | WS1 |
 
@@ -248,6 +259,16 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 ---
 
 ## English
+
+### 🆕 Latest changes (12 Dec, 16:15)
+
+- ⭐ Product: "one tap records why the chief changed the suggestion" is our highlight
+- 🏷️ Evening prices: based on what's left, sales pace and **today's weather**. Formula in `docs/ideas/markdown-logic.md`
+- 💰 Business model: willingness to pay, a **¥40k vs ¥60k price test**, 3 growth paths, the workshop type (Replace × Subscription)
+- 🔄 Strategy: **data flywheel and first push**
+- 📈 Finance: survives half the stores, and **FY2028 still makes +¥10m even if every new store costs the full ¥200k to win**
+- ✅ Implementation: how KPIs are measured, and a go/no-go rule
+- 🍱 Pre-order target **5% → 2%** (about 26 a store a day); a pickup shelf means no searching
 
 ### 😱 The problem
 Yamabuki's supermarket delis **guess how much to cook, so they cook too much.**
@@ -436,6 +457,7 @@ There are only 3 kinds of numbers: **📄 the case PDF (official)**, **🎓 the 
 | LTV ≥ CAC × 3 | ¥1.5m ÷ ¥200k = 7.5× | WS2 |
 | Break-even = fixed costs ÷ (price − variable cost) | ¥55m ÷ (¥600k − ¥100k) = 110 stores | WS2 |
 | Still works with half the customers? | −¥5m in year 2, profit in year 3 | WS2 |
+| (Extra check) What if we add full CAC? | 175 new stores × ¥200k = ¥35m; FY2028 still makes +¥10m | WS2 method |
 | 17 types, flywheel | Replace × Subscription; power source: data | WS2 |
 | 6-part problem statement; a workaround proves the problem | Spreadsheets and hand stickers | WS1 |
 
