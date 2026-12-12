@@ -24,6 +24,7 @@ docs/
   ideas/        検討中のアイデア（日英。例：電子棚札）
   review-notes.md ケースPDFとの照合メモ
   alternatives.md 別アプローチの敵対的検討と統合案
+  counter-review.md / .ja.md 問題分析と解決策への敵対的検討（英語・日本語）
 app/             2日目のプロトタイプ（未着手）
 ```
 
