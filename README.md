@@ -17,6 +17,7 @@ docs/
   proposal/      提案デッキ（FreshFlow v1 HTML）
   brainstorm.md  チームのブレスト・まとめ（Docからの転記）
   review-notes.md ケースPDFとの照合メモ
+  alternatives.md 別アプローチの敵対的検討と統合案
 app/             2日目のプロトタイプ（未着手）
 ```
 
