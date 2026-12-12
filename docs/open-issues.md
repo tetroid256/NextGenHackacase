@@ -32,7 +32,7 @@ Tick an item when it is done. 終わったらチェックしてください。
 
 ### 今夜（2日目の準備）
 
-- [ ] **9. 2日目に作るものと担当を決める**：①チーフの製造計画画面 ②正味価値シミュレーター（`counter-review.md` の感度表と2段階の値引きルールを入れる）③余裕があればQR予約ページ。模擬データはケースの数字から作る。
+- [ ] **9. 2日目に作るものと担当を決める**：①チーフの製造計画画面 ②正味価値シミュレーター（`counter-review.md` の感度表と2段階の値引きルールを入れる）③余裕があればQR予約ページ。模擬データはケースの数字から作る。作る数の式は `SIMPLE.md` の「AIはどうやって作る数を決めるの？」を使う。
 
 ---
 
@@ -65,4 +65,4 @@ Tick an item when it is done. 終わったらチェックしてください。
 
 ### Tonight (Day 2 prep)
 
-- [ ] **9. Decide what to build and who builds it**: ① the chief's cooking-plan screen ② the net-value simulator (add the sensitivity table and two-stage markdown rule from `counter-review.md`) ③ the QR pre-order page if time allows. Build simulated data from the case numbers.
+- [ ] **9. Decide what to build and who builds it**: ① the chief's cooking-plan screen ② the net-value simulator (add the sensitivity table and two-stage markdown rule from `counter-review.md`) ③ the QR pre-order page if time allows. Build simulated data from the case numbers. Use the cooking-number formula in `SIMPLE.md` ("How does the AI decide how much to cook?").

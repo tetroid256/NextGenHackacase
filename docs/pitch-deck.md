@@ -11,7 +11,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 | 2 | 課題 | 惣菜は勘で作りすぎ、夜に勘で値引き。値引き＋廃棄は年20億円で営業利益の2.3倍。まず減らすのは原価7.45億円の廃棄 | 25秒 |
 | 3 | 根本原因と市場 | 「半額で売れた＝需要」と誤解して、また作りすぎるループ。関西2,900店・全国22,000店、市場は年130億円 | 15秒 |
 | 4 | ビジネスモデル | 1店月5万円のサブスク。店の価値は年約260万円で約4倍。3年目からマーケット手数料15% | 25秒 |
-| 5 | プロダクト | 夕方に製造計画 → 14時までにQR予約（定価） → 18〜21時に残りの価格（定価〜50%引き、定価より上げない） → 閉店時に記録して学習 | 30秒 |
+| 5 | プロダクト | 夕方に製造計画（直近4週の同じ曜日の平均×天気×イベント＋予約。半額で売れた分は需要に数えない） → 14時までにQR予約（定価） → 18〜21時に残りの価格（定価〜50%引き、定価より上げない） → 閉店時に記録して学習 | 30秒 |
 | 6 | 事業戦略 | 廃棄が出る前に動く。競合（ホシノ、ForecastLab、MottaiNow）との違い。Next Table → 山吹 → 他チェーン → マーケット | 20秒 |
 | 7 | パイロット | 5店・12週間・30分以内。KPI6つ。正味270万円、85店で年約2億円 | 25秒 |
 | 8 | 財務 | 売上＝店舗数×5万円×12か月。1年目は山吹25店（契約上限1,500万円）。約110店で黒字化（2年目）。LTV÷CAC≈7.5倍。シード4,000万円 | 20秒 |
@@ -88,7 +88,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - 3 · Product
 - **Users:** the deli chief and deli worker (tablet), shoppers (QR pre-order page, no app), the store manager and head office (dashboard)
 - Evening · plan
-- The tablet suggests how much of each item to cook tomorrow, from sales, weather, events and pre-orders. The chief decides; one tap records why.
+- Tomorrow’s number per item: the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don’t count as demand. The chief decides.
 - By 2 p.m. · pre-order
 - Shoppers scan a QR code and reserve tomorrow’s bento at the normal price, locked. Tonight’s plan includes them.
 - 6–9 p.m. · price what’s left
@@ -97,7 +97,7 @@ Copied from the live deck so teammates and any Claude can read it without openin
 - One-tap weigh of what’s binned and when items sold out. The dashboard compares with control stores; tomorrow’s plan improves.
 - **Commercial value:** every store plans like its experienced chiefs (3.2% disposal, not 6.3%) and clears the rest in one tap, in 30 minutes a day or less.
 
-> **Speaker notes:** About 30 seconds. Four beats, and the first one matters most: planning. Food not cooked can’t be wasted, and this happens in the calm of the evening with the chief, not with one tired worker at 8 p.m., which is why the 2023 device failed. Pre-orders add demand we know for sure. Prices only handle what’s left, and never above the normal price, which matters while food prices are rising. This is what we build tomorrow.
+> **Speaker notes:** About 30 seconds. Four beats, and the first one matters most: planning. How the number is made: average of the last 4 same weekdays, times weather and events, plus pre-orders. Example: 50 karaage on recent Saturdays, rain forecast (×0.85) gives 42, plus 3 pre-orders gives 45; the chief can change it. Food that only sold at half price counts as overcooking, not demand. Food not cooked can’t be wasted, and this happens in the calm of the evening with the chief, not with one tired worker at 8 p.m., which is why the 2023 device failed. Pre-orders add demand we know for sure. Prices only handle what’s left, and never above the normal price, which matters while food prices are rising. This is what we build tomorrow.
 
 ### Slide 6: Before the waste, not after it
 

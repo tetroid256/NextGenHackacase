@@ -57,6 +57,26 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 **次の朝：店長と本部が見る**
 ダッシュボードに「昨日の廃棄 −2.1kg、値引き −¥4,800」のように表示。FreshFlowを使っていない**対照店**と比べるので、本当に効果があるかがわかります。
 
+### 🧮 AIはどうやって「作る数」を決めるの？
+
+**① 基本：直近4週の同じ曜日の平均。** 土曜日は他の土曜日と似ています。「前の日」だと、静かな金曜日のせいで忙しい土曜日に作る数が少なくなってしまいます。
+
+**② 調整する：**
+- ☔ 天気：雨の予報 → 客が減る → 少なめに
+- 🎉 イベント：近くで運動会 → 多めに（チーフが入力）
+- 📈 最近の傾向：ここ数日いつもより忙しい → 少し多めに
+- 📅 去年の同じ日：お盆や正月は特別（チーフもすでに去年の売上を使っています、ケースp.5）
+- 📱 予約：6個予約あり → 確実に6個足す
+
+**③ 大事なコツ：半額で売れた分は「本当の需要」と数えない。** 15個売れても、そのうち10個が夜の半額なら、定価で必要だったのは5〜10個くらい。全部を需要と数えると、また作りすぎます（スライド3のループ）。だからFreshFlowは、**値引きでやっと売れた分を「作りすぎのサイン」**として扱います。
+
+**式（2日目のプロトタイプでも使う）：**
+> **明日の数 ＝（直近4週の同じ曜日の平均。定価で売れた分を重く数える）× 天気 × イベント ＋ 予約 → チーフが調整**
+
+**例：** 直近4回の土曜日の唐揚げ平均50個、雨の予報（×0.85）→ 約42個。予約3個を足して**45個**。チーフが確認して決定。
+
+**データはある？** あります。パイロットでは品目ごと・日ごとの売上と値引きの12か月分がもらえます（Exh. 9）。ないのは日中のリアルタイム在庫だけ。だから18:30に残りを手で数えます。
+
 ### 😩➡️😊 使う前と後
 
 **ひとことで：チーフの「勘とスプレッドシート」を、AIの提案に置き換えます。でも決めるのはチーフです。** 🧑‍🍳
@@ -89,6 +109,7 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 
 | 質問 | 答え |
 |---|---|
+| AIはどうやって作る数を決めるの？ | 直近4週の同じ曜日の平均に、天気・イベント・予約を足し引き。半額で売れた分は需要と数えない。最後はチーフが決める。 |
 | なぜ値上げしないの？ | 食品価格が上がり、客数も減っているから。通常価格より高くしません。 |
 | 2023年の端末は失敗したのに、なぜうまくいく？ | 夜に1人で使うのではなく、夕方にチーフが計画で使うから。決めるのはチーフです。 |
 | 本当に30分以内？ | パイロットは上位10品目だけ。始める前に2店で時間を測ります。 |
@@ -150,6 +171,26 @@ One tap records what went in the bin. Tomorrow's cooking suggestion gets more ac
 **Next morning: the manager and head office check**
 The dashboard shows, for example, "Yesterday: −2.1 kg waste, −¥4,800 in discounts". It compares with **control stores** that don't use FreshFlow, so we know the effect is real.
 
+### 🧮 How does the AI decide how much to cook?
+
+**① Base: the average of the last 4 same weekdays.** A Saturday looks like other Saturdays. Using "the day before" would let a quiet Friday make us cook too little on a busy Saturday.
+
+**② Adjust it:**
+- ☔ Weather: rain forecast → fewer shoppers → cook less
+- 🎉 Events: a school sports day nearby → cook more (the chief adds it)
+- 📈 Recent trend: the last few days were busier than usual → a little more
+- 📅 Last year, same date: holidays like Obon or New Year are different (chiefs already use last year's sales, case p.5)
+- 📱 Pre-orders: 6 reserved → add 6 for sure
+
+**③ The key trick: don't count half-price sales as real demand.** If 15 sold but 10 of them were half price at night, the store really needed only about 5–10 at full price. Counting all 15 makes it cook too much again (the loop on slide 3). So FreshFlow treats food that **only sold because it was discounted as a sign of overcooking.**
+
+**Formula (also used in the Day 2 prototype):**
+> **Tomorrow = (average of the last 4 same weekdays, counting full-price sales more) × weather × event + pre-orders → the chief adjusts**
+
+**Example:** the last 4 Saturdays averaged 50 karaage; rain is forecast (× 0.85) → about 42. Add 3 pre-orders → **45**. The chief checks and decides.
+
+**Do we have the data?** Yes. The pilot gives 12 months of daily sales and markdowns per item (Exh. 9). The only thing missing is live stock during the day, which is why leftovers are counted by hand at 6:30 p.m.
+
 ### 😩➡️😊 Before and after
 
 **In one line: we replace the chief's gut feel and spreadsheet with AI suggestions. The chief still decides.** 🧑‍🍳
@@ -182,6 +223,7 @@ What we don't know yet, the pilot is designed to measure. That's not a weak answ
 
 | Question | Answer |
 |---|---|
+| How does the AI decide the number? | The average of the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don't count as demand. The chief makes the final call. |
 | Why not raise prices? | Food prices went up and customer numbers are falling. We never charge more than the normal price. |
 | The 2023 device failed. Why will this work? | It's used for planning in the evening by the chief, not by one tired worker at night. The chief decides. |
 | Is it really ≤30 minutes? | The pilot covers the top 10 items only, and we time the work in 2 stores before starting. |
