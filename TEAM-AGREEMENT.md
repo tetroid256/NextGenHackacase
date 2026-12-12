@@ -54,6 +54,7 @@ Every idea must pass **4 tests from the case**:
 - Pilot net value: **¥2.7m** (5 stores, 12 weeks); all 85 stores ≈ **¥200m a year**.
 - Most of it comes from **food we stop throwing away**, not from smaller discounts (deli margin 48%, Exh. 7).
 - Store pays **¥50,000 a month** and gets back ≈ **¥2.6m a year** (about 4×).
+- **Business model type** (from the "17 business models" list): **#17 Subscription** now (¥50,000 per store a month), plus **#12 Marketplace** in year 3 (15% take rate). All 17 compared: `docs/ideas/business-model-types.md`
 
 ### 5. Only 5 things are still open. Decide them, then stop.
 
@@ -128,6 +129,7 @@ Links: [Pitch deck](https://claude.ai/artifact/4GAUgAWvWLCnLfjYuwqUnQ) · [Live 
 - パイロットの正味価値：**270万円**（5店・12週間）。85店なら年約**2億円**。
 - 大部分は**捨てなくてよくなった食品**から来ます。値引きを減らした分ではありません（惣菜の粗利率48%、Exh. 7）。
 - 店は**月5万円**払い、年約**260万円**が戻ります（約4倍）。
+- **ビジネスモデルの型**（「17のビジネスモデル」より）：今は**17 サブスクリプション**（1店月5万円）、3年目に**12 マーケットプレイス**（手数料15%）を追加。17の比較：`docs/ideas/business-model-types.md`
 
 ### 5. 決まっていないのは5つだけ。決めたら終わり。
 
