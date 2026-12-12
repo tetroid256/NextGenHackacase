@@ -17,7 +17,7 @@ The simplest explanation of our idea: what we do, what we suggest, a real-day ex
 - 🔄 戦略（6枚目）：**フライホイール（データ）と最初のひと押し**
 - 📈 財務（8枚目）：店が半分でも大丈夫。**新しい店すべてにCAC20万円かかっても2年目は+1,000万円**
 - ✅ 実行（9枚目）：KPIの測り方と、続ける／やめるの基準
-- 🍱 予約の目標は**5%→2%**（1店1日約26件）。受取棚で探す手間なし
+- 🍱 予約の目標は**5%→2%**（1店1日約26件）。予約分も普通の棚に並べるので、受け渡しの作業なし
 
 ### 😱 問題
 スーパー「山吹」の惣菜売場は、**勘で作るので作りすぎます。**
@@ -49,7 +49,7 @@ The simplest explanation of our idea: what we do, what we suggest, a real-day ex
 チーフは「明日は近くの小学校で運動会がある」と知っているので、**45**に変えて「イベント」をタップ。AIはこの理由を覚えて、次から使います。**最後に決めるのはチーフです。**
 
 **当日 〜14:00：お客さんが予約する**
-レジのレシートや棚にQRコード。お客さんはスマホで読み取り、明日の弁当を**通常価格で**予約します（アプリのインストールは不要）。予約は今夜の計画に自動で入ります。
+レジのレシートや棚にQRコード。お客さんはスマホで読み取り、明日の弁当を**通常価格で**予約します（アプリのインストールは不要）。予約は今夜の計画に自動で入ります。予約分も**普通の棚に普通に並べます**（専用の受取棚や受け渡しはありません）。予約は「作る数を決めるデータ」です。
 
 **当日 18:30：残りを数える（約5分）**
 担当者が、よく売れる上位10品目の残りをタブレットに入力します。
@@ -78,14 +78,17 @@ The simplest explanation of our idea: what we do, what we suggest, a real-day ex
 - 🎉 イベント：近くで運動会 → 多めに（チーフが入力）
 - 📈 最近の傾向：ここ数日いつもより忙しい → 少し多めに
 - 📅 去年の同じ日：お盆や正月は特別（チーフもすでに去年の売上を使っています、ケースp.5）
-- 📱 予約：6個予約あり → 確実に6個足す
+- 📱 予約：6個予約あり → **少なくとも6個は作る**。ただし予約した客の多くはもともと棚で買っていた客なので、全部は足さない（二重に数えない）
 
 **③ 大事なコツ：半額で売れた分は「本当の需要」と数えない。** 15個売れても、そのうち10個が夜の半額なら、定価で必要だったのは5〜10個くらい。全部を需要と数えると、また作りすぎます（スライド3のループ）。だからFreshFlowは、**値引きでやっと売れた分を「作りすぎのサイン」**として扱います。
 
 **式（2日目のプロトタイプでも使う）：**
-> **明日の数 ＝（直近4週の同じ曜日の平均。定価で売れた分を重く数える）× 天気 × イベント ＋ 予約 → チーフが調整**
+> **いつもの見込み ＝（直近4週の同じ曜日の平均。定価で売れた分を重く数える）× 天気 × イベント**
+> **明日の数 ＝ max（予約数、いつもの見込み ＋ 予約数 × 新しい客の割合）→ チーフが調整**
 
-**例：** 直近4回の土曜日の唐揚げ平均50個、雨の予報（×0.85）→ 約42個。予約3個を足して**45個**。チーフが確認して決定。
+新しい客の割合は、予約した客のうち、ふだんは買っていなかった客の割合です。最初は**3割と仮定**し、パイロットで測って直します。
+
+**例：** 直近4回の土曜日の唐揚げ平均50個、雨の予報（×0.85）→ 約42.5個。予約3個のうち新しい客の分（3割）約1個を足して**43個**。予約3個より多いので、予約分は足ります。チーフが確認して決定。
 
 **データはある？** あります。パイロットでは品目ごと・日ごとの売上と値引きの12か月分がもらえます（Exh. 9）。ないのは日中のリアルタイム在庫だけ。だから18:30に残りを手で数えます。
 
@@ -245,7 +248,7 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 |---|---|
 | AIはどうやって作る数を決めるの？ | 直近4週の同じ曜日の平均に、天気・イベント・予約を足し引き。半額で売れた分は需要と数えない。最後はチーフが決める。 |
 | 他に良くなることは？ | 作る数が前の日の夕方に決まるので、材料（鶏肉・米・野菜）の発注も合わせられます。材料の無駄も減るおまけ。ケースに数字がないので、金額には入れていません。 |
-| 予約が100件あったら、探すのに時間がかかる？ | 探しません。予約分は朝に作ってラベル（番号と受取時間）を貼り、番号順の受取棚に並べます。客はスマホの番号を見て棚から取り、レジでQRを読むだけ。目標2%なら1店1日約26件で、受取時間も分かれます。 |
+| 予約が増えたら、店の作業も増えるのでは？ | 増えません。予約分も普通に作って普通の棚に並べるので、受取棚も受け渡しも、無断キャンセルの対応もありません。予約は「作る数を決めるデータ」です。売り切れていたら同じ値段の別の品を案内し、足りなかった数を記録して式を直します。オードブルや寿司桶などの大口の予約だけ、今までどおり前払いで取り置きます。 |
 | 大手（バローやソフトバンクなど）と何が違う？ | 彼らはAIの理由を見せる。私たちはチーフの理由を1タップで集め、他の店に広げる。 |
 | なぜ値上げしないの？ | 食品価格が上がり、客数も減っているから。通常価格より高くしません。 |
 | 2023年の端末は失敗したのに、なぜうまくいく？ | 夜に1人で使うのではなく、夕方にチーフが計画で使うから。決めるのはチーフです。 |
@@ -268,7 +271,7 @@ AIは必ず「元の値段」から計算します。そのための表が**商�
 - 🔄 Strategy (slide 6): **data flywheel and first push**
 - 📈 Finance (slide 8): survives half the stores, and **FY2028 still makes +¥10m even if every new store costs the full ¥200k to win**
 - ✅ Implementation (slide 9): how KPIs are measured, and a go/no-go rule
-- 🍱 Pre-order target **5% → 2%** (about 26 a store a day); a pickup shelf means no searching
+- 🍱 Pre-order target **5% → 2%** (about 26 a store a day); pre-ordered packs go on the normal shelf, so no handover work
 
 ### 😱 The problem
 Yamabuki's supermarket delis **guess how much to cook, so they cook too much.**
@@ -300,7 +303,7 @@ The deli chief opens the tablet in the kitchen. It shows:
 The chief knows the local school has a sports day tomorrow, so they change it to **45** and tap "event". The AI remembers that reason for next time. **The chief always makes the final call.**
 
 **The day itself, by 2:00 p.m.: shoppers pre-order**
-A QR code is printed on receipts and shelves. Shoppers scan it with their phone and reserve tomorrow's bento **at the normal price** (no app to install). Pre-orders go straight into tonight's plan.
+A QR code is printed on receipts and shelves. Shoppers scan it with their phone and reserve tomorrow's bento **at the normal price** (no app to install). Pre-orders go straight into tonight's plan. Pre-ordered packs go **on the normal shelf like any other** (no pickup shelf, no handover). A pre-order is data that sets how much to cook.
 
 **6:30 p.m.: count what's left (about 5 minutes)**
 A worker types in how many of the top 10 items are left.
@@ -329,14 +332,17 @@ The dashboard shows, for example, "Yesterday: −2.1 kg waste, −¥4,800 in dis
 - 🎉 Events: a school sports day nearby → cook more (the chief adds it)
 - 📈 Recent trend: the last few days were busier than usual → a little more
 - 📅 Last year, same date: holidays like Obon or New Year are different (chiefs already use last year's sales, case p.5)
-- 📱 Pre-orders: 6 reserved → add 6 for sure
+- 📱 Pre-orders: 6 reserved → **cook at least 6**. But most people who pre-order used to buy from the shelf anyway, so don't add them all (no double counting)
 
 **③ The key trick: don't count half-price sales as real demand.** If 15 sold but 10 of them were half price at night, the store really needed only about 5–10 at full price. Counting all 15 makes it cook too much again (the loop on slide 3). So FreshFlow treats food that **only sold because it was discounted as a sign of overcooking.**
 
 **Formula (also used in the Day 2 prototype):**
-> **Tomorrow = (average of the last 4 same weekdays, counting full-price sales more) × weather × event + pre-orders → the chief adjusts**
+> **Usual estimate = (average of the last 4 same weekdays, counting full-price sales more) × weather × event**
+> **Tomorrow = max(pre-orders, usual estimate + pre-orders × share of new shoppers) → the chief adjusts**
 
-**Example:** the last 4 Saturdays averaged 50 karaage; rain is forecast (× 0.85) → about 42. Add 3 pre-orders → **45**. The chief checks and decides.
+The share of new shoppers is the share of people who pre-ordered but wouldn't normally have bought. We **assume 30%** at first and measure it in the pilot.
+
+**Example:** the last 4 Saturdays averaged 50 karaage; rain is forecast (× 0.85) → about 42.5. Of 3 pre-orders, the new-shopper share (30%) adds about 1 → **43**. That is more than the 3 pre-orders, so they are covered. The chief checks and decides.
 
 **Do we have the data?** Yes. The pilot gives 12 months of daily sales and markdowns per item (Exh. 9). The only thing missing is live stock during the day, which is why leftovers are counted by hand at 6:30 p.m.
 
@@ -496,7 +502,7 @@ What we don't know yet, the pilot is designed to measure. That's not a weak answ
 |---|---|
 | How does the AI decide the number? | The average of the last 4 same weekdays, adjusted for weather, events and pre-orders. Half-price sales don't count as demand. The chief makes the final call. |
 | What else does it improve? | The cooking plan is set the evening before, so ingredient orders (chicken, rice, vegetables) can follow it. Less ingredient waste is a bonus. The case has no numbers for it, so we don't count it in the money. |
-| With 100 pre-orders, won't finding them take forever? | Nobody searches. Pre-ordered packs are made in the morning, labelled with a number and pickup time, and lined up on a pickup shelf in number order. Shoppers check the number on their phone, take their pack, and scan the QR at the till. At our 2% target it's about 26 a store a day, spread over pickup times. |
+| Won't more pre-orders mean more work for the store? | No. Pre-ordered packs are cooked and shelved like any other, so there is no pickup shelf, no handover and no no-shows to handle. A pre-order is data that sets how much to cook. If an item has sold out, staff suggest another item at the same price, and the shortfall is logged to fix the formula. Only large orders (party platters, sushi tubs) are held for pickup and paid in advance, as stores already do. |
 | How are you different from big players (e.g. Valor, SoftBank)? | They show the AI's reasons. We collect the chief's reasons with one tap and spread them to other stores. |
 | Why not raise prices? | Food prices went up and customer numbers are falling. We never charge more than the normal price. |
 | The 2023 device failed. Why will this work? | It's used for planning in the evening by the chief, not by one tired worker at night. The chief decides. |
