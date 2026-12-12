@@ -1,7 +1,7 @@
-# FreshFlow in 2 minutes / 2分でわかるFreshFlow
+# 🍱 FreshFlow in 2 minutes / 2分でわかるFreshFlow
 
-The simplest explanation of our idea, with a real-day example. If you read only one file, read this.
-いちばん簡単な説明です。1つだけ読むなら、これを読んでください。
+The simplest explanation of our idea, with a real-day example. If you read only one file, read this. You've got this! 💪
+いちばん簡単な説明です。1つだけ読むなら、これを読んでください。がんばろう！💪
 
 [English below](#english)
 
@@ -9,23 +9,23 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 
 ## 日本語
 
-### 問題
+### 😱 問題
 スーパー「山吹」の惣菜売場は、**勘で作るので作りすぎます。**
 夜に残りを「半額」にして、それでも売れない分は**捨てています。**
 値引きと廃棄で**年20億円**の損。会社の利益の2倍以上です。
 
-### 私たちの答え
+### 💡 私たちの答え
 **FreshFlowは、惣菜を「明日いくつ作るか」を教えます。**
 それでも残った分には、値引きを提案します。**通常価格より高くはしません。**
 
-### なぜうまくいくのか
+### ✅ なぜうまくいくのか
 **作らなければ、捨てることもありません。** お金はそこにあります。
 
-### まず何をするか（パイロット）
+### 🧪 まず何をするか（パイロット）
 - 山吹の**5店**で**12週間**、作業は**1日30分以内**
 - タブレット1台：作る数の提案と、残った分の値引き
 
-### 実際の使われ方：豊中店のある1日（例）
+### 🏪 実際の使われ方：豊中店のある1日（例）
 
 数字はイメージのための例です。
 
@@ -55,31 +55,35 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 **次の朝：店長と本部が見る**
 ダッシュボードに「昨日の廃棄 −2.1kg、値引き −¥4,800」のように表示。FreshFlowを使っていない**対照店**と比べるので、本当に効果があるかがわかります。
 
-### 使う前と後
+### 😩➡️😊 使う前と後
 
-| | 今まで | FreshFlowを使うと |
+**ひとことで：チーフの「勘とスプレッドシート」を、AIの提案に置き換えます。でも決めるのはチーフです。** 🧑‍🍳
+
+| | 😩 今まで | 😊 FreshFlowを使うと |
 |---|---|---|
-| 作る数 | チーフの勘とスプレッドシート | 売上・天気・イベント・予約からAIが提案、チーフが決める |
-| 夜の値引き | 1人が勘で「半額」シール、50〜70分 | AIが品目ごとに提案、ボタン1つ |
-| 作業時間 | 値引きだけで50〜70分 | 全部で30分以内 |
-| 捨てる量 | わからない（月ごと・部門ごとだけ） | 品目ごとに毎日わかる |
-| お客さん | 半額を待って8時に来る | 6時に通常価格で予約できる |
+| 📋 作る数 | チーフの勘とスプレッドシート | 売上・天気・イベント・予約からAIが提案 → チーフが決める |
+| 🏷️ 夜の値引き | 1人が勘で「半額」シール | AIが品目ごとに提案、ボタン1つで印刷 |
+| ⏱️ 作業時間 | 値引きだけで50〜70分 | 全部で30分以内 |
+| 🗑️ 捨てる量 | わからない（月ごと・部門ごとだけ） | 品目ごとに毎日わかる |
+| 🛒 お客さん | 半額を待って夜8時に来る | 夕方6時に通常価格で予約できる |
+| 💴 お店のお金 | 値引き＋廃棄で毎年20億円の損 | 1店あたり年約260万円の得 |
+| 🌍 地球 | 食べられる食品を焼却 | 作りすぎが減り、捨てる量も減る |
 
-### お金
+### 💰 お金
 - 店は**月5万円**払います
 - 店は年に約**260万円**得をします（払う額の約4倍）
 
-### 覚える数字は3つだけ
+### 🔢 覚える数字は3つだけ
 1. **20億円**：惣菜の値引き＋廃棄の損（毎年）
 2. **3.2%対6.3%**：経験のあるチーフは、他の人の半分しか捨てない。私たちはその技を全店に広げる
 3. **月5万円**：店が払う額。得するのはその約4倍
 
-### 審査員に難しいことを聞かれたら
+### 🙋 審査員に難しいことを聞かれたら
 > **「良い質問です。それはパイロットで、対照店と比べて測ります。」**
 
 わからないことは、パイロットで測るために実験します。これは弱い答えではなく、正しい答えです。
 
-### よくある質問と短い答え
+### 💬 よくある質問と短い答え
 
 | 質問 | 答え |
 |---|---|
@@ -89,30 +93,30 @@ The simplest explanation of our idea, with a real-day example. If you read only 
 | 他の会社と何が違う？ | 他社は捨てる前の「残り」を売るだけ。私たちは「作る前」に動きます。 |
 | 山吹以外にも売れる？ | 関西にスーパー約2,900店、全国に約22,000店。2年目から他のチェーンへ。 |
 
-### もっと詳しく
+### 📚 もっと詳しく
 1枚の計画 → `TEAM-AGREEMENT.md` ・ 決めたことの記録 → `docs/progress.md` ・ スライド全文 → `docs/pitch-deck.md`
 
 ---
 
 ## English
 
-### The problem
+### 😱 The problem
 Yamabuki's supermarket delis **guess how much to cook, so they cook too much.**
 At night, leftovers get "50% off" stickers, and what still doesn't sell is **thrown away.**
 Discounts plus waste cost **¥2bn a year**. That's more than twice the company's profit.
 
-### Our answer
+### 💡 Our answer
 **FreshFlow tells the deli how much to cook tomorrow.**
 For anything still left over, it suggests a discount. **It never charges more than the normal price.**
 
-### Why it works
+### ✅ Why it works
 **Food that isn't cooked can't be thrown away.** That's where the money is.
 
-### What we do first (the pilot)
+### 🧪 What we do first (the pilot)
 - **5** Yamabuki stores, **12 weeks**, **30 minutes a day** or less
 - One tablet: it suggests how much to cook, and discounts for leftovers
 
-### How it's really used: one day at the Toyonaka store (example)
+### 🏪 How it's really used: one day at the Toyonaka store (example)
 
 The numbers are examples to make it concrete.
 
@@ -142,31 +146,35 @@ One tap records what went in the bin. Tomorrow's cooking suggestion gets more ac
 **Next morning: the manager and head office check**
 The dashboard shows, for example, "Yesterday: −2.1 kg waste, −¥4,800 in discounts". It compares with **control stores** that don't use FreshFlow, so we know the effect is real.
 
-### Before and after
+### 😩➡️😊 Before and after
 
-| | Today | With FreshFlow |
+**In one line: we replace the chief's gut feel and spreadsheet with AI suggestions. The chief still decides.** 🧑‍🍳
+
+| | 😩 Today | 😊 With FreshFlow |
 |---|---|---|
-| How much to cook | The chief's gut feel and a spreadsheet | AI suggests from sales, weather, events and pre-orders; the chief decides |
-| Evening discounts | One worker, "50% off" stickers by instinct, 50–70 min | AI suggests per item, one button |
-| Staff time | 50–70 min on discounts alone | 30 min or less for everything |
-| Waste | Unknown (only monthly, by department) | Known daily, item by item |
-| Shoppers | Come at 8 p.m. for half price | Can pre-order at 6 at the normal price |
+| 📋 How much to cook | The chief's gut feel and a spreadsheet | AI suggests from sales, weather, events and pre-orders → the chief decides |
+| 🏷️ Evening discounts | One worker, "50% off" stickers by instinct | AI suggests per item, one button prints them |
+| ⏱️ Staff time | 50–70 min on discounts alone | 30 min or less for everything |
+| 🗑️ Waste | Unknown (only monthly, by department) | Known daily, item by item |
+| 🛒 Shoppers | Wait until 8 p.m. for half price | Pre-order at 6 p.m. at the normal price |
+| 💴 Store's money | ¥2bn lost a year on discounts + waste | About ¥2.6m saved per store a year |
+| 🌍 Planet | Edible food gets burned | Less overcooking, less waste |
 
-### The money
+### 💰 The money
 - Each store pays **¥50,000 a month**
 - Each store saves about **¥2.6m a year** (about 4× what it pays)
 
-### Remember just 3 numbers
+### 🔢 Remember just 3 numbers
 1. **¥2bn**: what deli discounts plus waste cost every year
 2. **3.2% vs 6.3%**: experienced chiefs throw away half as much as others. We spread their know-how to every store
 3. **¥50,000 a month**: what a store pays. It saves about 4× that
 
-### If a judge asks something hard
+### 🙋 If a judge asks something hard
 > **"Good question. Our pilot measures exactly that, using control stores."**
 
 What we don't know yet, the pilot is designed to measure. That's not a weak answer; it's the right one.
 
-### Common questions, short answers
+### 💬 Common questions, short answers
 
 | Question | Answer |
 |---|---|
@@ -176,5 +184,5 @@ What we don't know yet, the pilot is designed to measure. That's not a weak answ
 | How are you different from others? | Others sell leftovers after the fact. We act before cooking. |
 | Can you sell beyond Yamabuki? | About 2,900 supermarkets in Kansai and 22,000 in Japan. Other chains from year 2. |
 
-### More detail
+### 📚 More detail
 One-page plan → `TEAM-AGREEMENT.md` · Decision log → `docs/progress.md` · Full slide text → `docs/pitch-deck.md`
