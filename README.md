@@ -27,7 +27,7 @@ docs/
   pitch-deck.md  ピッチデッキの全文（日本語の要約つき）
   progress.md    進捗ログ：いつ何をなぜ決めたか（日英）
   open-issues.md 残っている課題のチェックリスト（日英）
-  ideas/        検討中のアイデア（日英。例：電子棚札、値引き率を決める式）
+  ideas/        検討中のアイデア（日英。例：電子棚札、値引き率を決める式、ピッチで話す導入後の姿）
   review-notes.md ケースPDFとの照合メモ
   alternatives.md 別アプローチの敵対的検討と統合案
   problem-analysis.md / .ja.md 問題の洗い出しと本質（英語・日本語）
