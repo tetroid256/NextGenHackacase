@@ -39,7 +39,7 @@ If a judge asks "where does that come from?", point at the calculation on the sl
 "Why does it keep happening? It's a loop. They cook too much, food is left over, it goes in the bin, and selling out at half price looks like demand. So the next day, they cook too much again."
 
 **Page 4 · Our solution (25 s)**
-"Our fix is FreshFlow. Each evening, a tablet suggests how much of each item to cook tomorrow, using the last four same weekdays, the weather and pre-orders. The chief decides, and if they change the number, one tap records why. That's how experienced chiefs' know-how spreads to every store: they bin 3.2 percent, others up to 6.3. Leftovers get a suggested discount, never above the normal price."
+"Our fix is FreshFlow. Each evening, a tablet suggests how much of each item to cook tomorrow, using the last four same weekdays, the weather and pre-orders. The chief decides, and if they change the number, one tap records why. That's how experienced chiefs' know-how spreads to every store: they bin 3.2 percent, others up to 6.3. In the evening, the tablet suggests a discount for leftovers, somewhere between full price and half price."
 
 **Page 5 · Proof in the 5 stores (25 s)**
 "Now the proof in the five stores. Over twelve weeks, we expect about 2.7 million yen more profit, after subtracting lost full-price sales. We measure it against control stores, with KPIs set against today's numbers: 20 percent less waste, and FreshFlow adding 30 staff minutes a day or less. Across all 85 stores, that's about 200 million yen a year, 23 percent of operating profit."
@@ -74,7 +74,7 @@ If a judge asks "where does that come from?", point at the calculation on the sl
 「なぜ続くのか。ループになっているからです。作りすぎて、残って、捨てて、半額で売り切れると需要があったように見える。だから次の日も、また作りすぎます。」
 
 **4枚目・解決策（25秒）**
-「解決策はFreshFlowです。毎日夕方、タブレットが明日作る数を品目ごとに提案します。直近4週の同じ曜日、天気、予約を使います。決めるのはチーフで、数を変えたら1タップで理由を記録します。こうして経験のあるチーフの技を全店に広げます。経験のあるチーフの廃棄は3.2%、他は最大6.3%です。残った分には値引きを提案しますが、通常価格より高くはしません。」
+「解決策はFreshFlowです。毎日夕方、タブレットが明日作る数を品目ごとに提案します。直近4週の同じ曜日、天気、予約を使います。決めるのはチーフで、数を変えたら1タップで理由を記録します。こうして経験のあるチーフの技を全店に広げます。経験のあるチーフの廃棄は3.2%、他は最大6.3%です。夜は、残った分の値引きをタブレットが提案します。定価と半額の間です。」
 
 **5枚目・5店での証拠（25秒）**
 「5店での証拠です。12週間で、定価で売れなくなる分を引いても、約270万円の利益を見込みます。対照店と比べて、今の数字を基準にしたKPIで測ります。廃棄20%減、FreshFlowで増える作業は1日30分以内。85店すべてなら年約2億円、営業利益の23%です。」
