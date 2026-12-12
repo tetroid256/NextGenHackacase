@@ -24,7 +24,7 @@ At 6:30, the worker counts eight left, and it has started raining. The tablet su
 For example, instead of an hour of guessing and a full bin, the worker follows one suggestion, and far less is thrown away."
 
 **5 · Why not head office? (15 s)**
-"Head office could make a forecast, but waste is decided in each store, every evening. We put the forecast in the chief's hands, learn local knowledge with one tap, and the chief stays in charge. That's why stores dropped the 2023 device, and why they'll keep ours."
+"Head office could make a forecast, but waste is decided in each store, every evening. We put the forecast in the chief's hands, learn local knowledge with one tap, and the chief stays in charge. The 2023 device ignored weather and events, so stores dropped it. Ours uses both."
 
 **6 · Proof and business (20 s)**
 "In five stores over twelve weeks, we expect about 2.7 million yen more profit, measured against control stores. Stores pay us 50,000 yen a month and get about four times that back. And after Yamabuki, 22,000 supermarkets in Japan have the same problem."
@@ -53,7 +53,7 @@ For example, instead of an hour of guessing and a full bin, the worker follows o
 例えば、1時間の勘とゴミ箱いっぱいの代わりに、担当者は提案に従うだけ。捨てる量はずっと減ります。」
 
 **5・本社ではだめ？（15秒）**
-「本社でも予測はできます。でも、捨てる量は各店で、毎晩決まります。私たちは予測をチーフの手元に届け、地元の知識を1タップで学び、決めるのはチーフのまま。だから2023年の端末はやめられ、私たちのは使い続けられます。」
+「本社でも予測はできます。でも、捨てる量は各店で、毎晩決まります。私たちは予測をチーフの手元に届け、地元の知識を1タップで学び、決めるのはチーフのまま。2023年の端末は天気とイベントを無視したので、やめられました。私たちは両方を使います。」
 
 **6・証拠とビジネス（20秒）**
 「5店で12週間、対照店と比べて約270万円の利益を見込みます。店は月5万円払い、約4倍が戻ります。そして山吹の次は、全国2万2千のスーパーが同じ問題を持っています。」
