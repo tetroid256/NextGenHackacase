@@ -20,7 +20,7 @@ About 2:30. Story first, few numbers; calculations live in the appendix slides. 
 "Let me show you the same store, the same night, with FreshFlow.
 In the evening, the tablet suggests tomorrow's cooking: rain is forecast, so fewer karaage. Half-price sales don't count as demand.
 The chief knows about a school sports day and changes one number. One tap records why, so other stores can learn from it.
-At 6:30, the worker counts ten left, and the rain is heavier than forecast. The tablet suggests 20 percent off, not half price.
+At 6:30, the worker counts ten left, and the rain is heavier than forecast. The worker's phone suggests 20 percent off, not half price.
 For example, instead of an hour of guessing and a full bin, the worker follows one suggestion, and far less is thrown away."
 
 **5 · Why not head office? (15 s)**
@@ -49,7 +49,7 @@ For example, instead of an hour of guessing and a full bin, the worker follows o
 「同じ店、同じ夜を、FreshFlowで見てみましょう。
 夕方、タブレットが明日作る数を提案します。明日は雨の予報なので、唐揚げは少なめ。半額で売れた分は需要に数えません。
 チーフは近くの運動会を知っているので、1つの数を変えます。理由は1タップで記録され、他の店も学べます。
-6時半、担当者が数えると10個残り、雨は予報より強くなっています。タブレットは半額ではなく20%引きを提案します。
+6時半、担当者が数えると10個残り、雨は予報より強くなっています。担当者のスマホが、半額ではなく20%引きを提案します。
 例えば、1時間の勘とゴミ箱いっぱいの代わりに、担当者は提案に従うだけ。捨てる量はずっと減ります。」
 
 **5・本社ではだめ？（15秒）**
