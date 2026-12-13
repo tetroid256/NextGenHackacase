@@ -1,0 +1,91 @@
+/* FreshFlow demo (tetroid) — every on-screen string, Japanese and English. */
+(function (FF) {
+  var D = {
+    ja: {
+      mock: '模擬データ', store: '豊中店', langBtn: 'EN', qBtn: '1日目の質問', reset: '最初に戻す',
+      navPlan: 'A 明日の計画', navCount: 'B 18:30の値引き', navNight: '同じ夜を2回', navValue: '5店・85店の価値', navRules: 'ルール帳',
+      hint: '→ / ← で台本を進める・戻す　R で最初から',
+      whoPlan: 'チーフ ／ 前日 16:30 ／ 厨房のタブレット', whoCount: '夜の担当 ／ 当日 18:30 ／ 売場でスマホ',
+      planTitle: '明日の製造計画', tomorrowForecast: '明日の予報', suggest: '提案', decideBtn: 'この数で決定', decided: '決定しました',
+      receipt: '計算のレシート', avg4: '直近4週の同じ曜日（定価で売れた数）', avgIs: '平均',
+      excluded: '半額で売れた {n}個 は需要に数えない', weatherStep: '{w}の予報', eventStep: '行事', none: 'なし',
+      preorder: '予約', resultStep: '提案（四捨五入）', notYesterday: '「前日の売上」ではなく、4週分の同じ曜日を使います',
+      yesterday: '昨日の答え合わせ：提案 {s} ・ チーフ {c} ・ 実際 {a}',
+      whyChange: 'なぜ変えましたか？（1タップ）', required: '15%以上の変更なので、理由を選んでください',
+      noBlame: '理由は提案を良くするためだけに使います。評価には使いません。',
+      shared: '近くの4店に共有しました：明日、同じ地域の店の提案に「{r}」の印が出ます',
+      r_localEvent: '地域の行事', r_nearbySale: '近くの特売', r_shortStaffed: '人手不足', r_ingredients: '食材の都合', r_other: 'その他',
+      planCard: 'チーフの計画（前日）', countTitle: '残りを数えて、値引きを決める', todayForecast: '今日の予報', todayActual: '今日の実際',
+      sunny: '晴れ', cloudy: 'くもり', rain: '雨', heavyRain: '大雨',
+      left: '残り', noDiscount: '値引きなし', off: '{p}%引き',
+      whyMd: '閉店までに定価で売れる見込み {d}個 ／ 残り {r}個', wNote: '雨の分は前の日に少なく作っています。予報どおりなら深く引きません',
+      options: '候補ごとの手取り（計算）', notNow: '今は不可', sticker: 'シール', until: '{t}まで',
+      taskTime: 'この作業：約2分', closeBtn: '閉店：捨てた数を記録', closed: '記録しました（捨てた数・売り切れの時刻）',
+      nightTitle: '同じ夜を2回：今のやり方 と FreshFlow', today: '今のやり方', freshflow: 'FreshFlow',
+      todaySub: '前年＋勘で作り、20:30に半額', freshSub: '提案で作り、18:30に必要な分だけ値引き',
+      cooked: '作った数', shelf18: '18時の棚', stocked: '商品あり', empty: '空', step1830: '18:30', step2030: '20:30', stepClose: '閉店',
+      leftAt: '残り {n}', action0: 'そのまま', actionHalf: '半額シール {n}枚', actionPct: '{p}%引き {n}枚',
+      wasted: '廃棄', staff: '店の夜の作業', grossNote: 'この品目の手取り（粗利）',
+      sceneLabel: '豊中店・唐揚げ・明日は雨の予報 → 当日は{a}', another: '別の夜', backScene: 'デモの夜に戻す',
+      pastLabel: '過去の夜（{d}日目）・{i}・予報{f} → 実際{a}{e}', withEvent: '・行事あり',
+      valueTitle: 'お金にすると（デッキの式・目標）', pilot: '5店・12週', chain: '85店・1年', opShare: '営業利益の {p}%',
+      wasteCut: '廃棄の削減', mdCut: '値引きの削減', cann: '共食い（定価売上の減少）', breakdown: '内訳：廃棄 {w} ＋ 処分費 {f} ＋ 値引き {m}（半分だけ計上）→ 共食いを引く',
+      target: 'これは目標です。パイロットで対照店と比べて測ります。',
+      rulesTitle: 'ルール帳：学んだルールと、チーフの知恵', learnedTitle: '学んだルール（過去のデータから推定 → 店では式で動く）',
+      ruleCol: 'ルール', estCol: '模擬の12か月で推定', daysCol: '使った日数（店×日）', usedCol: '使っている値',
+      k_rain: '雨の日の売れ方', k_heavyRain: '大雨の日の売れ方', k_event: '地域の行事の日',
+      learnedNote: '本物では、10年分のデータで一度だけ学習し、結果をこの表の式にします。模擬データはこの値から作っているので、推定が近いのは当然です。',
+      scoreTitle: 'チーフ対提案の成績（過去12週・5店）', reasonCol: '理由', nCol: '回数（店×品目）', closerCol: 'チーフの方が近かった', liftCol: '実際の差', nextCol: '次の提案',
+      becomes: '{x} を提案に足す', watch: '様子を見る',
+      sharedTitle: '今日共有された理由', sharedNone: 'まだありません（画面Aで理由をタップ）',
+      q1: '1日目Q1：天気は今日？明日？', q2: '1日目Q2：10年分のデータとの違い', q3: '1日目Q3：チーフの作りすぎ'
+    },
+    en: {
+      mock: 'Mock data', store: 'Toyonaka store', langBtn: '日本語', qBtn: 'Day 1 questions', reset: 'Reset',
+      navPlan: 'A Tomorrow\'s plan', navCount: 'B 18:30 pricing', navNight: 'Same night twice', navValue: 'Value: 5 → 85 stores', navRules: 'Rule book',
+      hint: '→ / ← step through the script · R to restart',
+      whoPlan: 'Chief · day before, 16:30 · kitchen tablet', whoCount: 'Evening worker · 18:30 · phone on the shop floor',
+      planTitle: 'Tomorrow\'s cooking plan', tomorrowForecast: 'Tomorrow\'s forecast', suggest: 'Suggested', decideBtn: 'Decide as shown', decided: 'Decided',
+      receipt: 'Calculation receipt', avg4: 'Last 4 same weekdays (full-price sales)', avgIs: 'average',
+      excluded: '{n} sold at half price are not counted as demand', weatherStep: '{w} forecast', eventStep: 'Local event', none: 'none',
+      preorder: 'Pre-orders', resultStep: 'Suggestion (rounded)', notYesterday: 'Not yesterday\'s sales: four of the same weekday',
+      yesterday: 'Yesterday\'s score: suggested {s} · chief {c} · actual {a}',
+      whyChange: 'Why the change? (one tap)', required: 'A 15%+ change needs a reason',
+      noBlame: 'Reasons only improve suggestions. They are never used to rate staff.',
+      shared: 'Shared with 4 nearby stores: tomorrow their suggestions show "{r}"',
+      r_localEvent: 'Local event', r_nearbySale: 'Nearby sale', r_shortStaffed: 'Short-staffed', r_ingredients: 'Ingredients', r_other: 'Other',
+      planCard: 'Chief\'s plan (day before)', countTitle: 'Count what\'s left, set the discount', todayForecast: 'Today\'s forecast', todayActual: 'Today\'s actual',
+      sunny: 'Sunny', cloudy: 'Cloudy', rain: 'Rain', heavyRain: 'Heavy rain',
+      left: 'Left', noDiscount: 'No discount', off: '{p}% off',
+      whyMd: 'Expected full-price sales by closing: {d} · left: {r}', wNote: 'Rain was already cooked for the day before. As forecast, no deeper discount',
+      options: 'Money by closing per option (calculated)', notNow: 'not yet', sticker: 'Sticker', until: 'until {t}',
+      taskTime: 'This task: about 2 min', closeBtn: 'Closing: log what was binned', closed: 'Logged (binned packs, sell-out time)',
+      nightTitle: 'Same night twice: today\'s way vs FreshFlow', today: 'Today\'s way', freshflow: 'FreshFlow',
+      todaySub: 'Last year + gut feel, half price at 20:30', freshSub: 'Cook to the suggestion, discount only what\'s needed at 18:30',
+      cooked: 'Cooked', shelf18: 'Shelf at 18:00', stocked: 'stocked', empty: 'empty', step1830: '18:30', step2030: '20:30', stepClose: 'Closing',
+      leftAt: '{n} left', action0: 'no action', actionHalf: '{n} half-price stickers', actionPct: '{n} stickers at {p}% off',
+      wasted: 'Binned', staff: 'Store\'s evening work', grossNote: 'Gross profit on this item',
+      sceneLabel: 'Toyonaka · karaage · rain forecast → on the day: {a}', another: 'Another night', backScene: 'Back to the demo night',
+      pastLabel: 'Past night (day {d}) · {i} · forecast {f} → actual {a}{e}', withEvent: ' · local event',
+      valueTitle: 'In money (deck formula, target)', pilot: '5 stores · 12 weeks', chain: '85 stores · 1 year', opShare: '{p}% of operating profit',
+      wasteCut: 'Waste cut', mdCut: 'Markdown cut', cann: 'Cannibalisation (lost full-price sales)', breakdown: 'Waste {w} + disposal fees {f} + markdowns {m} (half counted) → minus cannibalisation',
+      target: 'This is a target, measured against control stores in the pilot.',
+      rulesTitle: 'Rule book: learned rules and chiefs\' know-how', learnedTitle: 'Learned rules (estimated from history → run as formulas in store)',
+      ruleCol: 'Rule', estCol: 'Estimated from 12 mock months', daysCol: 'Days used (store-days)', usedCol: 'Value in use',
+      k_rain: 'Sales on rain days', k_heavyRain: 'Sales on heavy-rain days', k_event: 'Local event days',
+      learnedNote: 'In the pilot, years of real data are learned once and turned into these formulas. The mock data is built from these values, so close estimates are expected.',
+      scoreTitle: 'Chief vs suggestion (last 12 weeks, 5 stores)', reasonCol: 'Reason', nCol: 'Times (store × item)', closerCol: 'Chief closer', liftCol: 'Actual gap', nextCol: 'Next suggestion',
+      becomes: 'add {x} to the suggestion', watch: 'keep watching',
+      sharedTitle: 'Reasons shared today', sharedNone: 'None yet (tap a reason on screen A)',
+      q1: 'Day 1 Q1: today\'s or tomorrow\'s weather?', q2: 'Day 1 Q2: vs ten years of data', q3: 'Day 1 Q3: chiefs over-cook'
+    }
+  };
+  FF.i18n = {
+    lang: 'ja',
+    t: function (key, vars) {
+      var s = (D[FF.i18n.lang] && D[FF.i18n.lang][key]) || D.ja[key] || key;
+      if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+      return s;
+    }
+  };
+})(window.FF = window.FF || {});
