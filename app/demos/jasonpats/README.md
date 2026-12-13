@@ -3,6 +3,9 @@
 **Entry ID:** `jasonpats` · **Main page:** `index.html` (open it in Chrome or Edge; no install, works offline)
 **エントリーID:** `jasonpats` · **メインのページ:** `index.html`（Chrome か Edge で開くだけ。インストール不要、オフラインで動く）
 
+**Live demo / 公開デモ:** https://tetroid256.github.io/NextGenHackacase/app/demos/jasonpats/
+(On the public site the AI note box uses its offline backup, because the ai& key never goes on a website. 公開サイトではAIのメモ読みはオフライン予備を使います。ai&のキーはウェブに置かないため。)
+
 Every number on screen is calculated by the app from simulated data tuned to the case. It is a demo, not a result: the pilot measures the real numbers.
 画面の数字はすべて、ケースに合わせたシミュレーションデータからアプリが計算したものです。結果ではなくデモです。本当の数字はパイロットで測ります。
 
