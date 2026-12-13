@@ -22,7 +22,8 @@ Zero-build, zero-dependency, bilingual (JA/EN one tap), runs from `file://` with
 
 **Grafted in this entry:**
 
-- **+5 / −5 steppers with ADD semantics** — `+5` adds 5 to the current number (43 → 48 → 53). Want 11 from 0: +5, +5, +1. (cheukman's idea, fixed behavior)
+- **+5 / −5 steppers with ADD semantics** — `+5` adds 5 to the current number (43 → 48 → 53). Want 11 from 0: +5, +5, +1. (cheukman's idea, fixed behavior) — on **every** item, and on the 18:30 counts too
+- **Tap an item's name to focus it** — the big receipt row follows whichever item you tap; each item keeps its own value and reason
 - **▶ 80-sec demo button** — auto-steps the whole script (10 steps × 7 s); any tap stops it. From meme's first entry.
 - **"12週の証明" view** — case-calibrated 12-week replay on identical demand (waste 4.64%→1.60%, markdown 7.96%→3.00%, staff 60→15 min, sell-outs −78%), floor ¥270万 / ceiling ¥4.6億, weekly chart. From meme's first entry, isolated in the `FFR` namespace so it cannot collide with the base engine.
 
