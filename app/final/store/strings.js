@@ -13,7 +13,7 @@ FF.i18n.add({
     sCloseTitle: '閉店：捨てた数と売り切れを記録', sBinned: '捨てた数', sSoldOut: '売り切れ', sSoldNo: 'なし', sBefore18: '18時前', s18to20: '18〜20時', sAfter20: '20時以降',
     sSaveClose: '記録する', sSavedClose: '記録しました。明日の提案と、理由の成績に使います。',
     sCloseSummary: '今夜の廃棄：{n}パック（{kg} kg）', sAllItems: '全品目',
-    sCountTitle20: '20:00：残りをもう一度数える', sOnly2000: '半額（50%）にできるのは20:00から'
+    off: '{p}%引き', sCountTitle20: '20:00：残りをもう一度数える', sOnly2000: '半額（50%）にできるのは20:00から'
   },
   en: {
     sNavPlan: 'Tomorrow\'s plan', sNavCount: 'Markdowns', sNavClose: 'Closing log',
@@ -28,6 +28,6 @@ FF.i18n.add({
     sCloseTitle: 'Closing: log what was thrown away and what sold out', sBinned: 'Thrown away', sSoldOut: 'Sold out', sSoldNo: 'no', sBefore18: 'before 18:00', s18to20: '18–20', sAfter20: 'after 20:00',
     sSaveClose: 'Save log', sSavedClose: 'Saved. It feeds tomorrow\'s suggestions and the reason scores.',
     sCloseSummary: 'Thrown away tonight: {n} packs ({kg} kg)', sAllItems: 'All items',
-    sCountTitle20: '20:00: count what\'s left again', sOnly2000: 'Half price (50%) only from 20:00'
+    off: '{p}% off', sCountTitle20: '20:00: count what\'s left again', sOnly2000: 'Half price (50%) only from 20:00'
   }
 });

@@ -27,6 +27,7 @@ FF.i18n.add({
     sr_cost: '原価率', sr_fee: '処分費', sr_rain: '雨の日の倍率', sr_event: '行事の倍率', sr_share: '時刻ごとの売れ方（18:30以降）', sr_lift: '値引きでの売れ方の伸び（20%引き）',
     sr_lambda: '待つ客を育てるコスト（λ）', sr_cann: '共食い', sr_today: '今の夜の作業', sr_fixed: 'FreshFlowの計画と数えの時間', sr_sticker: 'シール1枚の時間',
     sr_limit: '新しい作業の上限', sr_cut: '廃棄の削減（目標）', sr_mock: '売上の履歴', sr_soldtime: '売り切れの時刻',
+    sv_event: '式は控えめな×1.15。回帰の推定は弁当×1.27、チーフの成績表の実際の差は+23%。パイロットで実測した値に置き換える',
     sv_mock: '模擬の12か月（5店×40品目）', sv_learned: '0.85（模擬データの回帰で確認）'
   },
   en: {
@@ -56,6 +57,7 @@ FF.i18n.add({
     sr_cost: 'Cost rate', sr_fee: 'Disposal fee', sr_rain: 'Rain factor', sr_event: 'Event factor', sr_share: 'Share sold after 18:30', sr_lift: 'Sales lift at 20% off',
     sr_lambda: 'Cost of teaching shoppers to wait (λ)', sr_cann: 'Cannibalisation', sr_today: 'Today\'s evening work', sr_fixed: 'FreshFlow plan check and counts', sr_sticker: 'Time per sticker',
     sr_limit: 'Limit on new work', sr_cut: 'Waste cut (target)', sr_mock: 'Sales history', sr_soldtime: 'Sell-out time',
+    sv_event: 'the formula uses a cautious ×1.15; the regression estimates ×1.27 for bento and the chiefs\' scorecard shows +23%; the pilot replaces all three with one measured value',
     sv_mock: '12 mock months (5 stores × 40 items)', sv_learned: '0.85 (checked by the regression on mock data)'
   }
 });

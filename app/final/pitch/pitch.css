@@ -18,3 +18,6 @@
 .legend { display: flex; gap: 1rem; font-size: .9rem; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .3rem; vertical-align: middle; }
 @media (max-width: 900px) { .cards4, .kpis { grid-template-columns: 1fr 1fr; } }
+
+main { padding-bottom: 6rem; }
+.vcard.main .vnote, .vcard.main div { color: #e9e4da; }

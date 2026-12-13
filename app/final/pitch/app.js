@@ -109,7 +109,7 @@
     });
     return '<h2>' + t('replayTitle') + '</h2><div class="vbig">' +
       '<div class="vcard"><div>' + t('replayFloor') + '</div><b>' + man(E2.deckValue(FFR.params)) + '</b><div class="vnote">' + t('replayFloorSub') + '</div></div>' +
-      '<div class="vcard main"><div>' + t('replayCeil') + '</div><b>' + oku(r.annual85) + '</b><div class="vnote">' + t('replayCeilSub', { p: man(r.netYen) }) + '</div></div></div>' +
+      '<div class="vcard main"><div>' + t('replayCeil') + '</div><b>' + man(r.netYen) + '</b><div class="vnote">' + t('replayCeilSub', { p: oku(r.annual85) }) + '</div></div></div>' +
       '<div class="kpis">' + kpi(t('kpiWaste'), E2.pct(t2.wasteRate), E2.pct(f2.wasteRate), red(t2.wasteRate, f2.wasteRate)) +
       kpi(t('kpiMd'), E2.pct(t2.markdownRate), E2.pct(f2.markdownRate), red(t2.markdownRate, f2.markdownRate)) +
       kpi(t('kpiStaff'), mins(t2.staffMinutesPerDay), mins(f2.staffMinutesPerDay), red(t2.staffMinutesPerDay, f2.staffMinutesPerDay)) +
@@ -131,25 +131,39 @@
       '<p class="vnote">' + t('accNote', { w: Math.round(acc.days / 7), e: (acc.today.eventMiss * 100).toFixed(1), m: (acc.model.eventMiss * 100).toFixed(1) }) + '</p>' +
       '<h3>' + t('scoreTitle') + q('q3') + q('q6') + '</h3>' + sc + '<p class="vnote">' + t('learnedNote') + '</p>';
   }
-  function value() {
+  // Value page numbers, computed from the sliders (also used while a slider is being dragged)
+  function valueNumbers() {
     var v = state.value, r = E.valueCalc({ wasteCut: v.wasteCut / 100, markdownCut: v.markdownCut / 100, cannibalisation: v.cann / 100 });
-    function slider(key, label, min, max) { return '<label class="slider"><span>' + t(label) + t('colon') + '<b>' + v[key] + '%</b></span><input type="range" min="' + min + '" max="' + max + '" value="' + v[key] + '" data-a="slider" data-k="' + key + '"></label>'; }
     var perStore = r.chainYear / P.value.stores, fee = 50000 * 12;
-    return '<h2>' + t('valueTitle') + '</h2><div class="vbig"><div class="vcard"><div>' + t('pilot') + '</div><b>' + man(r.pilot) + '</b></div>' +
-      '<div class="vcard main"><div>' + t('chain') + '</div><b>' + oku(r.chainYear) + '</b><div>' + t('opShare', { p: Math.round(r.shareOfOperatingProfit * 100) }) + '</div></div></div>' +
-      '<div class="target">' + t('targetTag') + '</div><div class="vnote">' + t('breakdown', { w: man(r.waste), f: man(r.fees), m: man(r.markdown) }) + '</div>' +
+    return { r: r, perStore: perStore, fee: fee, text: {
+      'v-pilot': man(r.pilot), 'v-chain': oku(r.chainYear), 'v-share': t('opShare', { p: Math.round(r.shareOfOperatingProfit * 100) }),
+      'v-break': t('breakdown', { w: man(r.waste), f: man(r.fees), m: man(r.markdown) }),
+      'v-back': man(perStore), 'v-backs': t('bizBackS', { v: man(perStore), x: Math.round(perStore / fee) }),
+      'v-gap': t('chiefGap', { a: 3.2, b: 6.3, c: v.wasteCut, d: f1(6.3 * (1 - v.wasteCut / 100)) }),
+      'sl-wasteCut': v.wasteCut + '%', 'sl-markdownCut': v.markdownCut + '%', 'sl-cann': v.cann + '%' } };
+  }
+  function updateValueNumbers() {
+    var n = valueNumbers();
+    Object.keys(n.text).forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = n.text[id]; });
+  }
+  function value() {
+    var v = state.value, n = valueNumbers(), x = n.text;
+    function slider(key, label, min, max) { return '<label class="slider"><span>' + t(label) + t('colon') + '<b id="sl-' + key + '">' + x['sl-' + key] + '</b></span><input type="range" min="' + min + '" max="' + max + '" value="' + v[key] + '" data-a="slider" data-k="' + key + '"></label>'; }
+    return '<h2>' + t('valueTitle') + '</h2><div class="vbig"><div class="vcard"><div>' + t('pilot') + '</div><b id="v-pilot">' + x['v-pilot'] + '</b></div>' +
+      '<div class="vcard main"><div>' + t('chain') + '</div><b id="v-chain">' + x['v-chain'] + '</b><div id="v-share">' + x['v-share'] + '</div></div></div>' +
+      '<div class="target">' + t('targetTag') + '</div><div class="vnote" id="v-break">' + x['v-break'] + '</div>' +
       slider('wasteCut', 'wasteCut', 5, 35) + slider('markdownCut', 'mdCut', 0, 30) + slider('cann', 'cann', 10, 30) +
-      '<h3>' + t('bizTitle') + '</h3><div class="vbig"><div class="vcard"><div>' + t('bizFee') + '</div><b>' + yen(fee) + '</b><div class="vnote">' + t('bizFeeS') + '</div></div>' +
-      '<div class="vcard"><div>' + t('bizBack') + '</div><b>' + man(perStore) + '</b><div class="vnote">' + t('bizBackS', { v: man(perStore), x: Math.round(perStore / fee) }) + '</div></div></div>' +
+      '<h3>' + t('bizTitle') + '</h3><div class="vbig"><div class="vcard"><div>' + t('bizFee') + '</div><b>' + yen(n.fee) + '</b><div class="vnote">' + t('bizFeeS') + '</div></div>' +
+      '<div class="vcard"><div>' + t('bizBack') + '</div><b id="v-back">' + x['v-back'] + '</b><div class="vnote" id="v-backs">' + x['v-backs'] + '</div></div></div>' +
       '<p><b>' + t('bizWho') + '</b></p><p class="vnote">' + t('bizPilot') + '</p>' +
-      '<p class="vnote">' + t('chiefGap', { a: 3.2, b: 6.3, c: v.wasteCut, d: f1(6.3 * (1 - v.wasteCut / 100)) }) + '</p>';
+      '<p class="vnote" id="v-gap">' + x['v-gap'] + '</p>';
   }
   function sources() {
     var C = t('srcCase'), A = t('srcAssume');
     var rows = [
       ['sr_cost', '52%', C + ' Exh. 7'], ['sr_fee', '¥95/kg', C + ' Exh. 8'], ['sr_rain', t('sv_learned'), A],
-      ['sr_event', '×' + P.eventFactor, A], ['sr_share', pct(P.shareAfter['18:30']) + '%', A], ['sr_lift', '×' + P.lift[0.2], A],
-      ['sr_lambda', String(P.lambda), A], ['sr_cann', pct(P.cannibalisation) + '%', t('srcDeck')], ['sr_today', mins(P.todayStickerMinutes), C + ' Exh. 5（50–70）'],
+      ['sr_event', '×' + P.eventFactor, A + t('paren', { x: t('sv_event') })], ['sr_share', pct(P.shareAfter['18:30']) + '%', A], ['sr_lift', '×' + P.lift[0.2], A],
+      ['sr_lambda', String(P.lambda), A], ['sr_cann', pct(P.cannibalisation) + '%', t('srcDeck')], ['sr_today', mins(P.todayStickerMinutes), C + ' Exh. 5' + t('paren', { x: '50–70' })],
       ['sr_fixed', mins(P.freshflowFixedMinutes), A], ['sr_sticker', P.secondsPerSticker + 's', A], ['sr_limit', mins(P.newWorkLimitMinutes), C + ' Exh. 9'],
       ['sr_cut', '20%', t('srcDeck')], ['sr_mock', t('sv_mock'), A], ['sr_soldtime', '—', t('srcOurs')]
     ].map(function (x) { return '<tr><td>' + t(x[0]) + '</td><td class="num">' + x[1] + '</td><td>' + x[2] + '</td></tr>'; }).join('');
@@ -194,7 +208,13 @@
     else if (a === 'reset') { state = { step: 0, showQ: false, past: null, value: { wasteCut: 20, markdownCut: 15, cann: 25 } }; }
     render();
   });
-  app.addEventListener('input', function (ev) { if (ev.target.dataset.a === 'slider') { state.value[ev.target.dataset.k] = +ev.target.value; render(true); } });
+  app.addEventListener('input', function (ev) { if (ev.target.dataset.a === 'slider') { state.value[ev.target.dataset.k] = +ev.target.value; updateValueNumbers(); } });
+  app.addEventListener('change', function (ev) { if (ev.target.dataset.a === 'slider') render(true); });
+  // arrow keys pressed inside the embedded store app
+  window.addEventListener('message', function (ev) {
+    var k = ev.data && ev.data.freshflowKey; if (!k) return;
+    if (k === 'ArrowRight') go(state.step + 1); else if (k === 'ArrowLeft') go(state.step - 1); else go(0);
+  });
   document.addEventListener('keydown', function (ev) {
     if (ev.target.tagName === 'INPUT') return;
     if (ev.key === 'ArrowRight') go(state.step + 1);

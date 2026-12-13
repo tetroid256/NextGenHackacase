@@ -6,13 +6,16 @@
   var E = FF.engine, M = FF.mock, P = FF.params, t = FF.i18n.t;
   var ITEMS = M.items.map(function (x) { return x.id; });
   var REASONS = ['localEvent', 'nearbySale', 'shortStaffed', 'ingredients', 'other'];
+  var SHAREABLE = ['localEvent', 'nearbySale']; // store-internal reasons (staffing, ingredients) are not sent to other stores
   var KEY = 'freshflow-store-v1';
   var app = document.getElementById('app');
 
   // ---------- options from the URL (the pitch page embeds this app with a preset) ----------
-  function opt(name) { var m = new RegExp('[?&#]' + name + '=([^&]*)').exec(location.href); return m ? decodeURIComponent(m[1]) : null; }
+  function opt(name) { var m = new RegExp('[?&#]' + name + '=([^&#]*)').exec(location.href); return m ? decodeURIComponent(m[1]) : null; }
   var embed = opt('embed') === '1', preset = opt('preset');
-  if (opt('lang') === 'en') FF.i18n.lang = 'en';
+  var LANG_KEY = 'freshflow-lang';
+  try { if (!embed && localStorage.getItem(LANG_KEY)) FF.i18n.lang = localStorage.getItem(LANG_KEY); } catch (e) { /* ignore */ }
+  if (opt('lang')) FF.i18n.lang = opt('lang') === 'en' ? 'en' : 'ja';
 
   // ---------- the evening's data (computed once) ----------
   var forecast = M.scene.forecast, est = {}, sugg = {};
@@ -61,7 +64,12 @@
     var it = M.item(id);
     return E.markdown({ R: left1(id), F: est[id].usual, slot: '18:30', forecast: forecast, actual: actual || state.count.actual, price: it.price, weightKg: it.weightKg });
   }
-  function left2(id) { return state.count.counts2[id] != null ? state.count.counts2[id] : night(id).freshflow.steps[1].left; }
+  function left2(id) {
+    if (state.count.counts2[id] != null) return state.count.counts2[id];
+    // after a real 18:30 count, expect what that count leaves once the 18:30 suggestion has sold
+    if (state.count.counts[id] != null) return Math.max(0, left1(id) - Math.round(md1(id).best.sold));
+    return night(id).freshflow.steps[1].left;
+  }
   function md2(id) {
     var it = M.item(id);
     return E.markdown({ R: left2(id), F: est[id].usual, slot: '20:00', forecast: forecast, actual: state.count.actual, price: it.price, weightKg: it.weightKg, prevRate: md1(id).chosen });
@@ -101,7 +109,7 @@
     return '<div class="chips" id="chips-' + id + '"><div class="chips-q">' + t('whyChange') + '</div>' + warn +
       REASONS.map(function (r) {
         var h = hintLift[r] != null ? Math.round(sugg[id] * hintLift[r]) : null;
-        var hint = h ? '<small class="hint">' + t('hint', { n: (h > 0 ? '+' : '−') + Math.abs(h) }) + '</small>' : '';
+        var hint = h ? '<small class="hint">' + t('chipHint', { n: (h > 0 ? '+' : '−') + Math.abs(h) }) + '</small>' : '';
         return '<button class="chip' + (state.plan.reason[id] === r ? ' on' : '') + '" data-a="reason" data-id="' + id + '" data-r="' + r + '">' + t('r_' + r) + hint + '</button>';
       }).join('') + '<div class="noblame">' + t('noBlame') + '</div></div>';
   }
@@ -110,7 +118,7 @@
     var rows = ITEMS.map(function (id) {
       var it = M.item(id), c = chosen(id), open = state.plan.focus === id, d = c - sugg[id];
       return '<div class="srow' + (open ? ' open' : '') + '"><button class="sname" data-a="focus" data-id="' + id + '">' + name(it) +
-        '<small>' + t('suggest') + ' ' + sugg[id] + (d ? ' → ' + c + '（' + (d > 0 ? '+' : '') + d + '）' : '') + '</small></button>' +
+        '<small>' + t('suggest') + ' ' + sugg[id] + (d ? ' → ' + c + t('paren', { x: (d > 0 ? '+' : '') + d }) : '') + '</small></button>' +
         stepper('p', id, c) + '</div>' +
         (open ? '<div class="sdetail">' + receipt(id) + (d ? '<button class="backbtn" data-a="back" data-id="' + id + '">' + t('backSugg') + '</button>' : '') + '</div>' : '') +
         chips(id);
@@ -246,7 +254,8 @@
       var msgs = [t('toastPlan', { i: t('sAllItems'), c: ITEMS.reduce(function (s, x) { return s + chosen(x); }, 0) })];
       Object.keys(state.plan.reason).forEach(function (k) {
         var r = state.plan.reason[k];
-        if (state.plan.shared.indexOf(r) < 0) state.plan.shared.push(r);
+        if (SHAREABLE.indexOf(r) < 0 || state.plan.shared.indexOf(r) >= 0) return;
+        state.plan.shared.push(r);
         msgs.push(t('toastShare', { r: t('r_' + r), n: nearbyN }));
       });
       toast(msgs);
@@ -259,7 +268,7 @@
     else if (a === 'slot') { state.count.slot = b.dataset.s; state.count.printed = false; }
     else if (a === 'soldout') { state.close.soldOut[id] = b.dataset.v; state.close.saved = false; }
     else if (a === 'saveclose') state.close.saved = true;
-    else if (a === 'lang') FF.i18n.lang = FF.i18n.lang === 'ja' ? 'en' : 'ja';
+    else if (a === 'lang') { FF.i18n.lang = FF.i18n.lang === 'ja' ? 'en' : 'ja'; if (!embed) { try { localStorage.setItem(LANG_KEY, FF.i18n.lang); } catch (e) { /* ignore */ } } }
     else if (a === 'resetdata') { if (window.confirm(t('sResetConfirm'))) { state = base(); modal = null; } }
     save(); render();
   });
@@ -275,5 +284,10 @@
     // scroll only this window (scrollIntoView would also move the pitch page around the frame)
     if (el) { window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3)); el.classList.add('hl'); }
   }
+  if (embed) document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft' || ev.key === 'r' || ev.key === 'R') {
+      try { window.parent.postMessage({ freshflowKey: ev.key }, '*'); } catch (e) { /* not embedded */ }
+    }
+  });
   render(); focusPreset();
 })(window.FF = window.FF || {});
