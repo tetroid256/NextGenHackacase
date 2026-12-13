@@ -23,7 +23,7 @@ xdg-open index.html
 Or serve it:
 
 ```bash
-cd meme
+cd app/demos/shun-meme
 python3 -m http.server 8000
 # → http://localhost:8000
 ```
@@ -94,7 +94,7 @@ All in `src/params.js`.
 ## Files
 
 ```
-meme/
+app/demos/shun-meme/
 ├── index.html            shell (tabs, demo bar, modal)
 ├── styles.css            tablet-first UI
 ├── src/
@@ -111,7 +111,7 @@ meme/
 ## Tests
 
 ```bash
-cd meme
+cd app/demos/shun-meme
 node test/run.cjs
 ```
 
@@ -121,11 +121,11 @@ Last line should be `ALL CHECKS PASS`.
 
 The folder is a ready-made static site. If the team picks this app:
 
-1. Copy `meme/` to `docs/meme/` (don't mix it with the existing markdown in `docs/`)
+1. Copy `app/demos/shun-meme/` to `docs/app/demos/shun-meme/` (don't mix it with the existing markdown in `docs/`)
 2. GitHub → Settings → Pages → Source: `Deploy from a branch`, `main` / `/docs`
-3. Published at `https://<org>.github.io/<repo>/meme/`
+3. Published at `https://<org>.github.io/<repo>/app/demos/shun-meme/`
 
-For a root URL, put the contents of `meme/` on a `gh-pages` branch or publish `meme/` as a GitHub Actions artifact.
+For a root URL, put the contents of `app/demos/shun-meme/` on a `gh-pages` branch or publish `app/demos/shun-meme/` as a GitHub Actions artifact.
 (Pages is not enabled in this repo yet.)
 
 ## Constraints & notes
