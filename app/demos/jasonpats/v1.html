@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshFlow demo</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ai.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">FreshFlow</span>
+    <span class="sub">Example night: <b>Monday</b>, planning Tuesday · simulated data tuned to the case</span>
+  </div>
+  <nav class="clock" id="clock" aria-label="Demo clock"></nav>
+  <div class="toggles" id="toggles"></div>
+  <div class="views" id="views"></div>
+</header>
+
+<main>
+  <section id="store" class="store">
+    <div class="device phone" aria-label="Customer phone">
+      <div class="device-label">🛒 Customer's phone</div>
+      <div class="screen" id="phone"></div>
+    </div>
+    <div class="device tablet" aria-label="Deli tablet">
+      <div class="device-label" id="tablet-label"></div>
+      <div class="screen" id="tablet"></div>
+    </div>
+  </section>
+  <section id="manager" class="manager" hidden></section>
+  <section id="data" class="data-view" hidden></section>
+</main>
+
+<footer class="caption" id="caption"></footer>
+
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
