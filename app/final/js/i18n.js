@@ -144,6 +144,8 @@
       var s = (D[FF.i18n.lang] && D[FF.i18n.lang][key]) || D.ja[key] || key;
       if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
       return s;
-    }
+    },
+    // Each page (store/, pitch/) adds its own strings
+    add: function (more) { Object.keys(more).forEach(function (l) { Object.keys(more[l]).forEach(function (k) { D[l][k] = more[l][k]; }); }); }
   };
 })(window.FF = window.FF || {});

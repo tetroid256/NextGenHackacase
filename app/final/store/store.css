@@ -1,0 +1,39 @@
+/* Store app: a plain working tool. Full width, no device frames, no presenter extras. */
+.snavs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; padding: .5rem 1rem; border-bottom: 2px dashed var(--line); }
+.snav { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .4rem .8rem; min-height: 52px; }
+.snav b { display: block; font-size: 1.1rem; }
+.snav small { color: var(--muted); font-size: .85rem; }
+.snav.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.snav.on small { color: #ddd; }
+.spage { max-width: 980px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1.2rem; }
+.spage.narrow { max-width: 560px; }
+.tip { color: var(--muted); font-size: .95rem; margin: .2rem 0 .4rem; }
+.srow { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: center; padding: .45rem 0; border-top: 1px solid var(--line); }
+.srow.open { background: #fffbe9; margin: 0 -1.2rem; padding: .45rem 1.2rem; }
+.sname { text-align: left; background: none; border: 0; padding: .2rem 0; font-weight: 700; font-size: 1.15rem; color: var(--ink); min-height: 48px; }
+.sname small { display: block; font-weight: 400; color: var(--muted); font-size: .95rem; }
+.sdetail { background: #fffbe9; margin: 0 -1.2rem; padding: 0 1.2rem .6rem; display: flex; flex-direction: column; gap: .4rem; }
+.actions { display: grid; grid-template-columns: 2fr 1fr; gap: .6rem; }
+.secondary { margin-top: .8rem; min-height: 60px; border: 2px solid var(--ink); background: #fff; border-radius: 12px; font-weight: 700; }
+.soldout { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin-top: .3rem; font-size: 1rem; }
+.tbtn { min-height: 44px; border: 1px solid var(--ink); background: #fff; border-radius: 8px; padding: .1rem .6rem; }
+.tbtn.on { background: var(--ink); color: #fff; }
+.crow-head { flex-wrap: wrap; }
+.modal { position: fixed; inset: 0; background: #000a; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; gap: .6rem; }
+.sheet { background: #fff; border-radius: 10px; padding: 1rem 1.2rem; max-width: 760px; width: 100%; max-height: 75vh; overflow: auto; }
+.sheet table td.big3 { font-size: 1.6rem; font-weight: 800; }
+.modal-actions { display: flex; gap: .6rem; width: 100%; max-width: 760px; }
+.modal-actions button { flex: 1; margin-top: 0; }
+.stickergrid { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.stickergrid .sticker { transform: none; }
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; max-height: none; overflow: visible; box-shadow: none; }
+}
+@media (max-width: 600px) {
+  .snavs { padding: .4rem; }
+  .snav small { display: none; }
+  .actions { grid-template-columns: 1fr; }
+  .spage { border-radius: 0; border-left: 0; border-right: 0; }
+}
