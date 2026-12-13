@@ -29,7 +29,10 @@
       <button data-screen="T" title="Run the spec's known-answer checks">Self-test</button>
     </nav>
 
-    <button class="demo-btn" data-act="startDemo">▶ 80-sec demo</button>
+    <div class="top-actions">
+      <button class="reset-btn" data-act="resetAll" title="Restore the initial demo data (same as reloading the page)">↺ Reset data</button>
+      <button class="demo-btn" data-act="startDemo">▶ 80-sec demo</button>
+    </div>
   </header>
 
   <main id="app" aria-live="polite"></main>

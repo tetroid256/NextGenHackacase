@@ -123,6 +123,19 @@ button:focus-visible, input:focus-visible {
 }
 .demo-btn:hover { background: var(--warn-ink); }
 
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.reset-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.reset-btn:hover { background: var(--tint); }
+
 /* ---------- layout ---------- */
 
 main {
@@ -752,6 +765,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: var(--forest); cu
 @media (max-width: 620px) {
   .topbar { grid-template-columns: 1fr auto; }
   .store-badge { display: none; }
+  .reset-btn { display: none; }
   .tabs { gap: 2px; }
   .tabs button { padding: 8px 10px; font-size: 12px; }
   .demo-btn { padding: 10px 13px; font-size: 13px; }

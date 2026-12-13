@@ -827,6 +827,15 @@
     renderApp();
   }
 
+  function resetAllData() {
+    if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+    state.demo = null;
+    resetAll();
+    renderDemoBar();
+    renderApp();
+    toast('Demo data reset to the initial state.', 'ok');
+  }
+
   // ---------------------------------------------------------------- actions
 
   function changePlan(itemId, delta) {
@@ -935,6 +944,7 @@
     if (act === 'startDemo') { startDemo(); return; }
     if (act === 'demoNext') { demoNext(); return; }
     if (act === 'stopDemo') { stopDemo(); return; }
+    if (act === 'resetAll') { resetAllData(); return; }
     if (act === 'closeModal') { closeModal(); return; }
     if (act === 'print') { window.print(); return; }
 
