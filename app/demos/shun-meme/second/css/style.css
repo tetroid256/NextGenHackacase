@@ -176,3 +176,5 @@ th { background: #f1ece0; font-size: .95rem; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
 .tools .btn-demo { background: #e2532d; color: #fff; border-color: #e2532d; }
 @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.prow { cursor: pointer; }
+.prow:hover { background: #faf7ee; }
