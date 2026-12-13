@@ -8,6 +8,7 @@ Status: **draft for the team to change** (12 Dec 2026). Nothing here is decided 
 | `README.md` (this file) | Scope, definition of done, requirements, schedule, rules, decisions / 範囲、完成の基準、機能要件、時間割、ルール、決めること |
 | `data-and-calc.md` | Data types (the contract between the two builders), parameters, calculations with known answers, mock data / データの型（2人の境目）、パラメーター、正解つきの計算仕様、模擬データ |
 | `design.md` | Data flow, sequence diagrams, modules/classes, screens, glossary / データの流れ、シーケンス図、部品（クラス）設計、画面、用語 |
+| `agent-brief.md` | In-team demo competition brief: each AI agent picks a stance and shows what Day 1 says the demo must show / デモ・コンペ要項：各AIエージェントがスタンスを決め、1日目を踏まえた見せ方で競う |
 
 Diagrams use Mermaid, which GitHub renders. / 図は Mermaid で書いています（GitHub で表示されます）。
 
@@ -51,9 +52,9 @@ Diagrams use Mermaid, which GitHub renders. / 図は Mermaid で書いていま�
 | F8 | パラメーターのスライダー（共食い、廃棄の削減など） | できれば① | Tech 1 | プレゼン、技術 | 動かすと画面Cの結果が変わる |
 | F9 | チーフ対AIの成績表（理由ごとにどちらが近かったか） | できれば② | Tech 2 | 新しさ | 理由ごとの勝ち数が出る |
 | F10 | 近くの店の地域カレンダー（「運動会で唐揚げ+5？」） | できれば③ | Tech 1 | 新しさ | 店を切り替えると提案が出る |
-| F11 | AIの文章（大会の API クレジット、オープンモデル）で理由を自然な文にする。失敗したら決まった文 | できれば④ | Tech 2 | 技術 | APIが止まっても画面が壊れない |
+| F13 | 学んだルール：模擬の履歴から天気・曜日・行事の倍率を推定し、画面に「過去52回の雨の日から推定：×0.86」と出す | 必須 | Tech 2 | 技術、新しさ | 推定した倍率が `params` の値に近く、使った日数が出る |
 | F12 | 客向けの予約画面 | できれば⑤（予約の方式が決まったら） | Tech 1 | 審査員の好み | 予約数が画面Aの入力に入る |
-| — | 実在のPOS・天気APIへの本当の接続、ログイン、サーバー、電子棚札 | やらない | — | — | — |
+| — | 実在のPOS・天気APIへの本当の接続、ログイン、サーバー、電子棚札、**LLM（ai& を含む。旧F11）**、原価の下限 | やらない | — | — | — |
 
 ### 4. 時間割（案、提出は12月13日17:00〜17:15）
 
@@ -74,18 +75,24 @@ Diagrams use Mermaid, which GitHub renders. / 図は Mermaid で書いていま�
 - 15:00以降は新しい機能を入れない。
 - 数字は `params` の1か所にまとめ、画面に直接書かない。
 
-### 6. 今夜決めること
+### 6. 決まったこと（12月13日）
+
+- **LLM は使わない**（旧F11は「やらない」へ）。「AI」は、過去のデータから倍率を学び、店ではルールベースの式で動かす形で見せる（F13）。本物では10年分のデータで一度学習し、その結果を式にする
+- **原価の下限は置かない**。作った原価はもう戻らないので、原価より安くても売れれば捨てるより得
+- **デモの天気の場面は正解例S1**（雨の予報で43、18:30に10個残り、予報より強い雨で20%引き）。台本も合わせた
+- **デモアプリは、AIエージェントに作らせて社内でコンペにする**。各エージェントが自分のスタンスで、1日目の議論を踏まえて「デモで何を、どう見せるか」を決め、構造・機能・計算・画面まで作る。全員がそろえるのはデモの場面S1・S2とチームの決まりだけ。要項は `agent-brief.md`
+
+### 7. 決めること
 
 - [ ] この範囲と完成の基準でよいか
 - [ ] 予約の扱い：受取棚か、普通の棚か（PR #6）。型の `preorderMode` と画面Aが変わる
 - [ ] 客向け画面（F12）を作るか
-- [ ] AIの文章（F11）を使うか
 - [ ] 技術：React（Vite）か、HTML＋JS か
 - [ ] 提出物：URL、録画、発表スライドのうち何が必要か（2日目のフォームで確認）
 - [ ] 録画の予備を、誰がいつ撮るか
 - [ ] 作る数の丸め：四捨五入の43か、デッキの42か（`data-and-calc.md` の `rounding`）
 - [ ] 今のやり方の調整の2つの値（`todayForecastError`、`todayOverCook`）を、今夜外で計算して決める（Tech 2）
-- [ ] 台本（`docs/pitch-script-day2.md` §4）の18:30の場面を、正解例S1（「10個残り、予報より強い雨 → 20%」）に合わせて直す
+- [ ] コンペのスタンス（`agent-brief.md` §5）を、どのエージェントに割り当てるか
 
 ---
 
@@ -118,10 +125,10 @@ Judging (Day 2): case adherence 25%, innovation 20%, technical 20%, UX 15%, pres
 | F8 | Parameter sliders | Stretch 1 | Tech 1 | Moving them changes screen C |
 | F9 | Chief-vs-AI scorecard | Stretch 2 | Tech 2 | Wins per reason shown |
 | F10 | Nearby-store event calendar | Stretch 3 | Tech 1 | Switching store shows the suggestion |
-| F11 | AI-written reasons via the event's API credits (open models), template fallback | Stretch 4 | Tech 2 | UI survives API failure |
+| F13 | Learned rules: estimate weather, weekday and event factors from the mock history and show "from 52 past rain days: ×0.86" | Must | Tech 2 | Estimates close to `params`, days used shown |
 | F12 | Shopper pre-order screen | Stretch 5 (after the pre-order decision) | Tech 1 | Counts flow into screen A |
-| — | Real POS/weather integration, login, server, digital labels | Won't | — | — |
+| — | Real POS/weather integration, login, server, digital labels, **LLM including ai& (old F11)**, cost floor | Won't | — | — |
 
 ### 4. Schedule, 5. Rules, 6. Decisions
 
-See the Japanese sections: feature freeze at 15:00; `app/` folder, GitHub Pages; one branch per feature, PR reviewed by the other Tech member; agree before changing types; all numbers in one `params` object. Decisions tonight: scope, pre-order mode (PR #6), shopper screen, AI text, React vs plain JS, required submission items, who records the backup video. New decisions: rounding (43 half-up vs the deck's 42); the two calibration values, computed tonight offline; and changing the script's 18:30 scene to known answer S1 ("10 left, heavier rain than forecast → 20%").
+See the Japanese sections: feature freeze at 15:00; `app/` folder, GitHub Pages; one branch per feature, PR reviewed by the other Tech member; agree before changing types; all numbers in one `params` object. Decisions tonight: scope, pre-order mode (PR #6), shopper screen, AI text, React vs plain JS, required submission items, who records the backup video. Decided (13 Dec): no LLM (old F11 dropped; "AI" is shown as factors learned from history and run as rules, F13); no cost floor; the demo weather scene is known answer S1 (script updated); the demo app comes from an in-team competition: each AI agent picks a stance and decides what to show and how, matching only scene S1/S2 and the team rules (`agent-brief.md`). Still open: rounding (43 half-up vs the deck's 42); the two calibration values, computed tonight offline; and changing the script's 18:30 scene to known answer S1 ("10 left, heavier rain than forecast → 20%").
