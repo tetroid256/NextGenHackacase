@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshFlow — Store Tablet (prototype)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <div class="brand-name">FreshFlow</div>
+        <div class="brand-sub">Cook the right amount. Price what's left.</div>
+      </div>
+    </div>
+
+    <div class="store-badge">
+      <span class="dot"></span>
+      Yamabuki Toyonaka
+      <span class="store-note">Demo store</span>
+    </div>
+
+    <nav class="tabs" aria-label="Screens">
+      <button data-screen="A" title="Tomorrow's cooking plan for the top 10 items">① Plan tomorrow</button>
+      <button data-screen="B" title="Price tonight's leftovers at 18:30 / 20:00">② Price leftovers</button>
+      <button data-screen="C" title="Today's way vs FreshFlow over 12 weeks">③ 12-week proof</button>
+      <button data-screen="T" title="Run the spec's known-answer checks">Self-test</button>
+    </nav>
+
+    <button class="demo-btn" data-act="startDemo">▶ 80-sec demo</button>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <div id="demoBar" class="demo-bar hidden" role="dialog" aria-label="Guided demo"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Sticker preview"></div>
+
+  <script src="src/params.js"></script>
+  <script src="src/engine.js"></script>
+  <script src="src/knownAnswers.js"></script>
+  <script src="src/mock.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
