@@ -21,7 +21,7 @@
 
 | Demo | Files | Code lines | Stack | Runs from file:// | Public URL |
 |---|---|---|---|---|---|
-| A tetroid | 10 | 1,137 | Vanilla JS, zero-build | ✅ 0 errors | none found |
+| A tetroid | 10 | 1,137 | Vanilla JS, zero-build | ✅ 0 errors | team Pages ✅ |
 | B jasonpats | 38 | 3,992 | Vanilla JS, zero-build | ✅ 0 errors | team Pages ✅ |
 | C cheukman-yang | 26 | Next.js/TS app | Next.js 15, Tailwind, recharts, openai SDK | ❌ needs `npm install` + server | Vercel ✅ |
 | D shun-meme | 10 | 2,715 | Vanilla JS, zero-build | ✅ 0 errors | own Pages ✅ + team Pages ✅ |
@@ -43,7 +43,7 @@ Legend: ✅ full · ⚠️ partial/qualified · ❌ absent
 | Feature | A | B | C | D |
 |---|---|---|---|---|
 | Runs from double-click, offline | ✅ | ✅ | ❌ | ✅ |
-| Public URL | ❌ | ✅ | ✅ | ✅ ×2 |
+| Public URL | ✅ team Pages | ✅ | ✅ | ✅ ×2 |
 | Plan screen with AI suggestion | ✅ | ✅ | ✅ | ✅ |
 | One-tap override reason (±15% rule) | ✅ | ✅ | ✅ | ✅ |
 | Reason shared to area stores (concept) | ✅ | ✅ | ✅ | ✅ |
