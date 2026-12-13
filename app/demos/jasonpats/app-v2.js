@@ -41,7 +41,7 @@
       binned: null, closeConfirmed: false,
       w1: {}, w2: {}, planOk: {},
       note: null, noteDraft: null, extra: [], learnLog: null, showTruth: false, itemOpen: null,
-      details: false, // simple view by default; the ⓘ Details switch shows the explanations
+      details: false, reasonOpen: null, // simple view by default; the ⓘ Details switch shows the explanations
     };
   }
   function load() {
@@ -233,9 +233,12 @@
           · <button class="linkish" data-act="planOpen" data-id="${it.id}">${S.planOpen === it.id ? 'hide' : 'show'} last 4 Tuesdays</button></span></div>
         <div><span class="stepper"><button data-act="plan" data-id="${it.id}" data-v="-1" aria-label="less">−</button><span>${chosen}</span><button data-act="plan" data-id="${it.id}" data-v="1" aria-label="more">+</button></span>
           ${edited ? `<button class="linkish" data-act="planUndo" data-id="${it.id}">↺</button>` : ''}</div>`;
-      if (need || edited) { // any change shows the reasons; a big change needs one
+      // A big change (15%+) asks for a reason. A small one only offers it: one quiet link, so ±1 never feels like an interrogation.
+      if (need || (edited && (reason || S.reasonOpen === it.id))) {
         r += `<div class="reasons"><span class="q">${reason ? '✓ Recorded:' : need ? 'Big change. Why? (one tap)' : 'Why? (optional, one tap)'}</span>` +
           FF.REASONS.map(x => `<button class="chip ${reason === x.id ? 'on' : ''}" data-act="planReason" data-id="${it.id}" data-v="${x.id}">${x.emoji} ${x.label}</button>`).join('') + '</div>';
+      } else if (edited) {
+        r += `<div class="reasons"><button class="linkish" data-act="reasonOpen" data-id="${it.id}">＋ add a reason (optional)</button></div>`;
       }
       if (big) {
         r += S.planOk[it.id]
@@ -483,7 +486,7 @@
   const CAPTIONS = {
     '11:00': ['A shopper pre-orders tomorrow\'s bento on their phone. The chief\'s tablet sees it at once.', 'Tap Reserve on the phone'],
     '14:00': ['Pre-orders for tomorrow close. The chief knows real demand before planning.', 'New orders now go to Wednesday'],
-    '18:00': ['The chief plans tomorrow. FreshFlow suggests; the chief decides.', RULES ? 'Scene S1: Karaage 43 → tap + five times (48) → 🏫 Local event' : AI ? 'Try: tap the 🏫 sports-day example → 🤖 the AI reads it → ✓ Use in plan' : 'Try: Karaage +10 for a sports day → tap 🏫 Local event'],
+    '18:00': ['The chief plans tomorrow. FreshFlow suggests; the chief decides.', RULES ? 'Scene S1: Karaage 43 → tap + five times (48) → ＋ add a reason → 🏫 Local event' : AI ? 'Try: tap the 🏫 sports-day example → 🤖 the AI reads it → ✓ Use in plan' : 'Try: Karaage +10 for a sports day → tap 🏫 Local event'],
     '18:30': ['One worker counts what\'s left. The tablet suggests a price; the worker taps Apply.', 'Scene S1: tap "⛈️ heavier rain than forecast" → Karaage 20% off (S2: as forecast → no discount)'],
     '20:00': ['Last hour: a deeper discount is allowed, never below 50% off.', 'Apply all suggestions'],
     'Close': ['Weigh what\'s binned. Tomorrow\'s plan learns, and the chief sees who was right.', 'Tap a food name to see its 12 months of data'],
@@ -563,6 +566,7 @@
     planOk: id => { S.planOk[id] = true; },
     planReason: (id, v) => { S.planReason[id] = v; S.planConfirmed = false; },
     planOpen: id => { S.planOpen = S.planOpen === id ? null : id; },
+    reasonOpen: id => { S.reasonOpen = id; },
     planConfirm: () => { S.planConfirmed = true; },
     count: (id, v) => {
       const last = S.clock === '20:00';
