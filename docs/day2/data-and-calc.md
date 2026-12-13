@@ -13,8 +13,8 @@ Status: **draft for the team to change** (12 Dec 2026). The types in §1 are the
 // ---- マスターと入力 ----
 type ItemId = string;
 type StoreId = string;
-type Slot = "18:30" | "closing-60";          // 値引きを判断する2回の時刻
-type Weather = "sunny" | "cloudy" | "rain";
+type Slot = "18:30" | "20:00";               // 値引きを判断する2回の時刻（20:00＝閉店60分前。閉店は `closingTime`）
+type Weather = "sunny" | "cloudy" | "rain" | "heavyRain";
 type OverrideReason = "nearbySale" | "localEvent" | "shortStaffed" | "spareIngredients" | "other";
 
 interface Item {            // 商品マスター（上位10品目）
@@ -85,13 +85,15 @@ interface ClosingLog { date: string; storeId: StoreId; itemId: ItemId; binnedPac
 
 interface ReplayResult {    // 12週の再現の結果
   strategy: "today" | "freshflow";
-  wasteYen: number;         // 捨てた分の原価＋処分費
+  wasteCostYen: number;     // 捨てた分の原価（4.6%と比べるのはこれ。Exh. 7は原価）
+  disposalFeeYen: number;   // 処分費（粗利から引く）
   markdownYen: number;      // 値引きで失った売上
   grossProfitYen: number;   // 売上 − 作った分の原価 − 処分費
-  wasteRate: number;        // 捨てた額 ÷ 惣菜の売上
+  wasteRate: number;        // 捨てた原価 ÷ 惣菜の売上
+  soldOutBefore18Days: number; // 18時前に売り切れた品目・日の数（作りすぎを減らしても棚が空にならないかを見る）
   markdownRate: number;     // 値引き額 ÷ 惣菜の売上
   staffMinutesPerDay: number;
-  weekly: { week: number; wasteYen: number; markdownYen: number; grossProfitYen: number }[];
+  weekly: { week: number; wasteCostYen: number; markdownYen: number; grossProfitYen: number }[];
 }
 ```
 
@@ -101,18 +103,21 @@ interface ReplayResult {    // 12週の再現の結果
 |---|---|---|---|
 | `costRate` | 0.52 | 原価率 | 粗利率48%（Exh. 7） |
 | `disposalFeePerKg` | 95 | 処分費（円/kg） | Exh. 8 |
-| `forecastError` | 0.27 | 品目・日ごとの予測誤差 | Exh. 5 |
+| `demandNoise` | 0.15 | 本当の需要の日ごとのばらつき（標準偏差） | 仮定 |
+| `todayForecastError` | 0.20〜0.27 | **今のやり方の**予測の誤差（標準偏差）。調整のつまみ1 | ±27%（Exh. 5）を目安に、調整で決める |
+| `todayOverCook` | 約1.05〜1.12 | 今のやり方の作りすぎの係数 k。調整のつまみ2 | 調整で決める |
 | `targetTodayWasteRate` | 0.046 | 今のやり方の廃棄率（調整の目標） | 745 ÷ 16,198（Exh. 7） |
 | `targetTodayMarkdownRate` | 0.079 | 今のやり方の値引き率（調整の目標） | 1,280 ÷ 16,198（Exh. 7） |
 | `dailyDeliSalesPerStore` | 522,000 | 1店1日の惣菜売上（円） | 16,198百万円 ÷ 85 ÷ 365（Exh. 7） |
 | `top10Share` | 0.4 | 上位10品目が惣菜売上に占める割合 | 仮定 |
-| `forecastRainFactor` | 0.85 | 雨の予報のときの見込みの倍率 | 仮定（`SIMPLE.md` の例） |
-| `actualRainFactor` | 0.6 | 予報と違って雨が降ったときの夕方の倍率 | 仮定 |
+| `weatherFactor` | {sunny: 1, cloudy: 1, rain: 0.85, heavyRain: 0.6} | 天気ごとの需要の倍率。作る数は**明日の予報**、値引きは**今日の実際÷今日の予報**に使う | 仮定（0.85は `SIMPLE.md` の例） |
 | `eventFactor` | 1.15 | 行事の日の倍率 | 仮定 |
 | `markdownDemandWeight` | 0 | 値引きで売れた数を需要に数える重み（半額で売れた分は需要に数えない） | `SIMPLE.md` の方針 |
 | `newShopperShare` | 0.3 | 予約した客のうち、ふだん買わない客の割合 | 仮定（PR #6） |
 | `preorderMode` | "pool" | 予約の扱い（"pool"＝普通の棚、"pickup"＝受取棚） | **チームの決定待ち** |
-| `overrideThreshold` | 0.15 | 理由ボタンを出す、提案からの変更幅 | 仮定 |
+| `overrideThreshold` | 0.15 | この幅以上変えたら理由が**必須**（変えたら理由のチップは必ず出す） | 仮定 |
+| `rounding` | "halfUp" | 作る数の丸め（42.5→43。JavaScript の `Math.round` と同じ。Python の `round` は42になるので使わない） | チームの決定待ち（デッキのノートは42） |
+| `closingTime` | "21:00" | 閉店の時刻（20:00＝閉店60分前） | 仮定 |
 | `shareAfter` | {"18:30": 0.25, "20:00": 0.10} | 1日の売上のうち、その時刻以降に売れる割合 s(t) | 仮定 |
 | `lift` | {0: 1.0, 0.2: 1.4, 0.3: 1.7, 0.5: 2.3} | 値引き率ごとに売れる数が何倍になるか | 仮定 |
 | `lambda` | 0.25 | 値引きが待つ客を育てるコスト | 仮定（`markdown-logic.md`） |
@@ -132,27 +137,34 @@ interface ReplayResult {    // 12週の再現の結果
 1. 観測した需要 ＝ 定価で売れた数 ＋ `markdownDemandWeight` × 値引きで売れた数
 2. 18時前に売り切れた日は、需要を補正：観測した需要 ÷（1 − s(売り切れた時刻)）
 3. 平均 ＝ 直近4週の同じ曜日の、観測した需要の平均
-4. いつもの見込み ＝ 平均 × 天気の倍率（雨の予報なら `forecastRainFactor`）× 行事の倍率（行事があれば `eventFactor`）
-5. 提案する作る数
+4. いつもの見込み ＝ 平均 × `weatherFactor`[明日の予報] × 行事の倍率（行事があれば `eventFactor`）
+5. 提案する作る数（round は `rounding` の関数を1つだけ使う）
    - `pool`：round（max（予約数、いつもの見込み ＋ 予約数 × `newShopperShare`））
    - `pickup`：round（いつもの見込み ＋ 予約数）
-6. チーフが提案から `overrideThreshold` 以上変えたら、理由が必須
+6. チーフが提案から数を変えたら、理由のチップを必ず出す（押すかは任意）。`overrideThreshold` 以上変えたときだけ、理由が必須
 
 **3.2 値引き率**（`docs/ideas/markdown-logic.md` と同じ）
 
 1. F ＝ その日のいつもの見込み（3.1の4）
-2. D ＝ F × s(時刻) × 実際の天気の倍率（予報と違う雨なら `actualRainFactor`、それ以外は1）
+2. D ＝ F × s(時刻) × w。w ＝ `weatherFactor`[今日の実際] ÷ `weatherFactor`[今日の予報]
+   - 予報どおりなら w＝1（雨の分は、前の日にもう少なく作っている）。予報より悪いときだけ値引きが深くなる
+   - 画面Aには「明日の予報」、画面Bには「今日の予報と実際」を分けて表示する
 3. 候補 d ごとに：売れる数 ＝ min（R、D × lift[d]）、売れ残り ＝ R − 売れる数
 4. V(d) ＝ 売れる数 × 定価 ×（1 − d）− 売れ残り ×（重さ × `disposalFeePerKg` ＋ `wastePenaltyPerUnit`）− `lambda` × d × 定価 × min（R、D）
 5. V が最大の d を選ぶ。ただし、0.5は閉店前60分だけ、2回目は1回目より浅くしない、定価より上げない
 
 **3.3 12週の再現**
 
-1. 同じ seed で、84日×5店×10品目の「本当の需要」を作る：基準 × 曜日 × 天気 × 行事 × 誤差（±27%）
-2. **今のやり方**：作る数 ＝ 前年同日の売上（値引き分も含む）×（1＋誤差）× 作りすぎの係数 k。20時に残りを全部50%引き。売れ残りは廃棄。k は、廃棄率4.6%・値引き率7.9%になるように調整する
+1. 同じ seed で、84日×5店×10品目の「本当の需要」を作る：基準 × 曜日 × 天気 × 行事 ×（1＋`demandNoise` のばらつき）。日付は「0〜83日目」の整数で持つ
+2. **今のやり方**：作る数 ＝ 直近4週の同じ曜日の売上（値引き分も含む）×（1＋`todayForecastError` の誤差）× `todayOverCook`。20時に残りを全部50%引き。売れ残りは廃棄
+   - 誤差は「本当の需要」ではなく、今のやり方の予測の側に入れる（FreshFlow がその誤差に縛られないように）
+   - 「前年同日」は使わない（15か月分の履歴が要り、前年の作った数で頭打ちになった数字でもあるため）
+   - **調整は今夜、外で1回だけ行い、決まった2つの値を `params` に書く。**つまみ1つでは2つの目標に届かない。簡略化した確認では、誤差0.27だと廃棄4.5%のとき値引き約7.0%（R1の範囲外）、誤差0.20・k≈1.12で廃棄約4.6%・値引き約8.1%だった（目安）
 3. **FreshFlow**：作る数 ＝ 3.1の提案。18:30と閉店60分前に3.2で値引き。売れ残りは廃棄
 4. 両方とも同じ「本当の需要」を使う（比べるのは作り方と値引きだけ）
 5. 正味の金額 ＝（FreshFlowの粗利 − 今のやり方の粗利）×（1 − `cannibalisation`）（デッキ5枚目と同じ考え方）
+   - 再現は「全員が提案に従う」前提なので、デッキの約270万円（5店・12週）より大きく出る可能性がある（レビューの簡略版では約400万〜500万円、未確認）。画面Cの主な数字は、デッキの式（廃棄−20%、値引き−15%を半分で計上、共食い25%）の計算機にし、既定値で約270万円にする。再現の結果を出すときは差を説明する
+7. 売り切れ：18時前に売り切れた品目・日の数を、両方のやり方で数える（`soldOutBefore18Days`）
 6. 作業時間 ＝ 今のやり方：`todayStickerMinutes`。FreshFlow：`freshflowFixedMinutes` ＋ シールの枚数 × `secondsPerSticker` ÷ 60
 
 ### 4. 正解例（テストにする）
@@ -165,13 +177,17 @@ interface ReplayResult {    // 12週の再現の結果
 | C2 | C1に予約3（`pool`） | 42.5 ＋ 3 × 0.3 ＝ 43.4 → 提案43 |
 | C3 | C1に予約3（`pickup`） | 42.5 ＋ 3 ＝ 45.5 → 提案46 |
 | C4 | 平均20、晴れ、予約30（`pool`） | max（30、20 ＋ 9）＝ 30 → 提案30 |
-| M1 | 18:30、残り8、F 40、s 0.25、実際に雨（0.6）→ D 6 | 20%を選ぶ（V：0%＝2,331円、20%＝2,428円、30%＝2,050円） |
+| M1 | 18:30、残り8、F 40、s 0.25、予報くもり・実際は大雨（w＝0.6）→ D 6 | 20%を選ぶ（V：0%＝2,331円、20%＝2,428円、30%＝2,050円） |
 | M2 | 18:30、残り3、F 20、s 0.25、晴れ → D 5 | 0%（V＝1,194円） |
-| M3 | 20:00、残り5、F 40、s 0.10、雨 → D 2.4、1回目は20% | 30%を選ぶ（20%＝975円、30%＝1,039円、50%＝876円） |
+| M3 | 20:00、残り5、F 40、s 0.10、予報くもり・実際は大雨（w＝0.6）→ D 2.4、1回目は20% | 30%を選ぶ（20%＝975円、30%＝1,039円、50%＝876円） |
 | M4 | 18:30、残り10、D 4.5、`lambda` 0、`wastePenaltyPerUnit` 200 | 50%のVが最大（1,990円）でも、18:30なので選べず30%（1,594円）を選ぶ |
-| R1 | 今のやり方の12週の再現 | 廃棄率 4.6%±0.5%、値引き率 7.9%±0.8% |
+| S1 | **デモの場面**：平均50、明日は雨の予報 → 提案43。当日18:30、残り10、予報は雨・実際は大雨（w＝0.6÷0.85≈0.706）→ D 7.5 | 20%を選ぶ（V：0%＝2,914円、20%＝3,035円、30%＝2,562円） |
+| S2 | S1と同じだが、実際の天気が予報どおりの雨（w＝1）→ D 10.6 | 0%（V：0%＝3,980円、20%＝2,985円）。雨の分は前の日に少なく作っているので、値引きしない |
+| R1 | 今のやり方の12週の再現（今夜決めた2つの値で） | 廃棄率（原価） 4.6%±0.5%、値引き率 7.9%±0.8% |
 
 注：デッキのノートは「42」と書いていますが、この仕様では四捨五入で43です。どちらに合わせるかはチームで決めます。
+
+注：台本（`docs/pitch-script-day2.md` §4）の「8個残り、雨が降ってきた → 20%引き」は、この計算では「値引きなし」になります。台本はS1（「10個残り、予報より強い雨」）に合わせて直す必要があります。
 
 ### 5. 模擬データ
 
@@ -180,7 +196,7 @@ interface ReplayResult {    // 12週の再現の結果
 | 店 | 5店。豊中店（それ以外のチーフ）、経験のあるチーフの店2つ、それ以外の店2つ。areaId は2つ | Exh. 5、p.2。店名は豊中以外は仮名 |
 | 商品 | 上位10品目：唐揚げ、寿司盛り合わせ、幕の内弁当、のり弁、コロッケ、ポテトサラダ、焼き鳥、天ぷら盛り合わせ、海鮮丼、おにぎりセット。定価298〜598円 | 仮定 |
 | 売上の履歴 | 12か月の日別。上位10品目の売上が1店1日 約52.2万円 × 0.4 になるように基準を決める | Exh. 7、`top10Share`（仮定） |
-| 天気 | 雨の予報の日は3割。予報が外れる日は1割 | 仮定 |
+| 天気 | 雨の予報の日は3割。予報が外れる日は1割（そのうち半分は予報より悪い） | 仮定 |
 | 行事 | 地域ごとに月2回。うち半分は毎年ある行事 | 仮定 |
 | 予約 | 品目ごとに1日0〜5件 | 仮定 |
 
@@ -194,17 +210,17 @@ The TypeScript block above is the contract: master data (`Item`, `Store`), input
 
 ### 2. Parameters
 
-All numbers live in one `params` object (table above): case-based values (cost rate 0.52 from the 48% margin, Exh. 7; ¥95/kg, Exh. 8; ±27%, Exh. 5; today's 4.6% waste and 7.9% markdowns, Exh. 7; ≈¥522k deli sales a store a day) and assumptions (rain factors, event factor, s(t), lift, λ, new-shopper share, override threshold, minutes). `preorderMode` and `wastePenaltyPerUnit` await team decisions.
+All numbers live in one `params` object (table above): case-based values (cost rate 0.52 from the 48% margin, Exh. 7; ¥95/kg, Exh. 8; ±27%, Exh. 5; today's 4.6% waste and 7.9% markdowns, Exh. 7; ≈¥522k deli sales a store a day) and assumptions (weather factors, event factor, s(t), lift, λ, new-shopper share, override threshold, minutes, closing time 21:00). Calibration knobs: `todayForecastError` (0.20–0.27, guided by ±27%) and `todayOverCook`; set both tonight offline. `preorderMode`, `wastePenaltyPerUnit` and `rounding` (half-up gives 43; the deck says 42) await team decisions.
 
 ### 3. Calculations
 
-- **Cooking:** observed demand = full-price sales (+ weight × markdown sales, default 0), corrected for sell-outs before 18:00 by ÷(1 − s(sell-out time)); usual = last-4-same-weekday average × weather × event; suggestion = round(max(pre-orders, usual + pre-orders × new-shopper share)) in pool mode, or round(usual + pre-orders) in pickup mode. Overrides beyond the threshold require a reason.
-- **Markdowns:** as in `docs/ideas/markdown-logic.md` (D = F × s(t) × actual weather; V(d); pick the max; 50% only in the last 60 minutes; never shallower in round 2; never above normal price).
-- **12-week replay:** one seeded "true demand" for 84 days × 5 stores × 10 items; today's way (last-year sales × noise × over-cooking factor k, half price at 20:00, k calibrated to 4.6% waste / 7.9% markdowns) vs FreshFlow (suggested amounts, two markdown checks) on the same demand; net = gross-profit difference × (1 − 25%); minutes = 60 today vs 14 + stickers × 10 s.
+- **Cooking:** observed demand = full-price sales (+ weight × markdown sales, default 0), corrected for sell-outs before 18:00 by ÷(1 − s(sell-out time)); usual = last-4-same-weekday average × weatherFactor[tomorrow's forecast] × event; suggestion = round(max(pre-orders, usual + pre-orders × new-shopper share)) in pool mode, or round(usual + pre-orders) in pickup mode. Any change shows the reason chips; a change beyond the threshold makes a reason required.
+- **Markdowns:** as in `docs/ideas/markdown-logic.md` (D = F × s(t) × w, where w = weatherFactor[actual today] ÷ weatherFactor[forecast today], so rain that was forecast gives w = 1; V(d); pick the max; 50% only in the last 60 minutes; never shallower in round 2; never above normal price).
+- **12-week replay:** one seeded "true demand" for 84 days (integer day index) × 5 stores × 10 items; today's way (last-4-same-weekday sales including markdowns × today's forecast error × over-cook factor, half price at 20:00) vs FreshFlow (suggested amounts, checks at 18:30 and 20:00) on the same demand. The forecast error belongs to today's way, not to true demand; no last-year data. One knob cannot hit both 4.6% waste and 7.9% markdowns (a simplified check: error 0.27 gives ≈7.0% markdowns at 4.5% waste; error 0.20 with k ≈ 1.12 gives ≈4.6% / 8.1%), so calibrate two knobs tonight. Waste rate uses cost only (as Exh. 7). Net = gross-profit difference × (1 − 25%); full adherence may exceed the deck's ≈¥2.7m, so screen C leads with the deck-formula calculator (default ≈¥2.7m). Also count sell-outs before 18:00. Minutes = 60 today vs 14 + stickers × 10 s.
 
 ### 4. Known answers (tests)
 
-C1–C4 (cooking), M1–M4 (markdowns) and R1 (calibration) in the table above. Note: the deck says "42" for 50 × 0.85; this spec rounds to 43 — the team picks one.
+C1–C4 (cooking), M1–M4 (markdowns), S1–S2 (the demo scene: forecast rain, 10 left at 18:30, heavier rain than forecast → 20%; rain as forecast → 0%) and R1 (calibration) in the table above. The script's "8 left, it started raining → 20%" gives 0% under this spec, so the script should follow S1. Note: the deck says "42" for 50 × 0.85; this spec rounds to 43 — the team picks one.
 
 ### 5. Mock data
 

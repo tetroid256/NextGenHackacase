@@ -43,9 +43,9 @@ Diagrams use Mermaid, which GitHub renders. / 図は Mermaid で書いていま�
 |---|---|---|---|---|---|
 | F1 | 模擬データの生成（seed付き、ケースの数字に合わせる） | 必須 | Tech 2 | 適合、技術 | 今のやり方の廃棄率が約4.6%、値引き率が約7.9%になる |
 | F2 | 作る数の計算 | 必須 | Tech 2 | 技術 | 正解例C1・C2が合う |
-| F3 | 値引き率の計算 | 必須 | Tech 2 | 技術 | 正解例M1〜M3が合う |
-| F4 | 画面A：チーフの計画（上位10品目、提案と理由1行、変えたら理由を1タップ） | 必須 | Tech 1 | 新しさ、使いやすさ | 数を±15%以上変えると理由ボタンが出る |
-| F5 | 画面B：18:30の数え（＋−）と値引きの提案、「実際に雨」スイッチ | 必須 | Tech 1 | 使いやすさ、適合 | 唐揚げ残り8で20%、雨スイッチで提案が変わる |
+| F3 | 値引き率の計算 | 必須 | Tech 2 | 技術 | 正解例M1〜M4と、デモの場面S1・S2が合う |
+| F4 | 画面A：チーフの計画（上位10品目、提案と理由1行、変えたら理由を1タップ） | 必須 | Tech 1 | 新しさ、使いやすさ | 数を変えると理由のチップが必ず出る。15%以上なら理由が必須 |
+| F5 | 画面B：18:30の数えと値引きの提案。「今日の予報／実際」の表示と、実際の天気の切り替え | 必須 | Tech 1 | 使いやすさ、適合 | 正解例S1・S2が画面で再現できる（唐揚げ残り10：予報どおりの雨で0%、予報より強い雨で20%） |
 | F6 | 画面C：12週の再現（今のやり方とFreshFlowを同じ需要で比べる） | 必須 | Tech 2（画面はTech 1） | 適合、技術 | 廃棄・値引き・正味の金額・分が並ぶ |
 | F7 | シールの印刷プレビュー | 必須 | Tech 1 | 使いやすさ | 品目・値引き後の価格・時刻が出る |
 | F8 | パラメーターのスライダー（共食い、廃棄の削減など） | できれば① | Tech 1 | プレゼン、技術 | 動かすと画面Cの結果が変わる |
@@ -83,6 +83,9 @@ Diagrams use Mermaid, which GitHub renders. / 図は Mermaid で書いていま�
 - [ ] 技術：React（Vite）か、HTML＋JS か
 - [ ] 提出物：URL、録画、発表スライドのうち何が必要か（2日目のフォームで確認）
 - [ ] 録画の予備を、誰がいつ撮るか
+- [ ] 作る数の丸め：四捨五入の43か、デッキの42か（`data-and-calc.md` の `rounding`）
+- [ ] 今のやり方の調整の2つの値（`todayForecastError`、`todayOverCook`）を、今夜外で計算して決める（Tech 2）
+- [ ] 台本（`docs/pitch-script-day2.md` §4）の18:30の場面を、正解例S1（「10個残り、予報より強い雨 → 20%」）に合わせて直す
 
 ---
 
@@ -107,9 +110,9 @@ Judging (Day 2): case adherence 25%, innovation 20%, technical 20%, UX 15%, pres
 |---|---|---|---|---|
 | F1 | Seeded mock data matched to case numbers | Must | Tech 2 | Today's way gives ≈4.6% waste, ≈7.9% markdowns |
 | F2 | Cooking calculation | Must | Tech 2 | C1, C2 pass |
-| F3 | Markdown calculation | Must | Tech 2 | M1–M3 pass |
-| F4 | Screen A: chief's plan, one-line reasons, one-tap override reason | Must | Tech 1 | Reason buttons appear at ±15% change |
-| F5 | Screen B: 18:30 count (+/−), markdown suggestion, rain switch | Must | Tech 1 | Karaage 8 left → 20%; rain changes it |
+| F3 | Markdown calculation | Must | Tech 2 | M1–M4 and the demo scene S1–S2 pass |
+| F4 | Screen A: chief's plan, one-line reasons, one-tap override reason | Must | Tech 1 | Reason chips always appear on a change; a reason is required at 15%+ |
+| F5 | Screen B: 18:30 count, markdown suggestion, today's forecast vs actual weather with a switch | Must | Tech 1 | S1/S2 on screen: karaage 10 left, rain as forecast → 0%, heavier rain → 20% |
 | F6 | Screen C: 12-week replay, today's way vs FreshFlow on the same demand | Must | Tech 2 (UI Tech 1) | Waste, markdowns, net yen, minutes shown |
 | F7 | Sticker print preview | Must | Tech 1 | Item, price, time shown |
 | F8 | Parameter sliders | Stretch 1 | Tech 1 | Moving them changes screen C |
@@ -121,4 +124,4 @@ Judging (Day 2): case adherence 25%, innovation 20%, technical 20%, UX 15%, pres
 
 ### 4. Schedule, 5. Rules, 6. Decisions
 
-See the Japanese sections: feature freeze at 15:00; `app/` folder, GitHub Pages; one branch per feature, PR reviewed by the other Tech member; agree before changing types; all numbers in one `params` object. Decisions tonight: scope, pre-order mode (PR #6), shopper screen, AI text, React vs plain JS, required submission items, who records the backup video.
+See the Japanese sections: feature freeze at 15:00; `app/` folder, GitHub Pages; one branch per feature, PR reviewed by the other Tech member; agree before changing types; all numbers in one `params` object. Decisions tonight: scope, pre-order mode (PR #6), shopper screen, AI text, React vs plain JS, required submission items, who records the backup video. New decisions: rounding (43 half-up vs the deck's 42); the two calibration values, computed tonight offline; and changing the script's 18:30 scene to known answer S1 ("10 left, heavier rain than forecast → 20%").
