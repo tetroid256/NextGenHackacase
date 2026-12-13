@@ -21,6 +21,13 @@
 `plan.mp4` (about 20 s) and `count.mp4` (about 25 s) are recordings of the real store app (`app/final/store/`) with simulated data. Each tap shows a red ring, the cursor is drawn large, a yellow box marks the result, and a caption says what happens. Both are embedded in slides 4 and 5: **click the video to play** it during the talk.
 店のアプリを実際に操作して録画したものです（模擬データ）。タップした場所に赤い輪、大きめのカーソル、結果を黄色の枠で囲み、何が起きたかを字幕で出しています。スライド4・5に埋め込み済みで、発表中は**動画をクリックすると再生**されます。
 
+GIF versions for READMEs and chat: `plan.gif` and `count.gif` (800 × 500, 8 fps, loop).
+README やチャットに貼る用の GIF：`plan.gif`・`count.gif`（800×500、8コマ/秒、くり返し）。
+
+| plan.gif | count.gif |
+|---|---|
+| ![plan](plan.gif) | ![count](count.gif) |
+
 ## Rebuild / 作り直す
 
 1. Serve `app/final/` (for example `python -m http.server 8768 --directory app/final`).
