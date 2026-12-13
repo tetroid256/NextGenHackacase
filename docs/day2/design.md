@@ -129,7 +129,7 @@ classDiagram
 - 状態は localStorage に保存（リロードしても消えない）。/ State lives in localStorage.
 - AIの文章（できれば④）は `reasonText` を作る部分だけを差し替える。失敗したら決まった文。/ AI text (stretch 4) only replaces how `reasonText` is written; template fallback.
 
-**フォルダ構成（案）/ Folder layout (draft)**
+**1つのデモのフォルダ内の構成の例（`app/demos/<ID>/` の中。決まりは `app/README.md`）/ Example layout inside one demo folder (rules: `app/README.md`)**
 
 ```text
 app/

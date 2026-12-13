@@ -69,8 +69,8 @@ Diagrams use Mermaid, which GitHub renders. / 図は Mermaid で書いていま�
 
 ### 5. 作業のルール（案）
 
-- フォルダ：`app/`（README の構成どおり）。公開は GitHub Pages。
-- ブランチ：1機能1ブランチ（例：`tech1/screen-a`）。`main` へのマージは PR で、もう1人のTechが見る。
+- **フォルダとブランチは `app/README.md` の決まりに従う**（12月13日、メンバーそれぞれがデモを作ることに決定）：デモは `app/demos/<ID>/`、ブランチは `demo/<ID>`（ID は `business`、`marketing`、`tech1`、`tech2`）。自分のフォルダの中だけの変更は自分でマージしてよい。外に触れる変更は、もう1人が見てからマージする。
+- 公開は GitHub Pages など（各デモが自分で決める）。
 - 型（`data-and-calc.md` §1）を変えるときは、2人で合意してから。
 - 15:00以降は新しい機能を入れない。
 - 数字は `params` の1か所にまとめ、画面に直接書かない。
@@ -131,4 +131,4 @@ Judging (Day 2): case adherence 25%, innovation 20%, technical 20%, UX 15%, pres
 
 ### 4. Schedule, 5. Rules, 6. Decisions
 
-See the Japanese sections: feature freeze at 15:00; `app/` folder, GitHub Pages; one branch per feature, PR reviewed by the other Tech member; agree before changing types; all numbers in one `params` object. Decisions tonight: scope, pre-order mode (PR #6), shopper screen, AI text, React vs plain JS, required submission items, who records the backup video. Decided (13 Dec): using an LLM (including ai&) is each competition entry's choice, not a team rule (old F11 left to entries; this session's entry uses none and shows "AI" as factors learned from history and run as rules, F13); no cost floor; the demo weather scene is known answer S1 (script updated); the demo app comes from an in-team competition: each AI agent picks a stance and decides what to show and how, matching only scene S1/S2 and the team rules (`agent-brief.md`). Still open: rounding (43 half-up vs the deck's 42); the two calibration values, computed tonight offline; and changing the script's 18:30 scene to known answer S1 ("10 left, heavier rain than forecast → 20%").
+See the Japanese sections: feature freeze at 15:00; folders and branches follow `app/README.md` (each member builds a demo in `app/demos/<ID>/` on branch `demo/<ID>`; self-merge inside your own folder, review for anything outside); agree before changing types; all numbers in one `params` object. Decisions tonight: scope, pre-order mode (PR #6), shopper screen, AI text, React vs plain JS, required submission items, who records the backup video. Decided (13 Dec): using an LLM (including ai&) is each competition entry's choice, not a team rule (old F11 left to entries; this session's entry uses none and shows "AI" as factors learned from history and run as rules, F13); no cost floor; the demo weather scene is known answer S1 (script updated); the demo app comes from an in-team competition: each AI agent picks a stance and decides what to show and how, matching only scene S1/S2 and the team rules (`agent-brief.md`). Still open: rounding (43 half-up vs the deck's 42); the two calibration values, computed tonight offline; and changing the script's 18:30 scene to known answer S1 ("10 left, heavier rain than forecast → 20%").
