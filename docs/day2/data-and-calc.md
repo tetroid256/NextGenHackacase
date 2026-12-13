@@ -173,7 +173,7 @@ interface ReplayResult {    // 12週の再現の結果
 2. 推定に使った日数を一緒に返す（画面に「過去52回の雨の日から推定：×0.86」と出す）
 3. 推定した値は、`params` の値（0.85 など）に近くなるはず。模擬データはその値から作っているので当然で、「本物のデータでは、同じ計算で店ごとの値が出る」とだけ言う
 4. 本物では、10年分のデータで重回帰などを一度回して係数を出し、店ではその係数を使ったルールベースの式で動かす。チーフの修正理由がたまったら、係数を見直す（例：運動会の前日は+10%）
-5. LLM は使わない
+5. この計算は LLM なしで動く（LLM を使うかはエントリーごとの判断。`agent-brief.md` §2）
 
 ### 4. 正解例（テストにする）
 
@@ -225,7 +225,7 @@ All numbers live in one `params` object (table above): case-based values (cost r
 - **Cooking:** observed demand = full-price sales (+ weight × markdown sales, default 0), corrected for sell-outs before 18:00 by ÷(1 − s(sell-out time)); usual = last-4-same-weekday average × weatherFactor[tomorrow's forecast] × event; suggestion = round(max(pre-orders, usual + pre-orders × new-shopper share)) in pool mode, or round(usual + pre-orders) in pickup mode. Any change shows the reason chips; a change beyond the threshold makes a reason required.
 - **Markdowns:** as in `docs/ideas/markdown-logic.md` (D = F × s(t) × w, where w = weatherFactor[actual today] ÷ weatherFactor[forecast today], so rain that was forecast gives w = 1; V(d); pick the max; 50% only in the last 60 minutes; never shallower in round 2; never above normal price).
 - **12-week replay:** one seeded "true demand" for 84 days (integer day index) × 5 stores × 10 items; today's way (last-4-same-weekday sales including markdowns × today's forecast error × over-cook factor, half price at 20:00) vs FreshFlow (suggested amounts, checks at 18:30 and 20:00) on the same demand. The forecast error belongs to today's way, not to true demand; no last-year data. One knob cannot hit both 4.6% waste and 7.9% markdowns (a simplified check: error 0.27 gives ≈7.0% markdowns at 4.5% waste; error 0.20 with k ≈ 1.12 gives ≈4.6% / 8.1%), so calibrate two knobs tonight. Waste rate uses cost only (as Exh. 7). Net = gross-profit difference × (1 − 25%); full adherence may exceed the deck's ≈¥2.7m, so screen C leads with the deck-formula calculator (default ≈¥2.7m). Also count sell-outs before 18:00. Minutes = 60 today vs 14 + stickers × 10 s.
-- **Learned rules (§3.4):** estimate the weather, weekday and event factors from the 12-month mock history (e.g. mean on rain days ÷ mean on clear days, same weekday, no event) and return the days used, for "from 52 past rain days: ×0.86". The estimates land near `params` because the mock data is built from them; say only that real data gives store-specific values by the same calculation. In the pilot, regression runs once on years of history and stores run on the resulting rule; chiefs' reasons later revise the factors. No LLM.
+- **Learned rules (§3.4):** estimate the weather, weekday and event factors from the 12-month mock history (e.g. mean on rain days ÷ mean on clear days, same weekday, no event) and return the days used, for "from 52 past rain days: ×0.86". The estimates land near `params` because the mock data is built from them; say only that real data gives store-specific values by the same calculation. In the pilot, regression runs once on years of history and stores run on the resulting rule; chiefs' reasons later revise the factors. The calculation needs no LLM (whether to use one is each entry's choice; `agent-brief.md` §2).
 
 ### 4. Known answers (tests)
 
