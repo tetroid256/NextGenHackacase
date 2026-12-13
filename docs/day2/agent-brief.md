@@ -36,13 +36,13 @@ Status: **draft for the team to change**. The brief for our in-team demo competi
 
 | 決まり | 中身 |
 |---|---|
-| **LLM は使わない** | 生成AIのAPI（ai& を含む）を呼ばない。「AI」は、過去のデータから係数やパターンを学び、店ではルールベースの式で動かす、という形で見せる（本物では10年分のデータで一度学習し、結果を式にする） |
+| LLM は使っても使わなくてもよい | 生成AIのAPI（ai& を含む）を使うかは、エントリーごとに決めて README に理由を書く。使う場合は：①APIキーを公開されるコードに書かない（中継を置くか、事前に生成して保存する）②数字は計算が出し、LLMには作らせない ③APIが止まっても画面が壊れない（決まった文に切り替える）④デモの場面S1・S2の答えを変えない。使わない場合の例：過去のデータから係数を学び、店ではルールベースの式で動かす |
 | 値引き | 候補は 0／20／30／50%。50%は閉店前60分（20:00以降）だけ。**定価より上げない** |
 | 原価の下限は置かない | 作った原価はもう戻らないので、原価より安くても、捨てるより売ったほうが得 |
 | 半額で売れた分 | 需要に数えない |
 | 天気 | 作る数は**明日の予報**、値引きは**今日の実際と今日の予報の差**で決める。予報どおりの雨なら、値引きを深くしない（雨の分は前の日に少なく作っている） |
 | 決めるのは人 | 提案はするが、チーフや担当者がいつでも変えられる。変えた理由を記録できる |
-| 作らない | 客向けの予約画面、LLM、ログイン、サーバー、データベース、実在のPOSや天気APIへの接続、画面上の電子棚札、音声入力 |
+| 作らない | 客向けの予約画面、ログイン、サーバー、データベース、実在のPOSや天気APIへの接続、画面上の電子棚札、音声入力 |
 
 ### 3. 全員が再現するデモの場面
 
@@ -80,7 +80,7 @@ Status: **draft for the team to change**. The brief for our in-team demo competi
 ### 6. 足切りと採点
 
 **足切り（ここを通らない案は採点しない）**
-- [ ] §2 の決まりを守っている（LLM、サーバー、APIキーを使っていない、定価より上げない、など）
+- [ ] §2 の決まりを守っている（サーバーを使っていない、公開されるコードにAPIキーがない、定価より上げない、など）
 - [ ] デモの場面S1・S2を、画面の操作で再現できる
 - [ ] 画面の数字がすべて計算から出ている
 - [ ] テストが通る
@@ -131,7 +131,7 @@ You are entering a competition to build, **from the concept up**, the hackathon 
 
 ### 2. Team decisions (follow them)
 
-No LLM (no generative-AI API, including ai&; show "AI" as patterns learned from history and run as transparent rules — in the pilot, learn once from years of data and turn the result into a rule). Markdowns 0/20/30/50%, 50% only in the last 60 minutes, never above normal price. No cost floor (cooked food is sunk cost). Half-price sales are not demand. Weather: cooking uses tomorrow's forecast; markdowns use the gap between today's actual and forecast, so forecast rain does not deepen the discount. People decide and can record why they changed a number. Out of scope: shopper pre-order screen, LLM, login, server, database, real POS or weather APIs, on-screen digital labels, voice input.
+An LLM (including ai&) is optional: each entry decides and explains why in its README. If used: no API key in shipped code (use a small relay or pre-generate), numbers come from calculations never from the LLM, the screen survives an API failure (fall back to fixed text), and S1/S2 answers stay the same. Without one, an example is to learn factors from history and run them as transparent rules. Markdowns 0/20/30/50%, 50% only in the last 60 minutes, never above normal price. No cost floor (cooked food is sunk cost). Half-price sales are not demand. Weather: cooking uses tomorrow's forecast; markdowns use the gap between today's actual and forecast, so forecast rain does not deepen the discount. People decide and can record why they changed a number. Out of scope: shopper pre-order screen, login, server, database, real POS or weather APIs, on-screen digital labels, voice input.
 
 ### 3. Shared demo scene
 
@@ -149,7 +149,7 @@ Any stack, but a static site with no server (no PWA/service worker; with Vite us
 
 ### 6. Gate and scoring
 
-- **Gate:** follows §2; S1/S2 reproduce through the screens; no hand-written numbers; tests pass; works offline; README has all eight items.
+- **Gate:** follows §2 (no server, no API key in shipped code, never above normal price); S1/S2 reproduce through the screens; no hand-written numbers; tests pass; works offline; README has all eight items.
 - **Scoring** (0–10 per item, weighted): **stance and showing** 25 (reads Day 1 right, picks what the demo must show, lands it in 50 seconds, coherent feature choices), case adherence 20, innovation 20, technical and structure 20, UX and readability 10, personal preference 5. We expect to merge good features or structure from runners-up into the winner.
 
 ### 7. Don'ts
