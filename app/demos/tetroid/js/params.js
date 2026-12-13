@@ -23,6 +23,8 @@
     todayStickerMinutes: 60,        // middle of 50–70 min (Exh. 5)
     freshflowFixedMinutes: 14,      // assumption (docs/proposals/technical.md)
     secondsPerSticker: 10,          // assumption
+    countSecondsPerItem: 20,        // counting one item at the shelf (assumption)
+    newWorkLimitMinutes: 30,        // 0.5 staff hours a store a day (Exh. 9)
     todayOverCook: 1.12,            // today's habit: cook a bit above last weeks (assumption)
     todayHalfPriceSlot: '20:30',    // case p.2: half-price stickers at 8:30 p.m.
     // Deck-formula value calculator (deck slide 5). Yen per year, Exh. 1 / Exh. 6

@@ -174,8 +174,14 @@
       cookedToday: Math.round(E.mean(prev.map(function (x) { return x.full + x.md; })) * P.todayOverCook) };
   }
 
+  // Stores in the same area as the demo store (who receives a shared reason)
+  function nearbyStores() {
+    var home = stores.filter(function (x) { return x.id === scene.store; })[0];
+    return stores.filter(function (x) { return x.area === home.area && x.id !== home.id; });
+  }
+
   FF.mock = { items: items, stores: stores, data: data, scene: scene, TODAY: TODAY,
     learnRules: learnRules, scorecard: scorecard, overrideLog: overrideLog,
-    lastFour: lastFour, sceneDayDemand: sceneDayDemand, yesterday: yesterday, pastNight: pastNight,
+    lastFour: lastFour, nearbyStores: nearbyStores, sceneDayDemand: sceneDayDemand, yesterday: yesterday, pastNight: pastNight,
     item: function (id) { return items.filter(function (x) { return x.id === id; })[0]; } };
 })(window.FF = window.FF || {});
