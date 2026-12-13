@@ -7,6 +7,24 @@
 > **まず [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) を読んでください（1枚・日英）。** 追いつくには [docs/progress.md](docs/progress.md)、スライド全文は [docs/pitch-deck.md](docs/pitch-deck.md)。
 > Read [TEAM-AGREEMENT.md](TEAM-AGREEMENT.md) first. To catch up: [docs/progress.md](docs/progress.md). Full slide text: [docs/pitch-deck.md](docs/pitch-deck.md).
 
+## ▶ デモを開く / Open the demo (GitHub Pages)
+
+| | 日本語 | English |
+|---|---|---|
+| 入口 / Start | [app/final](https://tetroid256.github.io/NextGenHackacase/app/final/) | [app/final](https://tetroid256.github.io/NextGenHackacase/app/final/) |
+| 店のアプリ / Store app | [明日の計画](https://tetroid256.github.io/NextGenHackacase/app/final/store/#/plan) ・ [値引き](https://tetroid256.github.io/NextGenHackacase/app/final/store/#/count) ・ [閉店の記録](https://tetroid256.github.io/NextGenHackacase/app/final/store/#/close) | [Plan](https://tetroid256.github.io/NextGenHackacase/app/final/store/?lang=en#/plan) · [Markdowns](https://tetroid256.github.io/NextGenHackacase/app/final/store/?lang=en#/count) · [Closing log](https://tetroid256.github.io/NextGenHackacase/app/final/store/?lang=en#/close) |
+| デモの場面 S1 / Demo scene S1 | [チーフが48に](https://tetroid256.github.io/NextGenHackacase/app/final/store/#/plan?embed=1&preset=s1) ・ [予報より強い雨で20%引き](https://tetroid256.github.io/NextGenHackacase/app/final/store/#/count?embed=1&preset=count-s1) | [Chief sets 48](https://tetroid256.github.io/NextGenHackacase/app/final/store/?lang=en#/plan?embed=1&preset=s1) · [Heavier rain → 20% off](https://tetroid256.github.io/NextGenHackacase/app/final/store/?lang=en#/count?embed=1&preset=count-s1) |
+| 発表用 / Pitch | [発表用ページ](https://tetroid256.github.io/NextGenHackacase/app/final/pitch/) | [Pitch pages](https://tetroid256.github.io/NextGenHackacase/app/final/pitch/?lang=en) |
+| テスト / Tests | [計算のテスト（22件）](https://tetroid256.github.io/NextGenHackacase/app/final/tests/) | [Known-answer tests](https://tetroid256.github.io/NextGenHackacase/app/final/tests/) |
+
+| 明日の計画（チーフ） / Tomorrow's plan | 18:30の値引き（夜の担当） / 18:30 markdowns |
+|---|---|
+| ![plan](app/final/pitch/deck/plan.gif) | ![markdowns](app/final/pitch/deck/count.gif) |
+
+デモの場面のリンクは保存しない表示です。店のアプリは、自分で操作した内容をその端末に保存します。
+
+発表スライド（3分・英語）：[`app/final/pitch/deck/FreshFlow-pitch.pptx`](app/final/pitch/deck/FreshFlow-pitch.pptx)。データはすべて模擬です。 / Pitch deck (3 min, English) in the same folder. All data is simulated.
+
 ## 方針（12月12日にチームで合意。詳しくは TEAM-AGREEMENT.md）
 
 - 対象：惣菜売場。勘で作りすぎ、19時以降に1人の担当が勘で値引きしている（惣菜の値引き＋廃棄は年20億円）

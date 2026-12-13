@@ -1,5 +1,11 @@
 # FreshFlow — final demo / 最終版デモ
 
+**Live (GitHub Pages):** [入口 / Start](https://tetroid256.github.io/NextGenHackacase/app/final/) · [店のアプリ / Store app](https://tetroid256.github.io/NextGenHackacase/app/final/store/) ([English](https://tetroid256.github.io/NextGenHackacase/app/final/store/?lang=en)) · [発表用 / Pitch](https://tetroid256.github.io/NextGenHackacase/app/final/pitch/) ([English](https://tetroid256.github.io/NextGenHackacase/app/final/pitch/?lang=en)) · [テスト / Tests](https://tetroid256.github.io/NextGenHackacase/app/final/tests/)
+
+| 明日の計画 / Tomorrow's plan | 18:30の値引き / 18:30 markdowns |
+|---|---|
+| ![plan](pitch/deck/plan.gif) | ![markdowns](pitch/deck/count.gif) |
+
 `app/final/` has two parts that share the same calculations and data (`js/`):
 `app/final/` は、同じ計算とデータ（`js/`）を使う2つの部分に分かれています。
 
