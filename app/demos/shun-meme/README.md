@@ -1,137 +1,105 @@
-# FreshFlow — Store Tablet Prototype
+# FreshFlow — Store Tablet Prototype (ID: `shun-meme`)
 
-Case 02 "Beyond the Shelf" Day-2 demo app.
-**No build step, zero dependencies, works offline** — a plain static folder.
+**Branch:** `shun-meme/freshflow-app` · **Merged to `main` via PR #22** · **Live:** https://tetroid256.github.io/NextGenHackacase/app/demos/shun-meme/ · https://shun-meme.github.io/freshflow/
 
-> New here? Read **[GUIDE.md](GUIDE.md)** — a simple, step-by-step user guide.
+Zero-build, zero-dependency static app. Runs from `file://` with Wi-Fi off.
 
-- Tomorrow's cooking plan (weather × events × pre-orders; half-price sales never count as demand)
-- 18:30 markdown pricing (0 / 20 / 30 / 50%, 50% only in the final hour)
-- A 12-week replay: today's way vs FreshFlow on identical demand
-- Self-test: the spec's known answers (C1–C4 / M1–M4 / S1–S2 / R1)
-- An 80-second guided demo
+| Plan (S1: 43 → 48, local event) | Price (S1: heavier rain → 20% off) |
+|---|---|
+| ![plan](screenshots/1-plan-s1.png) | ![price](screenshots/3-price-s1-heavier-rain-20.png) |
 
-## Open it
+| S2: rain as forecast → no discount | 12-week replay | Self-test |
+|---|---|---|
+| ![s2](screenshots/4-price-s2-rain-no-discount.png) | ![replay](screenshots/6-12-week-replay.png) | ![test](screenshots/7-self-test.png) |
 
-Simplest:
+---
 
-```bash
-# open index.html in a browser — file:// works
-xdg-open index.html
+## 1. スタンスと見せどころ (stance & what we show)
+
+スタンスは **④「同じ夜をやり直す」× ③「本部・CFO」**。豊中の夜を今のやり方と FreshFlow で重ね、それを**同じ需要のまま12週間に伸ばして**「いくら得か」まで証明します。1日目の議論のうち「ベースラインの数字はどこから来るのか」「AIは何をしているのか」に、**校正済みの再現（R1）と画面内セルフテスト**で答えるのが見せどころです。
+
+審査員の質問への答えは §6 の対応表のとおり（Q1→画面A/B、Q2→レシート cards、Q3→Self-test タブ）。
+
+## 2. 構想 (3 lines)
+
+スーパーの惣菜担当は、翌日の仕込み数を勘で決めて売れ残り、夜に慌てて値引きし、それでも廃棄する。FreshFlow は夜に**定価販売だけから**翌日の数を提案し、18:30 に残りを**期待値で値引き**する。チーフの修正理由は1タップで記録され、近隣店に共有される。
+
+## 3. 機能 (features — built, and deliberately not built)
+
+**Built**
+
+- **① Plan tomorrow** — top-10 items: 4-week same-weekday full-price average × weather × event × pool pre-orders; AI suggestion; ± steppers; **reason chips on any change** (required at ±15%, optional below — scene S1's 43→48 records "Local event"); Record & share to the 5 area stores; area-intel hint (not auto-applied — the chief decides).
+- **② Price leftovers** — 18:30 / 20:00 rounds; expected value of 0/20/30/50% shown side by side (D = full-price demand till close × actual/forecast weather); one-tap override; round 2 never shallower; 50% gated to the final hour; sticker preview + print.
+- **③ 12-week replay** — same seeded demand for 5 stores × 12 weeks, today's way vs FreshFlow: waste, markdown, staff minutes, pre-18:00 sell-outs; weekly chart; slide-5 value calculator with sliders (floor ¥2.71M → ¥200M/yr; replay ceiling ¥6.27M).
+- **Self-test tab** — spec known answers C1–C4, M1–M4, S1–S2 + R1 calibration, run in-app and via Node (`node test/run.cjs` → ALL CHECKS PASS).
+- **80-second guided demo** + one-tap **Reset data**.
+
+**Deliberately not built (and why)**
+
+- Customer QR pre-order page — out of scope per `agent-brief.md` §2 (作らない list).
+- Live LLM — team decision logged 13 Dec: LLM optional per entry; this entry uses none and shows AI as factors learned from history, run as rules. Also keeps the demo fully offline (gate: Wi-Fi off).
+- In-app learning module (F13) — factors are calibrated **offline** to the case levels and frozen in `params.js`; an in-app re-fit was cut for the freeze. Stated as a limitation (§8).
+- Electronic shelf labels, login, server, real POS/weather API — brief §2.
+
+## 4. 構造 (structure & data flow)
+
+```
+params.js      すべての数字（ケース係数・校正値・シード）— 1か所
+engine.js      純粋関数のみ: 計画(Calculator A)・値引き(Calculator B)・slide-5式
+knownAnswers.js 仕様の既知の答え C/M/S/R1（自己テストの正解）
+mock.js        固定シードで世界を生成（5店×113日）＋12週リプレイ
+app.js         画面・イベント・デモ（計算は engine に委譲、UIは再描画のみ）
 ```
 
-Or serve it:
+Data flow: `mock.buildWorld()` → `mock.buildDemo()` (state) → screens read state → every click mutates state → `engine` recomputes → re-render. **Scaling:** 5 stores → 85 stores is `annualFromPilot()` (per-store net × 85/5 × 52/12); other chains are the same formula with their footfall — no code change, only inputs.
 
-```bash
-cd app/demos/shun-meme
-python3 -m http.server 8000
-# → http://localhost:8000
-```
+## 5. 特徴 (three things we beat others/existing systems on)
 
-On an iPad/tablet, open `http://<PC-IP>:8000` from the same network.
-No CDN, no API, no login, no server.
+1. **Same-demand A/B proof** — the only entry replaying 12 weeks with both strategies on identical demand, so the comparison is fair by construction (others compare one night, or don't simulate).
+2. **Every number is auditable on stage** — Self-test tab + Node runner + fixed seed: reload gives identical numbers; an LLM-based demo cannot promise that.
+3. **Complete operations workflow** — plan → reason capture → markdown with expected values → sticker print. The chief's evening is one screen, not a slide deck.
 
-## The 80-second demo (read-along script)
+## 6. 1日目の質問への答え (Day-1 Q&A mapping)
 
-Press the red **▶ 80-sec demo** button. It walks through this automatically; "Next" steps manually.
+| Day-1 question | Where this app answers it |
+|---|---|
+| Q1: 天気は今日のもの？明日のもの？ | **Twice, correctly**: plan uses **tomorrow's forecast** (Screen A banner, ×0.85); markdown uses **today's actual vs today's forecast** (Screen B weather switch — S1/S2 flip) |
+| Q2: 10年データがあればチェーン自身ができるのでは？ | Sales history has no "wanted count". **Half-price sales are excluded** (receipt card + `markdownDemandWeight: 0`), 4-week same-weekday average, chief reasons captured (Screen ① chips) — the chain's BI cannot do the last one |
+| Q3: では AI は何をしているのか？ | Transparent formula engine (self-test proves it) + calibrated replay; per team decision, LLM optional — ours runs rules learned from history, offline |
 
-| # | Screen | What it shows | Number |
-|---|---|---|---|
-| ① | Plan | Tomorrow: rain. Karaage 4-week avg 50, usual estimate 42.5, AI suggests 43 | 43 |
-| ② | Plan | Tomorrow is the school sports day. +7 → 50. Over 15%, so a reason is required | 50 |
-| ③ | Plan | Reason "Local event" — one tap | 1 tap |
-| ④ | Plan | Shared with the 5 stores in the Toyonaka area | 5 stores |
-| ⑤ | Markdown | Next day 18:30, 10 karaage left. Forecast: rain → no markdown | 0% |
-| ⑥ | Markdown | Actual: heavy rain → 20% off has the best expected value | 20% |
-| ⑦ | Markdown | Confirm in one tap; stickers preview automatically | 1 tap |
-| ⑧ | Replay | 12 weeks, same demand: waste 4.6% → 1.6%, markdown 8.0% → 3.0% | — |
-| ⑨ | Replay | ¥2.71M per 5 stores / 12 weeks — ¥200M a year at 85 stores | ¥2.71M / ¥200M |
+## 7. デモの流れ (50–80 seconds, manual order)
 
-**The demo's correct scene (S1)**: 10 left · rain forecast · actual heavier rain → **20%**.
-If the weather is as forecast → **0%** (S2). The old script's "8 left → 20%" doesn't compute, so this app doesn't use it.
+1. Screen ①: karaage **43** (50 × 0.85 = 42.5 → 43) — receipt card explains it
+2. **＋ ×5 → 48** (+12%, scene S1) → reason picker → **🎪 Local event**
+3. **Record & share** → green banner (area intel was the hint)
+4. Screen ②: weather **Rain (as forecast)** → **No discount** (S2)
+5. Switch **Heavy rain (actual)** → **20% off** — expected ¥3,035 vs ¥2,914 (S1)
+6. **Apply markdown** → 20:00 round appears (never shallower) → **Sticker preview**
+7. Screen ③: 12-week replay → waste 4.64%→1.60%, markdown 7.96%→3.00% → **¥2.71M / ¥200M**
+8. Self-test tab → **ALL CHECKS PASS** (11 cases)
 
-## The four screens
+Or press **▶ 80-sec demo** for the guided version; **↺ Reset data** restores the initial state.
 
-### ① Plan tomorrow
-For each of the top 10 items: 4-week average → weather-adjusted "usual estimate" → pre-orders → AI suggestion → your final call → reason.
-Changing a suggestion by **±15% or more requires a one-tap reason** (nearby sale / local event / short-staffed / leftover ingredients / other).
-"Record & share" sends the notes to nearby stores. The area event hint is shown, but deliberately *not* auto-applied — the chief decides.
+## 8. 起動・テスト・できなかったこと
 
-### ② Price leftovers
-Enter remaining counts. The app shows the **expected value of 0 / 20 / 30 / 50% off** side by side and recommends one; one tap overrides it.
-- 50% is not available at 18:30 (final 60 minutes only)
-- The 20:00 second round can never be shallower than round 1
-- Switch "as forecast / heavy rain (actual)" and the recommendation flips — that's the S1/S2 scene
-- "Sticker preview" shows the printable label sheet (with a print button)
+**Run:** open `index.html` (file:// works), or `python3 -m http.server 8000` here. **Test:** `node test/run.cjs` → `ALL CHECKS PASS`; or the in-app **Self-test** tab (11 cases). **Offline:** no network calls exist — turn Wi-Fi off and it still runs.
 
-### ③ 12-week proof
-A fixed seed generates demand for 5 stores × 12 weeks; both strategies see the same demand.
-- Waste, markdown, staff minutes, and pre-18:00 sell-outs, side by side
-- Weekly waste chart
-- The slide-5 formula with sliders — defaults to **¥2.71M / 5 stores / 12 weeks → ¥200M a year at 85 stores**
+**できなかったこと / limitations**
 
-The replay's ¥6.27M is the *ceiling* (100% execution). The pitch's ¥2.71M is the *floor* — lead with the floor on stage.
+- In-app F13 learning cut for the freeze; factors calibrated offline in `params.js` (documented values).
+- UI is English-only today (Japanese narration covers it; JA/EN toggle is `final/` work).
+- No real POS/weather API, no LLM (team decision), no customer page (brief §2) — by design.
+- Simulated demand is seeded, not field data; the "today's way" baseline is a model calibrated to the case's published rates.
 
-### Self-test
-Runs `C1–C4` (cooking), `M1–M4` (markdown), `S1–S2` (demo scenes) and `R1` (12-week calibration) with the same engine.
-All green → `ALL CHECKS PASS`.
-
-## Numbers & locked decisions
-
-All in `src/params.js`.
+## Numbers locked in this build
 
 | Item | Value | Why |
 |---|---|---|
-| Pre-orders | `pool` | spec default; 3 pre-orders → suggestion 43 (C2) |
+| Pre-orders | `pool` | spec default; C2: 3 pre-orders → 43 |
 | Rounding | half-up | 42.5 → 43 |
 | Waste weight | ¥0/pack | spec default |
 | Half-price sales | not demand | the core insight |
 | Cannibalisation | 25% | deck slide 5 |
-| Seed | 20261213 | same numbers on every open |
-| Today's-way calibration | error ±30% / overcook ×1.045 | 12-week waste 4.64%, markdown 7.96% (R1) |
+| Seed | 20261213 | identical numbers on every open |
+| Today's-way calibration | ±30% error, ×1.045 overcook | 12-week waste 4.64% / markdown 7.96% (R1) |
 | FreshFlow safety stock | +8% | fewer sell-outs in practice |
-
-## Files
-
-```
-app/demos/shun-meme/
-├── index.html            shell (tabs, demo bar, modal)
-├── styles.css            tablet-first UI
-├── src/
-│   ├── params.js         numbers, items, stores, reason chips
-│   ├── engine.js         pure calculations (plan, markdown, slide-5 formula)
-│   ├── knownAnswers.js   the spec's known answers (self-test)
-│   ├── mock.js           seeded demand + 12-week replay
-│   └── app.js            the four screens, demo, stickers, events
-├── test/run.cjs          verify the same math in Node
-├── GUIDE.md              simple step-by-step user guide
-└── README.md
-```
-
-## Tests
-
-```bash
-cd app/demos/shun-meme
-node test/run.cjs
-```
-
-Last line should be `ALL CHECKS PASS`.
-
-## GitHub Pages
-
-The folder is a ready-made static site. If the team picks this app:
-
-1. Copy `app/demos/shun-meme/` to `docs/app/demos/shun-meme/` (don't mix it with the existing markdown in `docs/`)
-2. GitHub → Settings → Pages → Source: `Deploy from a branch`, `main` / `/docs`
-3. Published at `https://<org>.github.io/<repo>/app/demos/shun-meme/`
-
-For a root URL, put the contents of `app/demos/shun-meme/` on a `gh-pages` branch or publish `app/demos/shun-meme/` as a GitHub Actions artifact.
-(Pages is not enabled in this repo yet.)
-
-## Constraints & notes
-
-- Demand, weather, events, and pre-orders are **seeded mocks**. No real POS or weather API.
-- "Today's way" is a model calibrated to the case's levels (waste 4.6% / markdown 7.9%), not field data.
-- The 12-week replay is the 100%-execution ceiling; the pitch's ¥2.71M is the conservative floor.
-- The case PDF is not included in this folder (public-repo handling is a team decision).
-- To change any number, edit `src/params.js` — one place. If a known answer breaks, the self-test shows exactly which one.

@@ -27,6 +27,7 @@
     round: 1,
     applied: null,
     appliedRound: null,
+    firstRates: null,
     mdOverrides: {},
     highlight: null,
     demo: null,
@@ -110,6 +111,7 @@
     state.actualWeather = demoData.actualToday;
     state.applied = null;
     state.appliedRound = null;
+    state.firstRates = null;
     state.mdOverrides = {};
     state.highlight = null;
     state.screen = 'A';
@@ -132,8 +134,8 @@
       if (row.reason) {
         var r = REASONS.filter(function (x) { return x.id === row.reason; })[0];
         reason = '<span class="chip mini active">' + (r ? r.emoji + ' ' + esc(r.label) : esc(row.reason)) + '</span>';
-      } else if (need) {
-        reason = '<button class="chip mini req" data-act="openReason" data-item="' + row.itemId + '">Pick a reason</button>';
+      } else if (row.final !== row.suggested) {
+        reason = '<button class="chip mini' + (need ? ' req' : '') + '" data-act="openReason" data-item="' + row.itemId + '">' + (need ? 'Reason required' : 'Add reason') + '</button>';
       } else {
         reason = '<span class="muted">—</span>';
       }
@@ -154,7 +156,7 @@
 
       if (state.reasonPicker === row.itemId) {
         html += '<tr class="reason-row"><td colspan="6"><div class="reason-picker">'
-          + '<div class="reason-q">Why the change? <span class="muted">One tap records it — and shares it with nearby stores.</span></div>'
+          + '<div class="reason-q">Why the change? <span class="muted">One tap records it — required at ±15% or more, optional below.</span></div>'
           + '<div class="chips">'
           + REASONS.map(function (r2) {
             return '<button class="chip' + (row.reason === r2.id ? ' active' : '') + '" data-act="pickReason" data-item="' + row.itemId + '" data-reason="' + r2.id + '">' + r2.emoji + ' ' + esc(r2.label) + '</button>';
@@ -237,8 +239,8 @@
       var allowHalf = state.round === 2;
       var firstRate = 0;
 
-      if (state.round === 2 && state.applied && state.applied[item.id] !== undefined) {
-        firstRate = state.applied[item.id];
+      if (state.firstRates && state.firstRates[item.id] !== undefined) {
+        firstRate = state.firstRates[item.id];
         minRate = firstRate;
         var D1 = demoData.usualToday[item.id] * P.shareAfter['18:30'] * wr;
         var sold1 = Math.min(count, D1 * P.lift[firstRate]);
@@ -663,10 +665,10 @@
     {
       screen: 'A', ms: 8000,
       title: '② The chief knows something',
-      text: 'Tomorrow is the elementary school sports day. +7 packs → 50. A change over 15% needs a reason.',
+      text: 'Tomorrow is the elementary school sports day. The chief sets 48 (+5) — one tap records why.',
       apply: function () {
         var r = planRow('karaage');
-        r.final = 50;
+        r.final = 48;
         r.changed = true;
         state.reasonPicker = 'karaage';
         state.shared = false;
@@ -700,6 +702,7 @@
         state.actualWeather = 'rain';
         state.applied = null;
         state.appliedRound = null;
+        state.firstRates = null;
         state.mdOverrides = {};
         state.highlight = 'karaage';
       },
@@ -848,6 +851,9 @@
 
     if (E.needsReason(row.suggested, next)) {
       if (!row.reason) state.reasonPicker = itemId;
+    } else if (next !== row.suggested) {
+      // Any change can record a reason (scene S1: 43 → 48 with a reason).
+      if (!row.reason) state.reasonPicker = itemId;
     } else {
       row.reason = null;
       if (state.reasonPicker === itemId) state.reasonPicker = null;
@@ -885,6 +891,7 @@
     model.forEach(function (m) { applied[m.item.id] = m.empty ? 0 : m.chosen; });
     state.applied = applied;
     state.appliedRound = state.round;
+    if (state.round === 1) state.firstRates = Object.assign({}, applied);
   }
 
   function applyMarkdown() {

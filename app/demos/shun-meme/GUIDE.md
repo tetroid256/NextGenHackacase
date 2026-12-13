@@ -45,7 +45,7 @@ Think of it as **a flight simulator with two calculators bolted on**: a fake wor
 1. World diary: karaage sold 50 packs (full price) on each of the last 4 Fridays → average 50
 2. Rain forecast → ×0.85 → 42.5 ("usual estimate")
 3. 3 pre-orders, pool: max(3, 42.5 + 3×0.3) = 43.4
-4. Half-up → **43**. Pressing ＋ seven times only changes "your call" to 50; (50−43)/43 = 16% ≥ 15%, so the reason chips appear.
+4. Half-up → **43**. Pressing ＋ five times changes "your call" to **48** (+12%) — the reason chips appear for **any** change (required at ±15% or more, optional below). Scene S1 records "Local event" at 48.
 
 **Trace 2 — where "20% off" comes from (screen ②)**
 
@@ -100,7 +100,7 @@ Next week's "4-week average" reads that history book. Today's way keeps feeding 
 **Try this**
 
 1. Find **Karaage (fried chicken)**. The AI suggests **43** (50 × 0.85 rain = 42.5 → round → 43).
-2. Press **＋** seven times → your call becomes **50**.
+2. Press **＋** five times → your call becomes **48** (+12%), matching scene S1. A reason picker appears for any change; tap **🎪 Local event**.
 3. A reason picker appears automatically: tap **🎪 Local event** (tomorrow is the school sports day).
 4. Click **Record & share** (top right). A green banner confirms the note went to the 5 area stores.
 5. Click **Reset** to put everything back to the AI's suggestion.
@@ -172,7 +172,7 @@ Expected result: **ALL CHECKS PASS**. If a check ever fails, the exact row turns
 | Number | Where | Meaning |
 |---|---|---|
 | **43** | Screen ① | Tomorrow's karaage: 50 × 0.85 = 42.5, half-up → 43 |
-| **50** | Screen ① | Chief adds the sports day (+7, +16% → reason required) |
+| **48** | Screen ① | Chief adjusts for the sports day (+5, +12%) — reason recorded, per scene S1 |
 | **0% → 20%** | Screen ② | Same 10 packs: no discount if rain as forecast; 20% if actually heavy rain |
 | **¥2,914 vs ¥3,035** | Screen ② | Expected value: no discount vs 20% off |
 | **¥2.71M / ¥200M** | Screen ③ | Pitch floor: 5 stores/12 weeks → 85 stores/year |
