@@ -42,7 +42,7 @@ How it lands in 50 seconds: see §6. The organizer's Day 2 feedback is built in:
 
 **Built:**
 - **5 steps:** pre-orders, plan tomorrow, price leftovers, last hour, closing weigh-in. Plus a Manager view and a Data & AI view.
-- **Plan:** a suggestion with a one-line why. Any change shows reason chips; a change of 15% or more needs a reason, and 30% or more also needs the store manager's OK.
+- **Plan:** a suggestion with a one-line why. A small change offers an optional reason (one quiet link); a change of 15% or more asks for a reason, and 30% or more also needs the store manager's OK.
 - **Food data panel:** a step-by-step number, 10 data sources, an 8-week forecast-vs-real chart, and 12 months of binned / half-price / sold-out counts.
 - **Markdowns:** all options with "money left by closing"; 50% only in the last hour; never above normal price.
 - **Data & AI:** the 73,000-row dataset, a held-out test, the learning curve, and the learned effects with 95% ranges. A "show the hidden values" switch proves the method finds the truth.
@@ -103,7 +103,7 @@ How it lands in 50 seconds: see §6. The organizer's Day 2 feedback is built in:
 ### 6. The 50-second demo path
 
 1. **(10 s) Step 2 Plan.** "Karaage 43: last 4 Tuesdays 50, rain ×0.85, learned from 473 rainy days." Tap **Karaage** → the steps, 10 data sources, the miss 28% → 11%. Esc.
-2. **(10 s)** The chief knows about a sports day: **+** five times to 48 → **🏫 Local event** → **Confirm plan**.
+2. **(10 s)** The chief knows about a sports day: **+** five times to 48 → **＋ add a reason** → **🏫 Local event** → **Confirm plan**. (A small change only offers a reason; 15% or more asks for one.)
 3. **(15 s) Step 3 Price.** 10 left. "Rain as forecast → no discount." Tap **⛈️ heavier rain than forecast** → **20% off ¥318** (money left by closing ¥3,035 vs ¥2,914). **Apply all**.
 4. **(15 s) Data & AI.** 73,000 rows, 12 months. On weeks the model never saw: 27.9% → 13.5%. The learning curve: "more stores, better forecasts".
 
@@ -152,7 +152,7 @@ Shortcuts: keys 1–5 jump to steps, R cycles the weather, D opens Data & AI, I 
 
 **作った：**
 - **5ステップ：** 予約、翌日の計画、残りの値付け、最後の1時間、閉店時の計量。ほかに店長画面とデータ＆AI画面。
-- **計画：** 提案に1行の理由が付く。数を変えると理由のボタンが出る。15%以上の変更は理由が必要、30%以上は店長のOKも必要。
+- **計画：** 提案に1行の理由が付く。小さな変更は理由を任意で追加できる（目立たないリンク1つ）。15%以上の変更は理由が必要、30%以上は店長のOKも必要。
 - **料理ごとのデータ画面：** 数字の一歩一歩、10種類のデータ、8週間の予測と実際のグラフ、12か月分の廃棄・半額・売り切れの数。
 - **値引き：** 全ての選択肢と「閉店時に残るお金」を表示。50%引きは最後の1時間だけ。定価より高くはしない。
 - **データ＆AI：** 73,000行のデータ、学習に使っていない週でのテスト、学習曲線、学んだ効果（95%の幅付き）。「隠れた正解を表示」で、方法が正解を見つけることを示す。
@@ -213,7 +213,7 @@ Shortcuts: keys 1–5 jump to steps, R cycles the weather, D opens Data & AI, I 
 ### 6. 50秒のデモ
 
 1. **（10秒）ステップ2 計画。**「唐揚げ43：直近4回の火曜が50、雨 ×0.85（雨の473日から学習）」。**唐揚げ**をタップ → 手順、10種類のデータ、外れ28% → 11%。Escで閉じる。
-2. **（10秒）** チーフは運動会を知っている：**＋**を5回で48 → **🏫 地域のイベント** → **計画を確定**。
+2. **（10秒）** チーフは運動会を知っている：**＋**を5回で48 → **＋ add a reason** → **🏫 地域のイベント** → **計画を確定**。（小さな変更は理由を任意で追加、15%以上は理由が必要。）
 3. **（15秒）ステップ3 値付け。** 残り10。「予報どおりの雨 → 値引きなし」。**⛈️ 予報より強い雨**をタップ → **20%引き ¥318**（閉店時に残るお金 ¥3,035 と ¥2,914）。**全部適用**。
 4. **（15秒）データ＆AI。** 73,000行、12か月。学習に使っていない週で 27.9% → 13.5%。学習曲線：「店が増えるほど予測が良くなる」。
 

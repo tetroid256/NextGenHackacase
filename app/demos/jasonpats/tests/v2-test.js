@@ -47,7 +47,9 @@
     const why=[...document.querySelectorAll('.plan-row')].find(r=>r.innerHTML.includes('data-id="karaage"')).querySelector('.why').textContent;
     ok(/last 4 Tuesdays 50\.0/.test(why) && /rain ×0\.85/.test(why),'S1: why line = last 4 Tuesdays 50.0 · rain ×0.85');
     for(let i=0;i<5;i++) click('[data-act=plan][data-id=karaage][data-v="1"]');
-    ok(/optional/.test(q('#tablet').textContent) && !!q('[data-act=planReason][data-id=karaage]'),'S1: +5 (48) shows the reason chips (optional below 15%)');
+    ok(!q('[data-act=planReason][data-id=karaage]') && !!q('[data-act=reasonOpen][data-id=karaage]'),'small change (48): no chips, just "add a reason"');
+    click('[data-act=reasonOpen][data-id=karaage]');
+    ok(/optional/.test(q('#tablet').textContent) && !!q('[data-act=planReason][data-id=karaage]'),'S1: tap "add a reason" → chips (optional below 15%)');
     ok(!q('[data-act=planConfirm]').disabled,'S1: 48 can be confirmed without a reason');
     click('[data-act=planReason][data-id=karaage][data-v=event]');
     click('[data-act=planConfirm]');
