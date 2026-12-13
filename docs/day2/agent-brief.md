@@ -54,7 +54,7 @@ Status: **draft for the team to change**. The brief for our in-team demo competi
 ### 4. 技術と提出物
 
 - 技術は自由。ただし、サーバーなしで動く静的なサイトにする（会場の通信が切れても止まらないため）。Vite＋React＋TypeScript なら `base: './'` と `#` の画面切り替えにする。PWA や Service Worker は使わない。
-- 置き場所とブランチは `app/README.md` の決まりに従う：フォルダは `app/demos/<ID>/`、ブランチは `demo/<ID>`（ID は `business`、`marketing`、`tech1`、`tech2`）。
+- 置き場所とブランチは `app/README.md` の決まりに従う：フォルダは `app/demos/<ID>/`、ブランチは `<ID>/demo` がおすすめ（ID は各自が決める。おすすめは GitHub のユーザー名）。
 - `app/demos/<ID>/README.md` に、次を書く。
   1. **スタンスと見せどころ**：あなたのスタンス。1日目の議論（審査員の質問、ほかのチームとの重なり）のどこを受けて、デモで何を見せるべきだと判断したか。それをどう見せたか
   2. **構想**：誰の、どんな困りごとを、どう解くか（3行）
@@ -141,7 +141,7 @@ The markdown formula in `data-and-calc.md` §3.2 gives these answers; any method
 
 ### 4. Tech and deliverables
 
-Any stack, but a static site with no server (no PWA/service worker; with Vite use `base: './'` and hash routing). Folder `app/demos/<ID>/`, branch `demo/<ID>` (IDs `business`, `marketing`, `tech1`, `tech2`; see `app/README.md`). README with: (0) your stance, which parts of Day 1 (judge questions, overlap with other teams) you responded to, what you decided the demo must show and how you show it, (1) concept in three lines, (2) features built and deliberately not built, with reasons, (3) structure: calculation/screen split, data flow, how it scales from 5 to 85 stores and to other chains, (4) three ways it wins, (5) where it answers the three Day 1 questions, (6) the 50-second demo path, (7) how to run and test, and what's missing. Tests for the calculations (S1 and S2 included). Screenshots.
+Any stack, but a static site with no server (no PWA/service worker; with Vite use `base: './'` and hash routing). Folder `app/demos/<ID>/`, suggested branch `<ID>/demo` (each member picks the ID, e.g. their GitHub username; see `app/README.md`). README with: (0) your stance, which parts of Day 1 (judge questions, overlap with other teams) you responded to, what you decided the demo must show and how you show it, (1) concept in three lines, (2) features built and deliberately not built, with reasons, (3) structure: calculation/screen split, data flow, how it scales from 5 to 85 stores and to other chains, (4) three ways it wins, (5) where it answers the three Day 1 questions, (6) the 50-second demo path, (7) how to run and test, and what's missing. Tests for the calculations (S1 and S2 included). Screenshots.
 
 ### 5. Example stances (assign one, or free)
 
