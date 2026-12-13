@@ -1,0 +1,40 @@
+// Calculation tests (Node, no installs): node tests/calc.test.js   (or: npm test)
+// Team known answers S1/S2 (docs/day2/agent-brief.md §3, data-and-calc.md §4) + regression sanity checks.
+'use strict';
+const path = require('path');
+const FF = require(path.join(__dirname, '..', 'engine.js'));
+const FFData = require(path.join(__dirname, '..', 'data.js'));
+const FFModel = require(path.join(__dirname, '..', 'model.js'));
+let fails = 0;
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+const near = (a, b, tol) => Math.abs(a - b) <= tol;
+
+const D = FFData.build(1, { scene: 'S1' });
+const M = FFModel.fit(D);
+const eff = FFModel.effects(M, D);
+const g = (k, c) => eff.find(e => e.key === k && e.cat === c);
+ok(D.N === 73000, 'dataset: 5 stores × 40 items × 365 days = 73,000 rows');
+const rainF = Math.round((1 + g('rain', 'bento').pct) * 100) / 100;
+ok(rainF === 0.85, 'learned rain factor for bento rounds to ×0.85 (got ×' + (1 + g('rain', 'bento').pct).toFixed(4) + ')');
+ok(near(g('rain', 'fried').pct, Math.exp(D.TRUTH.rain.fried) - 1, 0.01), 'regression finds the hidden rain effect on fried food within 1 point');
+const ki = FFData.ITEM_INDEX.karaage;
+const last4 = day => [1, 2, 3, 4].map(w => FFModel.demandSeen(D, D.rowIndex(day - 7 * w, 0, ki)));
+ok(last4(D.TOMORROW).reduce((a, b) => a + b) / 4 === 50, 'S1: last 4 Tuesdays of karaage average 50');
+const usual = 50 * rainF, sugg = Math.floor(usual + 2 * FF.A.newShopperShare + 0.5 + 1e-9);
+ok(sugg === 43, 'S1: 50 × 0.85 (+ 2 pre-orders × 0.3) → suggest 43');
+ok(Math.floor(50 * rainF + 0.5 + 1e-9) === 43, 'S1: 42.5 rounds half-up to 43 even with no pre-orders');
+const md = w => FF.markdown('karaage', { left: 10, forecast: 50 * rainF * w, time: '18:30' });
+const s1 = md(0.6 / 0.85), s2 = md(1);
+const v = (r, d) => Math.round(r.options.find(o => o.d === d).value);
+ok(near(s1.expected, 7.5, 0.01), 'S1: heavier rain than forecast → D = 7.5');
+ok(v(s1, 0) === 2914 && v(s1, 0.2) === 3035 && v(s1, 0.3) === 2562, 'S1: V(0%) 2,914 · V(20%) 3,035 · V(30%) 2,562');
+ok(s1.best.d === 0.2, 'S1: picks 20% off');
+ok(near(s2.expected, 10.625, 0.01) && v(s2, 0) === 3980 && v(s2, 0.2) === 2985, 'S2: rain as forecast → D 10.6, V(0%) 3,980 · V(20%) 2,985');
+ok(s2.best.d === 0, 'S2: picks no discount');
+ok(md(1).options.every(o => o.d >= 0 && o.d <= 0.3) && FF.markdown('karaage', { left: 10, forecast: 40, time: '20:00' }).options.some(o => o.d === 0.5), '50% only in the last hour, never above normal price');
+const Mtr = FFModel.fit(D, { to: FFModel.HOLDOUT_FROM }), ev = FFModel.evaluate(D, Mtr);
+ok(ev.model.miss < ev.last4.miss && ev.last4.miss < ev.today.miss, `held-out 8 weeks: regression ${(ev.model.miss * 100).toFixed(1)}% < spreadsheet ${(ev.last4.miss * 100).toFixed(1)}% < today's way ${(ev.today.miss * 100).toFixed(1)}%`);
+const C = FFModel.caseCheck(D);
+ok(near(C.wasteRate, 0.046, 0.006) && near(C.markdownRate, 0.079, 0.006), `data looks like the case: waste ${(C.wasteRate * 100).toFixed(1)}% (4.6%), markdowns ${(C.markdownRate * 100).toFixed(1)}% (7.9%)`);
+console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
+process.exit(fails ? 1 : 0);

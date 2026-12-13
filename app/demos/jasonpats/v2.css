@@ -1,0 +1,62 @@
+/* FreshFlow demo v2: steps instead of the clock, item links, per-food data panel (item.js). */
+
+/* Steps bar (replaces the clock) */
+.clock.steps button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; }
+.clock.steps button .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: #2d463b; color: #cfd8d3; font-size: 12px; font-weight: 800; }
+.clock.steps button.on .n { background: var(--ink); color: var(--yellow); }
+.clock.steps button.past { color: #9fb3a9; }
+.clock.steps button.past .n { background: var(--green); color: #fff; }
+
+/* Switches inside a screen (weather) */
+.pill-in { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 12px; font-weight: 700; color: var(--ink); }
+.pill-in.on { background: #e8eef7; border-color: #b9cbe6; }
+
+/* Food names you can tap */
+.item-link { border: 0; background: transparent; padding: 0; font-weight: 700; text-align: left; color: var(--ink);
+  text-decoration: underline; text-decoration-color: #b9cbe6; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.item-link:hover { color: var(--blue); }
+.item-link .i { color: var(--blue); font-size: 0.85em; }
+.next-step { display: flex; justify-content: flex-end; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
+
+/* Per-food data panel */
+.ip-backdrop { position: fixed; inset: 0; background: rgba(19, 38, 31, 0.35); z-index: 40; }
+.ip { position: fixed; top: 0; right: 0; bottom: 0; width: min(780px, 96vw); background: var(--card); z-index: 41; overflow: auto;
+  padding: 20px 24px 28px; box-shadow: -12px 0 40px rgba(19, 38, 31, 0.25); }
+.ip h3 { margin: 22px 0 8px; }
+.ip-head { display: flex; gap: 14px; align-items: flex-start; position: sticky; top: -20px; background: var(--card); padding: 6px 0 10px; z-index: 1; border-bottom: 1px solid var(--line); }
+.ip-emo { font-size: 44px; line-height: 1; }
+.ip-head h2 .ja { font-size: 0.6em; }
+.ip-nav { margin-left: auto; display: flex; gap: 6px; }
+.ip-steps { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ip-steps td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ip-steps td.d { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ip-steps td.v { text-align: right; font-variant-numeric: tabular-nums; width: 70px; }
+.ip-steps tr.start td { background: #f6f4ee; }
+.ip-steps tr.end td { background: var(--green-soft); font-size: 16px; }
+.ip-steps tr.end td.v b, .ip-steps tr.chief td.v b { font-size: 20px; }
+.ip-steps tr.chief td { background: var(--yellow-soft); }
+.ip-data { border-collapse: collapse; width: 100%; font-size: 13px; }
+.ip-data th, .ip-data td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ip-data th { color: var(--ink-2); font-size: 12px; }
+.ip-data s { color: var(--muted); }
+.ip-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.ip-kpis.three { grid-template-columns: repeat(3, 1fr); }
+
+/* Weather now vs today's forecast (18:30 / 20:00) */
+.wx-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -6px 0 14px; padding: 8px 12px; background: #f1f5fb; border-radius: 10px; font-size: 14px; }
+.wx-bar > span:first-child { margin-right: 10px; }
+
+/* Simple view (default). "ⓘ Details" in the header (key I) shows the explanations again.
+   Only text is hidden: every number, button and switch stays. */
+body.simple .detail,
+body.simple .plan-row .why .muted,
+body.simple .note-head .small,
+body.simple .count-row .why .muted,
+body.simple .banner.grey,
+body.simple #manager .foot,
+body.simple #data p.small.muted,
+body.simple #data .mb-label .small,
+body.simple .ip-data .small.muted,
+body.simple .ip .foot { display: none; }
+body.simple #tablet .item-link .ja { display: none; }

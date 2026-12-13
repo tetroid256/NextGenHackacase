@@ -1,0 +1,12 @@
+{
+  "name": "freshflow-jasonpats",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FreshFlow Day 2 demo (entry jasonpats). Static pages; no dependencies.",
+  "scripts": {
+    "dev": "node server.js",
+    "dev:ai": "node --env-file=.env server.js",
+    "test": "node tests/calc.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
