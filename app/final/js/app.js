@@ -30,7 +30,7 @@
   var state, toastTimer;
   function baseState() {
     return { view: 'plan', step: 0, showQ: false, toast: null,
-      plan: { chosen: {}, reason: {}, decided: false, shared: [] },
+      plan: { focus: 'karaage', chosen: {}, reason: {}, decided: false, shared: [] },
       count: { actual: 'heavyRain', counts: {}, printed: false },
       night: { step: 0, past: null } };
   }
@@ -126,24 +126,35 @@
       '<div class="noblame">' + t('noBlame') + q('q5') + '</div></div>';
   }
 
+  function focusDetails(id) {
+    // Shown under the focused item's row: receipt + back button + reason chips.
+    // The row above already carries the name and the −5/−/+/+5 steppers.
+    var c = chosen(id), d = c - sugg[id];
+    return '<div class="focusrow" id="focusblock-' + id + '">' + receipt(id) +
+      (d ? '<button class="backbtn" data-a="back" data-id="' + id + '">' + t('backSugg') + '</button>' : '') +
+      chipsHtml(id) + '</div>';
+  }
+
+  function smallRow(id) {
+    var x = M.item(id), cc = chosen(id);
+    return '<div class="prow" data-a="focus" data-id="' + id + '" title="' + t('focusHint') + '"><div class="pname">' + name(x) + '<small>' + t('avgIs') + ' ' + f1(est[id].avg) + ' × ' + est[id].weatherFactor.toFixed(2) + ' → ' + t('suggest') + ' ' + sugg[id] + '</small></div>' +
+      '<div class="stepper small"><button data-a="minus5" data-id="' + id + '">−5</button><button data-a="minus" data-id="' + id + '">−</button><span class="num">' + cc + '</span><button data-a="plus" data-id="' + id + '">+</button><button data-a="plus5" data-id="' + id + '">+5</button></div>' + chipsHtml(id) + '</div>';
+  }
+
   function planScreen() {
-    var focus = 'karaage', it = M.item(focus), c = chosen(focus), d = c - sugg[focus];
-    var focusRow = '<div class="focusrow"><div class="fleft">' + receipt(focus) + '</div><div class="fright">' +
-      '<div class="pname big-name">' + name(it) + '</div>' +
-      '<div class="stepper"><button data-a="minus5" data-id="' + focus + '" aria-label="-5">−5</button><button data-a="minus" data-id="' + focus + '" aria-label="-1">−</button><span class="big num" id="big-' + focus + '">' + c + '</span><button data-a="plus" data-id="' + focus + '" aria-label="+1">+</button><button data-a="plus5" data-id="' + focus + '" aria-label="+5">+5</button></div>' +
-      (d ? '<button class="backbtn" data-a="back" data-id="' + focus + '">' + t('backSugg') + '</button>' : '') +
-      (d ? '<div class="diffbadge">' + t('diff', { s: sugg[focus], c: c, d: (d > 0 ? '+' : '') + d }) + '</div>' : '<div class="sugg">' + t('suggest') + ' ' + sugg[focus] + '</div>') +
-      chipsHtml(focus) + '</div></div>';
-    var rows = PLAN_ITEMS.filter(function (id) { return id !== focus; }).map(function (id) {
-      var x = M.item(id), cc = chosen(id);
-      return '<div class="prow"><div class="pname">' + name(x) + '<small>' + t('avgIs') + ' ' + f1(est[id].avg) + ' × ' + est[id].weatherFactor.toFixed(2) + ' → ' + t('suggest') + ' ' + sugg[id] + '</small></div>' +
-        '<div class="stepper small"><button data-a="minus" data-id="' + id + '">−</button><span class="num">' + cc + '</span><button data-a="plus" data-id="' + id + '">+</button></div>' + chipsHtml(id) + '</div>';
+    var focus = state.plan.focus || 'karaage', it = M.item('karaage');
+    var body = PLAN_ITEMS.map(function (id) {
+      // Every item keeps its row; the focused one gets its receipt underneath:
+      // a · b · c ┐(receipt) ┘ · d — the order never changes
+      var html = smallRow(id);
+      if (id === focus) html += focusDetails(id);
+      return html;
     }).join('');
     var blocked = PLAN_ITEMS.some(function (id) { var rr = E.reasonRule(sugg[id], chosen(id)); return rr.required && !state.plan.reason[id]; });
     return sceneCard('sceneA', 'whereA') + '<div class="frame tablet"><div class="screen">' +
       '<div class="shead"><h2>' + t('planTitle') + '</h2><div class="wx">' + t('tomorrowForecast') + t('colon') + '<b>' + t(forecast) + '</b> ☔' + q('q1') + '</div></div>' +
       '<div class="yday">' + t('yesterday', { i: name(it), s: yday.suggested, c: yday.chief, a: yday.actual }) + q('q3') + '</div>' +
-      focusRow + rows +
+      body +
       '<button class="decide"' + (blocked ? ' disabled' : '') + ' data-a="decide">' + (state.plan.decided ? '✓ ' + t('decided') : t('decideBtn')) + '</button>' +
       '</div></div>';
   }
@@ -166,7 +177,7 @@
         return '<div class="opt' + (o.rate === m.chosen ? ' on' : '') + (o.allowed ? '' : ' off') + '"><span>' + (o.rate ? pct(o.rate) + '%' : t('noDiscount')) + '</span><span class="num">' + (o.allowed ? yen(o.value) : t('notNow')) + '</span></div>';
       }).join('') + '</details>';
       return '<div class="crow"><div class="crow-head"><span class="cname">' + name(it) + '</span>' +
-        '<div class="stepper small"><button data-a="cminus" data-id="' + id + '">−</button><span class="num">' + t('left') + ' ' + R + '</span><button data-a="cplus" data-id="' + id + '">+</button></div></div>' +
+        '<div class="stepper small"><button data-a="cminus5" data-id="' + id + '">−5</button><button data-a="cminus" data-id="' + id + '">−</button><span class="num">' + t('left') + ' ' + R + '</span><button data-a="cplus" data-id="' + id + '">+</button><button data-a="cplus5" data-id="' + id + '">+5</button></div></div>' +
         '<div class="band ' + (m.chosen ? 'disc' : 'none') + '" id="band-' + id + '">' + (m.chosen ? t('bandOff', { p: pct(m.chosen), n: R, y: yen(E.priceAfter(it.price, m.chosen)) }) : t('bandNone')) + '</div>' +
         cause + '<div class="why">' + t('whyMd', { d: Math.round(m.D), r: R }) + '</div>' +
         (m.chosen ? stickerHtml(it, m.chosen) : '') + opts + '</div>';
@@ -352,6 +363,7 @@
     var a = b.dataset.a, id = b.dataset.id;
     if (a !== 'autoplay' && autoTimer) { clearInterval(autoTimer); autoTimer = null; }
     if (a === 'autoplay') { toggleAuto(); return; }
+    if (a === 'focus') { state.plan.focus = id; render(); return; }
     if (a === 'view') { state.view = b.dataset.v; state.step = VIEW_FIRST_STEP[state.view]; }
     else if (a === 'plus' || a === 'minus') {
       state.plan.chosen[id] = E.stepAdd(chosen(id), a === 'plus' ? 1 : -1);
@@ -378,6 +390,7 @@
     }
     else if (a === 'actual') { state.count.actual = b.dataset.w; state.count.printed = false; render(); pop('band-karaage'); return; }
     else if (a === 'cplus' || a === 'cminus') { state.count.counts[id] = Math.max(0, leftAt1830(id) + (a === 'cplus' ? 1 : -1)); state.count.printed = false; }
+    else if (a === 'cplus5' || a === 'cminus5') { state.count.counts[id] = E.stepAdd(leftAt1830(id), a === 'cplus5' ? 5 : -5); state.count.printed = false; }
     else if (a === 'print') state.count.printed = true;
     else if (a === 'nstep') state.night.step = +b.dataset.n;
     else if (a === 'another') { state.night.past = M.pastNight(Math.floor(Math.random() * 100000)); state.night.step = 2; }
