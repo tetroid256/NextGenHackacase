@@ -35,7 +35,7 @@ docs/
   counter-review.md / .ja.md 問題分析と解決策への敵対的検討（英語・日本語）
   frameworks.md / .ja.md 思考法（問題の見つけ方、4P/4C・STP・価格設定）での点検（英語・日本語）
 app/             2日目のデモ。決まりは app/README.md
-  demos/<ID>/   メンバーそれぞれのデモ（ID：business / marketing / tech1 / tech2。ブランチは demo/<ID>）
+  demos/<ID>/   メンバーそれぞれのデモ（ID は各自が決める。おすすめは GitHub のユーザー名。ブランチは <ID>/demo がおすすめ）
   final/        コンペの後に仕上げる1つのデモ
 ```
 

@@ -9,16 +9,12 @@ Each team member builds their own demo for the in-team competition (`docs/day2/a
 
 ### 1. エントリーの名前（ID）
 
-名前は役割で決めます（チームの資料には個人名を書かない決まりのため）。
+ID は各自が決めます。**おすすめは自分の GitHub のユーザー名**です（今までのブランチ名 `<ユーザー名>/...` とそろうため）。強制はしません。条件は次の2つだけです。
 
-| ID | だれのデモ |
-|---|---|
-| `business` | Business 担当 |
-| `marketing` | Marketing 担当 |
-| `tech1` | Technical 担当 1 |
-| `tech2` | Technical 担当 2 |
+- 英小文字・数字・`-` だけを使う
+- ほかの人と重ならない（決めたら変えない）
 
-デモの表示名（アプリの名前）は自由です。各デモの README に書きます。IDは英小文字だけで、変えません。
+デモの表示名（アプリの名前）は自由です。各デモの README に書きます。
 
 ### 2. フォルダ
 
@@ -26,10 +22,7 @@ Each team member builds their own demo for the in-team competition (`docs/day2/a
 app/
   README.md            このファイル（決まり）
   demos/
-    business/          Business 担当のデモ（中身はすべてここ）
-    marketing/
-    tech1/
-    tech2/
+    <ID>/              各自のデモ（中身はすべてここ。例：tetroid/）
   final/               コンペの後、仕上げる1つのデモ（審査が終わってから作る）
 ```
 
@@ -42,19 +35,21 @@ app/
 
 ### 3. ブランチ
 
+おすすめの形です（強制はしません）。今までと同じく、自分の名前の下に作ります。
+
 | ブランチ | 使い方 |
 |---|---|
-| `demo/<ID>` | 自分のデモの作業用（例：`demo/tech1`）。基本はこれ1本 |
-| `demo/<ID>-<内容>` | 試したいことを分けたいときだけ（例：`demo/tech1-replay`）。終わったら `demo/<ID>` に入れて消す |
+| `<ID>/demo` | 自分のデモの作業用（例：`tetroid/demo`） |
+| `<ID>/demo-<内容>` | 試したいことを分けたいときだけ（例：`tetroid/demo-replay`）。終わったら `<ID>/demo` に入れて消す |
 | `final-<内容>` | コンペの後、`app/final/` を仕上げる作業（例：`final-screen-b`） |
 
-- **`demo/tech1` と `demo/tech1/replay` のように、スラッシュで区切った枝は作れません**（Git の仕組み上、同じ名前の枝とぶつかる）。分けるときは `-` でつなぐ。
-- `main` から切る：`git switch -c demo/<ID> origin/main`。
-- コミットの先頭に `[<ID>]` を付ける（例：`[tech1] Add the 18:30 count screen`）。
+- **`tetroid/demo` と `tetroid/demo/replay` のように、同じ名前の下にさらにスラッシュで区切った枝は作れません**（Git の仕組み上ぶつかる）。分けるときは `-` でつなぐ。
+- `main` から切る：`git switch -c <ID>/demo origin/main`。
+- コミットの先頭に `[<ID>]` を付けると、だれのデモの変更か分かりやすい（任意）。
 
 ### 4. main へのマージ
 
-- `demo/<ID>` から `main` への PR で入れる。**変更が自分のフォルダ（`app/demos/<ID>/`）の中だけなら、自分でマージしてよい。**
+- 自分のデモのブランチから `main` への PR で入れる。**変更が自分のフォルダ（`app/demos/<ID>/`）の中だけなら、自分でマージしてよい。**
 - 自分のフォルダの外（`docs/`、ルートのファイル、ほかの人のフォルダ）に触れる変更は、もう1人に見てもらってからマージする。
 - 審査の前に、全員のデモを `main` に入れておく（審査は `main` の状態で行う）。
 - コンペの締め切りの時刻は、チームで決めて `docs/day2/README.md` に書く。
@@ -69,7 +64,7 @@ app/
 
 ### 1. Entry IDs
 
-Role-based, because team docs carry no personal names: `business`, `marketing`, `tech1`, `tech2`. The demo's display name is free and goes in its README. IDs are lowercase and fixed.
+Each member picks their own ID; **we suggest your GitHub username**, matching existing `<username>/...` branches. Not enforced: just lowercase letters, digits and `-`, unique, and fixed once chosen. The demo's display name is free and goes in its README.
 
 ### 2. Folders
 
@@ -77,11 +72,11 @@ Role-based, because team docs carry no personal names: `business`, `marketing`, 
 
 ### 3. Branches
 
-`demo/<ID>` is your working branch (e.g. `demo/tech1`). For a side experiment use `demo/<ID>-<topic>` (e.g. `demo/tech1-replay`), then fold it back and delete it. **Git cannot hold both `demo/tech1` and `demo/tech1/replay`**, so join with `-`, not `/`. After judging, use `final-<topic>` for work on `app/final/`. Branch from `origin/main`; prefix commits with `[<ID>]`.
+Suggested, not enforced: `<ID>/demo` as your working branch (e.g. `tetroid/demo`); `<ID>/demo-<topic>` for a side experiment, then fold it back and delete it. **Git cannot hold both `tetroid/demo` and `tetroid/demo/replay`**, so join with `-`. After judging, `final-<topic>` for work on `app/final/`. Branch from `origin/main`; a `[<ID>]` commit prefix helps (optional).
 
 ### 4. Merging to main
 
-Open a PR from `demo/<ID>` to `main`. If it only touches `app/demos/<ID>/`, you may merge it yourself; anything outside your folder needs one other member's review. All demos must be on `main` before judging. The team sets the competition deadline in `docs/day2/README.md`.
+Open a PR from your demo branch to `main`. If it only touches `app/demos/<ID>/`, you may merge it yourself; anything outside your folder needs one other member's review. All demos must be on `main` before judging. The team sets the competition deadline in `docs/day2/README.md`.
 
 ### 5. Each demo's README
 
