@@ -120,23 +120,32 @@
       '<div class="noblame">' + t('noBlame') + q('q5') + '</div></div>';
   }
 
+  function focusDetails(id) {
+    // Shown under the focused item's row: the receipt + reason chips only.
+    // The row above already carries the name and the −5/−/+/+5 steppers.
+    return '<div class="focusrow" id="focusblock-' + id + '">' + receipt(id) + chipsHtml(id) + '</div>';
+  }
+
+  function smallRow(id) {
+    var x = M.item(id), cc = chosen(id);
+    return '<div class="prow" data-a="focus" data-id="' + id + '" title="' + t('focusHint') + '"><div class="pname">' + name(x) + '<small>' + t('avgIs') + ' ' + f1(est[id].avg) + ' × ' + est[id].weatherFactor.toFixed(2) + ' → ' + t('suggest') + ' ' + sugg[id] + '</small></div>' +
+      '<div class="stepper small"><button data-a="minus5" data-id="' + id + '">−5</button><button data-a="minus" data-id="' + id + '">−</button><span class="num">' + cc + '</span><button data-a="plus" data-id="' + id + '">+</button><button data-a="plus5" data-id="' + id + '">+5</button></div>' + chipsHtml(id) + '</div>';
+  }
+
   function planScreen() {
-    var focus = state.plan.focus || 'karaage', it = M.item(focus), c = chosen(focus), d = c - sugg[focus];
-    var focusRow = '<div class="focusrow"><div class="fleft">' + receipt(focus) + '</div><div class="fright">' +
-      '<div class="pname big-name">' + name(it) + '</div>' +
-      '<div class="stepper"><button data-a="minus5" data-id="' + focus + '" aria-label="-5">−5</button><button data-a="minus" data-id="' + focus + '" aria-label="-1">−</button><span class="big num" id="big-' + focus + '">' + c + '</span><button data-a="plus" data-id="' + focus + '" aria-label="+1">+</button><button data-a="plus5" data-id="' + focus + '" aria-label="+5">+5</button></div>' +
-      (d ? '<div class="diffbadge">' + t('diff', { s: sugg[focus], c: c, d: (d > 0 ? '+' : '') + d }) + '</div>' : '<div class="sugg">' + t('suggest') + ' ' + sugg[focus] + '</div>') +
-      chipsHtml(focus) + '</div></div>';
-    var rows = PLAN_ITEMS.filter(function (id) { return id !== focus; }).map(function (id) {
-      var x = M.item(id), cc = chosen(id);
-      return '<div class="prow" data-a="focus" data-id="' + id + '" title="' + t('focusHint') + '"><div class="pname">' + name(x) + '<small>' + t('avgIs') + ' ' + f1(est[id].avg) + ' × ' + est[id].weatherFactor.toFixed(2) + ' → ' + t('suggest') + ' ' + sugg[id] + '</small></div>' +
-        '<div class="stepper small"><button data-a="minus5" data-id="' + id + '">−5</button><button data-a="minus" data-id="' + id + '">−</button><span class="num">' + cc + '</span><button data-a="plus" data-id="' + id + '">+</button><button data-a="plus5" data-id="' + id + '">+5</button></div>' + chipsHtml(id) + '</div>';
+    var focus = state.plan.focus || 'karaage';
+    var body = PLAN_ITEMS.map(function (id) {
+      // Every item keeps its row; the focused one gets its receipt underneath:
+      // a · b · c ┐(receipt) ┘ · d — the order never changes
+      var html = smallRow(id);
+      if (id === focus) html += focusDetails(id);
+      return html;
     }).join('');
     var blocked = PLAN_ITEMS.some(function (id) { var rr = E.reasonRule(sugg[id], chosen(id)); return rr.required && !state.plan.reason[id]; });
     return sceneCard('sceneA', 'whereA') + '<div class="frame tablet"><div class="screen">' +
       '<div class="shead"><h2>' + t('planTitle') + '</h2><div class="wx">' + t('tomorrowForecast') + t('colon') + '<b>' + t(forecast) + '</b> ☔' + q('q1') + '</div></div>' +
-      '<div class="yday">' + t('yesterday', { i: name(it), s: yday.suggested, c: yday.chief, a: yday.actual }) + q('q3') + '</div>' +
-      focusRow + rows +
+      '<div class="yday">' + t('yesterday', { i: name(M.item('karaage')), s: yday.suggested, c: yday.chief, a: yday.actual }) + q('q3') + '</div>' +
+      body +
       '<button class="decide"' + (blocked ? ' disabled' : '') + ' data-a="decide">' + (state.plan.decided ? '✓ ' + t('decided') : t('decideBtn')) + '</button>' +
       '</div></div>';
   }

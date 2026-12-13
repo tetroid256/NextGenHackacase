@@ -178,3 +178,5 @@ th { background: #f1ece0; font-size: .95rem; }
 @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
 .prow { cursor: pointer; }
 .prow:hover { background: #faf7ee; }
+.focusrow { display: block; margin: -4px 0 14px; border-left: 4px solid #17694f; }
+.focusrow .receipt { max-width: 460px; }
