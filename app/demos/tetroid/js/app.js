@@ -4,7 +4,7 @@
   var PLAN_ITEMS = ['karaage', 'sushi', 'makunouchi', 'noriben', 'croquette'];
   var COUNT_ITEMS = ['karaage', 'sushi', 'makunouchi'];
   var REASONS = ['localEvent', 'nearbySale', 'shortStaffed', 'ingredients', 'other'];
-  var VIEWS = ['plan', 'count', 'night', 'value', 'rules'];
+  var VIEWS = ['plan', 'count', 'night', 'rules', 'value'];
   var app = document.getElementById('app');
 
   // ---------- derived data (computed once) ----------
@@ -17,6 +17,8 @@
     sugg[it.id] = E.suggestCooking(est[it.id].usual, 0, 'pool');
   });
   var learned = M.learnRules(), score = M.scorecard(), yday = M.yesterday();
+  var rainRule = learned.filter(function (x) { return x.key === 'rain'; })[0];
+  var nearbyN = M.nearbyStores().length;
 
   function cookedToday(id) {
     var lf = est[id].lf;
@@ -24,210 +26,275 @@
   }
 
   // ---------- state ----------
-  var state;
+  var state, toastTimer;
   function baseState() {
-    return { view: 'plan', step: 0, showQ: false,
+    return { view: 'plan', step: 0, showQ: false, toast: null,
       plan: { chosen: {}, reason: {}, decided: false, shared: [] },
-      count: { actual: 'rain', counts: null, closed: false },
-      night: { step: 0, past: null },
-      value: { wasteCut: 20, markdownCut: 15, cann: 25 } };
+      count: { actual: 'heavyRain', counts: {}, printed: false },
+      night: { step: 0, past: null } };
   }
   function chosen(id) { return state.plan.chosen[id] != null ? state.plan.chosen[id] : sugg[id]; }
 
   function sceneNight(id) {
-    var it = M.item(id);
-    return E.simulateNight({ item: it, dayDemand: M.sceneDayDemand(id), F: est[id].usual, forecast: forecast,
+    return E.simulateNight({ item: M.item(id), dayDemand: M.sceneDayDemand(id), F: est[id].usual, forecast: forecast,
       actual: state.count.actual, cookedToday: cookedToday(id), cookedFresh: id === 'karaage' ? chosen(id) : sugg[id] });
   }
-  function counts() {
-    if (state.count.counts) return state.count.counts;
-    var c = {}; COUNT_ITEMS.forEach(function (id) { c[id] = sceneNight(id).freshflow.steps[0].left; });
-    return c;
+  // Leftover at 18:30: the worker's count if entered, else what the night would leave
+  function leftAt1830(id) {
+    return state.count.counts[id] != null ? state.count.counts[id] : sceneNight(id).freshflow.steps[0].left;
+  }
+  function mdFor(id, actual) {
+    var it = M.item(id);
+    return E.markdown({ R: leftAt1830(id), F: est[id].usual, slot: '18:30', forecast: forecast, actual: actual || state.count.actual, price: it.price, weightKg: it.weightKg });
   }
 
-  // ---------- script for arrow keys ----------
+  // ---------- script for arrow keys (order follows docs/pitch-script-day2.md) ----------
+  function decideKaraage(s) {
+    s.plan.chosen.karaage = M.scene.chiefKaraage; s.plan.reason.karaage = 'localEvent';
+    s.plan.decided = true; s.plan.shared = ['localEvent'];
+  }
   var SCRIPT = [
     function (s) { s.view = 'plan'; },
-    function (s) { s.view = 'plan'; s.plan.chosen.karaage = M.scene.chiefKaraage; s.plan.reason.karaage = 'localEvent'; s.plan.shared = ['localEvent']; },
-    function (s) { s.view = 'count'; s.count.actual = 'rain'; },
+    function (s) { s.view = 'plan'; decideKaraage(s); },
     function (s) { s.view = 'count'; s.count.actual = 'heavyRain'; },
-    function (s) { s.view = 'night'; s.night.step = 0; },
-    function (s) { s.view = 'night'; s.night.step = 1; },
-    function (s) { s.view = 'night'; s.night.step = 2; },
-    function (s) { s.view = 'value'; },
-    function (s) { s.view = 'rules'; }
+    function (s) { s.view = 'count'; s.count.actual = 'rain'; },
+    function (s) { s.view = 'night'; s.count.actual = 'heavyRain'; s.night.step = 0; },
+    function (s) { s.view = 'night'; s.count.actual = 'heavyRain'; s.night.step = 1; },
+    function (s) { s.view = 'night'; s.count.actual = 'heavyRain'; s.night.step = 2; },
+    function (s) { s.view = 'rules'; },
+    function (s) { s.view = 'value'; }
   ];
+  var VIEW_FIRST_STEP = { plan: 0, count: 2, night: 4, rules: 7, value: 8 };
   function goStep(i) {
     i = Math.max(0, Math.min(SCRIPT.length - 1, i));
-    var keep = { showQ: state ? state.showQ : false };
+    var keep = { showQ: state ? state.showQ : false, value: state ? state.value : null };
     state = baseState(); state.showQ = keep.showQ;
-    for (var k = 0; k <= i; k++) SCRIPT[k](state);
-    state.step = i; render();
+    state.value = keep.value || { wasteCut: 20, markdownCut: 15, cann: 25 };
+    for (var k = 0; k <= i; k++) SCRIPT[k](state); // later steps set the weather explicitly
+    state.step = i;
+    if (i === 1) toast([t('toastPlan', { i: name(M.item('karaage')), c: chosen('karaage') }), t('toastShare', { r: t('r_localEvent'), n: nearbyN })]);
+    render(true);
   }
 
   // ---------- helpers ----------
-  function yen(x) { return '¥' + Math.round(x).toLocaleString('en-US'); }
-  function man(x) { return FF.i18n.lang === 'ja' ? '約' + (x / 1e4).toLocaleString('ja-JP', { maximumFractionDigits: 0 }) + '万円' : '≈¥' + (x / 1e6).toFixed(1) + 'm'; }
-  function oku(x) { return FF.i18n.lang === 'ja' ? '約' + (x / 1e8).toFixed(1) + '億円' : '≈¥' + Math.round(x / 1e6) + 'm'; }
+  function yen(x) { return (x < 0 ? '−' : '') + '¥' + Math.abs(Math.round(x)).toLocaleString('en-US'); }
+  // Display rounding follows the deck: ¥100k steps (JA 万円) and ¥10m steps for the chain
+  function man(x) { return FF.i18n.lang === 'ja' ? '約' + Math.round(x / 1e5) * 10 + '万円' : '≈¥' + (Math.round(x / 1e5) / 10).toFixed(1) + 'M'; }
+  function oku(x) { return FF.i18n.lang === 'ja' ? '約' + (Math.round(x / 1e7) / 10).toFixed(1) + '億円' : '≈¥' + Math.round(x / 1e7) * 10 + 'M'; }
   function name(it) { return FF.i18n.lang === 'ja' ? it.ja : it.en; }
   function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
   function q(key) { return state.showQ ? '<span class="qtag">' + t(key) + '</span>' : ''; }
   function pct(r) { return Math.round(r * 100); }
+  function mins(n) { return t('min', { n: Math.round(n) }); }
+  function toast(msgs) { state.toast = msgs; clearTimeout(toastTimer); toastTimer = setTimeout(function () { state.toast = null; render(); }, 4000); }
 
   // ---------- screens ----------
+  function sceneCard(sceneKey, whereKey) {
+    return '<div class="scene"><b>' + t(sceneKey) + '</b><span>' + t(whereKey) + '</span></div>';
+  }
+
   function receipt(id) {
-    var e = est[id];
+    var e = est[id], c = chosen(id), r = state.plan.reason[id];
+    var chief = c !== sugg[id] ? '<div class="r-line r-chief"><span>' + t('chiefStep', { r: r ? t('r_' + r) : '…' }) + q('q6') + '</span><span class="num">' + (c > sugg[id] ? '+' : '') + (c - sugg[id]) + '</span></div>' +
+      '<div class="r-total"><span>' + t('finalStep') + '</span><b class="num">' + c + '</b></div>' : '';
     return '<div class="receipt">' +
       '<div class="r-title">' + t('receipt') + q('q2') + '</div>' +
-      '<div class="r-line"><span>' + t('avg4') + '</span><span>' + e.lf.fullSales.join(' · ') + '</span></div>' +
-      '<div class="r-line r-sub"><span>→ ' + t('avgIs') + '</span><b>' + f1(e.avg) + '</b></div>' +
+      '<div class="r-line"><span>' + t('avg4') + '</span><span class="num">' + e.lf.fullSales.join(' · ') + '</span></div>' +
+      '<div class="r-line r-sub"><span>→ ' + t('avgIs') + '</span><b class="num">' + f1(e.avg) + '</b></div>' +
       '<div class="r-note">' + t('notYesterday') + '</div>' +
-      '<div class="r-line r-strike"><span>' + t('excluded', { n: e.excludedMarkdownUnits }) + '</span><span>×0</span></div>' +
-      '<div class="r-line"><span>' + t('weatherStep', { w: t(forecast) }) + q('q1') + '</span><span>×' + e.weatherFactor.toFixed(2) + ' → ' + f1(e.avg * e.weatherFactor) + '</span></div>' +
-      '<div class="r-line"><span>' + t('eventStep') + '</span><span>' + t('none') + ' ×1.00</span></div>' +
-      '<div class="r-line"><span>' + t('preorder') + '</span><span>0</span></div>' +
-      '<div class="r-total"><span>' + t('resultStep') + '</span><b>' + sugg[id] + '</b></div></div>';
+      '<div class="r-line r-strike"><span>' + t('excluded', { n: e.excludedMarkdownUnits }) + '</span><span class="num">×0</span></div>' +
+      '<div class="r-line"><span>' + t('weatherStep', { w: t(forecast) }) + q('q1') + '<small class="learned">' + t('learnedFrom', { n: rainRule.days }) + q('q4') + '</small></span><span class="num">×' + e.weatherFactor.toFixed(2) + ' → ' + f1(e.avg * e.weatherFactor) + '</span></div>' +
+      '<div class="r-line"><span>' + t('eventStep') + '</span><span class="num">' + t('none') + ' ×1.00</span></div>' +
+      '<div class="r-line"><span>' + t('preorder') + '</span><span class="num">0</span></div>' +
+      '<div class="r-total"><span>' + t('resultStep') + '</span><b class="num">' + sugg[id] + '</b></div>' + chief + '</div>';
+  }
+
+  function chipsHtml(id) {
+    var c = chosen(id), rr = E.reasonRule(sugg[id], c);
+    if (!rr.show) return '';
+    var diff = c - sugg[id];
+    var warn = rr.required && !state.plan.reason[id] ? '<div class="warn">' + t('required', { n: Math.abs(diff), dir: t(diff > 0 ? 'more' : 'fewer') }) + '</div>' : '';
+    return '<div class="chips"><div class="chips-q">' + t('whyChange') + '</div>' + warn +
+      REASONS.map(function (r) { return '<button class="chip' + (state.plan.reason[id] === r ? ' on' : '') + '" data-a="reason" data-id="' + id + '" data-r="' + r + '">' + t('r_' + r) + '</button>'; }).join('') +
+      '<div class="noblame">' + t('noBlame') + q('q5') + '</div></div>';
   }
 
   function planScreen() {
-    var rows = PLAN_ITEMS.map(function (id) {
-      var it = M.item(id), c = chosen(id), rr = E.reasonRule(sugg[id], c), focus = id === 'karaage';
-      var chips = rr.show ? '<div class="chips"><div class="chips-q">' + t('whyChange') + (rr.required && !state.plan.reason[id] ? ' <span class="warn">' + t('required') + '</span>' : '') + '</div>' +
-        REASONS.map(function (r) { return '<button class="chip' + (state.plan.reason[id] === r ? ' on' : '') + '" data-a="reason" data-id="' + id + '" data-r="' + r + '">' + t('r_' + r) + '</button>'; }).join('') +
-        '<div class="noblame">' + t('noBlame') + '</div>' +
-        (state.plan.reason[id] ? '<div class="shared">✓ ' + t('shared', { r: t('r_' + state.plan.reason[id]) }) + '</div>' : '') + '</div>' : '';
-      return '<div class="prow' + (focus ? ' focus' : '') + '">' +
-        '<div class="pname">' + name(it) + '<small>' + t('suggest') + ' ' + sugg[id] + '</small></div>' +
-        '<div class="stepper"><button data-a="minus" data-id="' + id + '">−</button><span class="big">' + c + '</span><button data-a="plus" data-id="' + id + '">＋</button></div>' +
-        (focus ? receipt(id) : '<div class="oneline">' + t('avgIs') + ' ' + f1(est[id].avg) + ' × ' + est[id].weatherFactor.toFixed(2) + ' → ' + sugg[id] + '</div>') +
-        chips + '</div>';
+    var focus = 'karaage', it = M.item(focus), c = chosen(focus), d = c - sugg[focus];
+    var focusRow = '<div class="focusrow"><div class="fleft">' + receipt(focus) + '</div><div class="fright">' +
+      '<div class="pname big-name">' + name(it) + '</div>' +
+      '<div class="stepper"><button data-a="minus" data-id="' + focus + '" aria-label="-1">−</button><span class="big num" id="big-' + focus + '">' + c + '</span><button data-a="plus" data-id="' + focus + '" aria-label="+1">+</button></div>' +
+      (d ? '<div class="diffbadge">' + t('diff', { s: sugg[focus], c: c, d: (d > 0 ? '+' : '') + d }) + '</div>' : '<div class="sugg">' + t('suggest') + ' ' + sugg[focus] + '</div>') +
+      chipsHtml(focus) + '</div></div>';
+    var rows = PLAN_ITEMS.filter(function (id) { return id !== focus; }).map(function (id) {
+      var x = M.item(id), cc = chosen(id);
+      return '<div class="prow"><div class="pname">' + name(x) + '<small>' + t('avgIs') + ' ' + f1(est[id].avg) + ' × ' + est[id].weatherFactor.toFixed(2) + ' → ' + t('suggest') + ' ' + sugg[id] + '</small></div>' +
+        '<div class="stepper small"><button data-a="minus" data-id="' + id + '">−</button><span class="num">' + cc + '</span><button data-a="plus" data-id="' + id + '">+</button></div>' + chipsHtml(id) + '</div>';
     }).join('');
     var blocked = PLAN_ITEMS.some(function (id) { var rr = E.reasonRule(sugg[id], chosen(id)); return rr.required && !state.plan.reason[id]; });
-    return '<div class="who">' + t('whoPlan') + '</div><div class="frame tablet"><div class="screen">' +
-      '<div class="shead"><h2>' + t('planTitle') + '</h2><div class="wx">' + t('tomorrowForecast') + ': <b>' + t(forecast) + '</b> ☔ ' + q('q1') + '</div></div>' +
-      '<div class="yday">' + t('yesterday', { s: yday.suggested, c: yday.chief, a: yday.actual }) + q('q3') + '</div>' +
-      rows +
+    return sceneCard('sceneA', 'whereA') + '<div class="frame tablet"><div class="screen">' +
+      '<div class="shead"><h2>' + t('planTitle') + '</h2><div class="wx">' + t('tomorrowForecast') + t('colon') + '<b>' + t(forecast) + '</b> ☔' + q('q1') + '</div></div>' +
+      '<div class="yday">' + t('yesterday', { i: name(it), s: yday.suggested, c: yday.chief, a: yday.actual }) + q('q3') + '</div>' +
+      focusRow + rows +
       '<button class="decide"' + (blocked ? ' disabled' : '') + ' data-a="decide">' + (state.plan.decided ? '✓ ' + t('decided') : t('decideBtn')) + '</button>' +
       '</div></div>';
   }
 
   function stickerHtml(it, rate) {
-    return '<div class="sticker"><div class="s-pct">' + pct(rate) + '%<small>OFF</small></div><div class="s-body"><div>' + name(it) + '</div><div class="s-price"><s>' + yen(it.price) + '</s> ' + yen(E.priceAfter(it.price, rate)) + '</div><div class="s-time">FreshFlow · 18:30</div></div></div>';
+    return '<div class="sticker"><div class="s-pct">' + t('stickerOff', { p: pct(rate) }) + '</div><div class="s-body"><div>' + name(it) + '</div><div class="s-price"><s>' + yen(it.price) + '</s> ' + yen(E.priceAfter(it.price, rate)) + '</div><div class="s-time">' + t('stickerTime', { t: '18:30' }) + '</div></div></div>';
   }
 
   function countScreen() {
-    var c = counts();
     var weatherBtns = ['sunny', 'cloudy', 'rain', 'heavyRain'].map(function (w) {
       return '<button class="wbtn' + (state.count.actual === w ? ' on' : '') + '" data-a="actual" data-w="' + w + '">' + t(w) + '</button>';
     }).join('');
+    var stickers = 0;
     var items = COUNT_ITEMS.map(function (id) {
-      var it = M.item(id), R = c[id];
-      var m = E.markdown({ R: R, F: est[id].usual, slot: '18:30', forecast: forecast, actual: state.count.actual, price: it.price, weightKg: it.weightKg });
-      var tiles = ''; for (var n = 0; n <= 15; n++) tiles += '<button class="tile' + (n === R ? ' on' : '') + '" data-a="count" data-id="' + id + '" data-n="' + n + '">' + n + '</button>';
-      var opts = id === 'karaage' ? '<div class="opts"><div class="opts-t">' + t('options') + '</div>' + m.options.map(function (o) {
-        return '<div class="opt' + (o.rate === m.chosen ? ' on' : '') + (o.allowed ? '' : ' off') + '"><span>' + (o.rate ? t('off', { p: pct(o.rate) }) : t('noDiscount')) + '</span><span>' + (o.allowed ? yen(o.value) : t('notNow')) + '</span></div>';
-      }).join('') + '</div>' : '';
-      return '<div class="crow"><div class="cname">' + name(it) + ' <small>' + t('left') + '</small></div><div class="tiles">' + tiles + '</div>' +
-        '<div class="mdres ' + (m.chosen ? 'disc' : 'none') + '">' + (m.chosen ? t('off', { p: pct(m.chosen) }) + ' → ' + yen(E.priceAfter(it.price, m.chosen)) : t('noDiscount')) + '</div>' +
-        '<div class="why">' + t('whyMd', { d: f1(m.D), r: R }) + '</div>' + opts +
-        (m.chosen ? stickerHtml(it, m.chosen) : '') + '</div>';
+      var it = M.item(id), R = leftAt1830(id), m = mdFor(id);
+      if (m.chosen) stickers += R;
+      var base = mdFor(id, forecast); // same count, weather as forecast
+      var cause = m.w < 1 && m.chosen ? '<div class="cause">' + t('causeWorse', { a: t(state.count.actual), d0: Math.round(base.D), d: Math.round(m.D), p: pct(m.chosen) }) + q('q1') + '</div>' : '';
+      var opts = '<details class="opts"><summary>' + t('calcShow') + q('q4') + '</summary><div class="opts-t">' + t('optValue') + '</div>' + m.options.map(function (o) {
+        return '<div class="opt' + (o.rate === m.chosen ? ' on' : '') + (o.allowed ? '' : ' off') + '"><span>' + (o.rate ? pct(o.rate) + '%' : t('noDiscount')) + '</span><span class="num">' + (o.allowed ? yen(o.value) : t('notNow')) + '</span></div>';
+      }).join('') + '</details>';
+      return '<div class="crow"><div class="crow-head"><span class="cname">' + name(it) + '</span>' +
+        '<div class="stepper small"><button data-a="cminus" data-id="' + id + '">−</button><span class="num">' + t('left') + ' ' + R + '</span><button data-a="cplus" data-id="' + id + '">+</button></div></div>' +
+        '<div class="band ' + (m.chosen ? 'disc' : 'none') + '" id="band-' + id + '">' + (m.chosen ? t('bandOff', { p: pct(m.chosen), n: R, y: yen(E.priceAfter(it.price, m.chosen)) }) : t('bandNone')) + '</div>' +
+        cause + '<div class="why">' + t('whyMd', { d: Math.round(m.D), r: R }) + '</div>' +
+        (m.chosen ? stickerHtml(it, m.chosen) : '') + opts + '</div>';
     }).join('');
-    var card = '<div class="plancard"><b>' + t('planCard') + '</b>: ' + name(M.item('karaage')) + ' ' + chosen('karaage') +
-      (state.plan.reason.karaage ? '（' + t('r_' + state.plan.reason.karaage) + '）' : '') + ' · ' + t('tomorrowForecast') + ' ' + t(forecast) + '</div>';
-    return '<div class="who">' + t('whoCount') + '</div><div class="frame phone"><div class="screen">' + card +
+    var r = state.plan.reason.karaage;
+    var card = '<div class="plancard"><b>' + t('planCard') + '</b>' + t('colon') + t('planCardBody', { i: name(M.item('karaage')), c: chosen('karaage'), r: r ? t('paren', { x: t('r_' + r) }) : '', f: t(forecast) }) + '</div>';
+    var task = E.countTaskMinutes(COUNT_ITEMS.length, stickers);
+    return sceneCard('sceneB', 'whereB') + '<div class="frame phone"><div class="screen">' + card +
       '<h2>' + t('countTitle') + '</h2>' +
-      '<div class="wxrow">' + q('q1') + '<div>' + t('todayForecast') + ': <b>' + t(forecast) + '</b></div><div>' + t('todayActual') + ':</div><div class="wbtns">' + weatherBtns + '</div>' +
+      '<div class="wxrow"><div>' + t('todayForecast') + t('colon') + '<b>' + t(forecast) + '</b>' + q('q1') + '</div><div class="wlabel">' + t('todayActual') + '</div><div class="wbtns">' + weatherBtns + '</div>' +
       (state.count.actual === forecast ? '<div class="wnote">' + t('wNote') + '</div>' : '') + '</div>' +
-      items + '<div class="task">' + t('taskTime') + '</div>' +
-      '<button class="decide" data-a="close">' + (state.count.closed ? '✓ ' + t('closed') : t('closeBtn')) + '</button></div></div>';
+      items +
+      '<button class="decide" data-a="print"' + (stickers ? '' : ' disabled') + '>' + (state.count.printed ? '✓ ' + t('printed', { n: stickers }) : t('printBtn', { n: stickers })) + '</button>' +
+      '<div class="task">' + t('taskTime', { m: Math.max(1, Math.round(task)), k: COUNT_ITEMS.length, n: stickers }) + '</div>' +
+      '<div class="next">' + t('next2000') + '</div><div class="noblame big">' + t('noBlameB') + q('q5') + '</div></div></div>';
   }
 
   function nightScreen() {
-    var n, label, it;
-    if (state.night.past) {
-      var pn = state.night.past; it = pn.item;
-      n = E.simulateNight({ item: it, dayDemand: pn.dayDemand, F: pn.F, forecast: pn.forecast, actual: pn.actual, cookedToday: pn.cookedToday, cookedFresh: pn.cookedFresh });
-      label = t('pastLabel', { d: pn.day, i: name(it), f: t(pn.forecast), a: t(pn.actual), e: pn.event ? t('withEvent') : '' });
+    var n, label, it, past = state.night.past;
+    if (past) {
+      it = past.item;
+      n = E.simulateNight({ item: it, dayDemand: past.dayDemand, F: past.F, forecast: past.forecast, actual: past.actual, cookedToday: past.cookedToday, cookedFresh: past.cookedFresh });
+      label = t('pastLabel', { d: M.TODAY - past.day, i: name(it), f: t(past.forecast), a: t(past.actual), e: past.event ? t('withEvent') : '' });
     } else {
       it = M.item('karaage'); n = sceneNight('karaage'); label = t('sceneLabel', { a: t(state.count.actual) });
     }
-    // Store-level evening work: stickers over the top 10 items on the demo night
     var stickers = 0; M.items.forEach(function (x) { stickers += sceneNight(x.id).freshflow.stickers; });
-    var mins = E.staffMinutes(stickers), st = state.night.step;
+    var work = E.staffMinutes(stickers), st = state.night.step;
     function col(key, r) {
-      var lines = '<div class="nrow"><span>' + t('cooked') + '</span><b>' + r.cooked + '</b></div>' +
+      var lines = '<div class="nrow"><span>' + t('cooked') + '</span><b class="num">' + r.cooked + '</b></div>' +
         '<div class="nrow"><span>' + t('shelf18') + q('q3') + '</span><b class="' + (r.stockedAt18 ? 'ok' : 'bad') + '">' + (r.stockedAt18 ? t('stocked') : t('empty')) + '</b></div>';
-      var at = key === 'today' ? ['18:30', '20:30'] : ['18:30', '20:00'];
       r.steps.forEach(function (s, i) {
         if (s.at === 'close' || i > st) return;
-        var same = i > 0 && r.steps[0].rate === s.rate; // already stickered at 18:30
+        var same = i > 0 && r.steps[0].rate === s.rate;
         var act = s.rate === 0 || s.left === 0 || same ? t('action0') : s.rate === 0.5 && key === 'today' ? t('actionHalf', { n: s.left }) : t('actionPct', { n: s.left, p: pct(s.rate) });
-        lines += '<div class="nrow"><span>' + at[i] + '</span><span>' + t('leftAt', { n: s.left }) + ' · ' + act + '</span></div>';
+        lines += '<div class="nrow"><span class="num">' + s.at + '</span><span>' + t('leftAt', { n: s.left }) + ' · ' + act + '</span></div>';
       });
-      if (st >= 2) {
-        lines += '<div class="nrow big2"><span>' + t('wasted') + '</span><b class="' + (r.wasted ? 'bad' : 'ok') + '">' + r.wasted + ' (' + f1(r.wasteKg) + ' kg)</b></div>' +
-          '<div class="nrow"><span>' + t('grossNote') + '</span><b>' + yen(r.grossYen) + '</b></div>' +
-          '<div class="nrow"><span>' + t('staff') + '</span><b>' + (key === 'today' ? mins.today : Math.round(mins.freshflow)) + ' min</b></div>';
-      }
+      if (st >= 2) lines += '<div class="nrow"><span>' + t('wasted') + '</span><b class="' + (r.wasted ? 'bad' : 'ok') + '">' + t('packs', { n: r.wasted }) + ' (' + f1(r.wasteKg) + ' kg)</b></div>' +
+        '<div class="nrow"><span>' + t('gross') + '</span><b class="num">' + yen(r.grossYen) + '</b></div>';
       return '<div class="ncol ' + key + '"><h3>' + t(key) + '</h3><div class="nsub">' + t(key === 'today' ? 'todaySub' : 'freshSub') + '</div>' + lines + '</div>';
     }
-    var steps = ['step1830', 'step2030', 'stepClose'].map(function (k, i) { return '<button class="sbtn' + (i === st ? ' on' : '') + '" data-a="nstep" data-n="' + i + '">' + t(k) + '</button>'; }).join('');
-    return '<h2>' + t('nightTitle') + '</h2><div class="nlabel">' + label + '</div><div class="nsteps">' + steps +
-      '<button class="sbtn alt" data-a="another">' + t('another') + '</button>' + (state.night.past ? '<button class="sbtn alt" data-a="scene">' + t('backScene') + '</button>' : '') + '</div>' +
-      '<div class="ncols">' + col('today', n.today) + col('freshflow', n.freshflow) + '</div>';
+    var band = '';
+    if (st >= 2) {
+      band = '<div class="resultband pop"><div class="rb-label">' + t(past ? 'wasted' : 'band') + '</div>' +
+        '<div class="rb-big"><span class="bad num">' + t('packs', { n: n.today.wasted }) + '</span> → <span class="ok num flash">' + t('packs', { n: n.freshflow.wasted }) + '</span></div>' +
+        '<div class="rb-sub">' + t('bandKg', { a: f1(n.today.wasteKg), b: f1(n.freshflow.wasteKg) }) + '</div>' +
+        (past ? '<div class="rb-note">' + t('pastWork') + '</div>' : '<div class="rb-sub">' + t('bandWork', { a: mins(work.today), b: mins(work.freshflow) }) + '</div><div class="rb-note">' + t('workNote', { lim: P.newWorkLimitMinutes }) + '</div>') + '</div>';
+    }
+    var steps = ['step1', 'step2', 'stepClose'].map(function (k, i) { return '<button class="sbtn' + (i === st ? ' on' : '') + '" data-a="nstep" data-n="' + i + '">' + t(k) + '</button>'; }).join('');
+    return '<div class="nhead"><h2>' + t('nightTitle') + '</h2><span class="example">' + t('exampleTag') + '</span></div><div class="nlabel">' + label + '</div><div class="nsteps">' + steps +
+      '<button class="sbtn alt" data-a="another">' + t('another') + '</button>' + (past ? '<button class="sbtn alt" data-a="scene">' + t('backScene') + '</button>' : '') + '</div>' +
+      band + '<div class="ncols">' + col('today', n.today) + col('freshflow', n.freshflow) + '</div>';
   }
 
   function valueScreen() {
     var v = state.value, r = E.valueCalc({ wasteCut: v.wasteCut / 100, markdownCut: v.markdownCut / 100, cannibalisation: v.cann / 100 });
     function slider(key, label, min, max) {
-      return '<label class="slider"><span>' + t(label) + ': <b>' + v[key] + '%</b></span><input type="range" min="' + min + '" max="' + max + '" value="' + v[key] + '" data-a="slider" data-k="' + key + '"></label>';
+      return '<label class="slider"><span>' + t(label) + t('colon') + '<b>' + v[key] + '%</b></span><input type="range" min="' + min + '" max="' + max + '" value="' + v[key] + '" data-a="slider" data-k="' + key + '"></label>';
     }
+    var other = 6.3, exp = 3.2; // Exh. 5
     return '<h2>' + t('valueTitle') + '</h2><div class="vbig"><div class="vcard"><div>' + t('pilot') + '</div><b>' + man(r.pilot) + '</b></div>' +
       '<div class="vcard main"><div>' + t('chain') + '</div><b>' + oku(r.chainYear) + '</b><div>' + t('opShare', { p: Math.round(r.shareOfOperatingProfit * 100) }) + '</div></div></div>' +
+      '<div class="target">' + t('targetTag') + '</div>' +
       '<div class="vnote">' + t('breakdown', { w: man(r.waste), f: man(r.fees), m: man(r.markdown) }) + '</div>' +
       slider('wasteCut', 'wasteCut', 5, 35) + slider('markdownCut', 'mdCut', 0, 30) + slider('cann', 'cann', 10, 30) +
-      '<div class="vnote">' + t('target') + '</div>';
+      '<div class="vnote">' + t('chiefGap', { a: exp, b: other, c: v.wasteCut, d: f1(other * (1 - v.wasteCut / 100)) }) + '</div>';
   }
 
   function rulesScreen() {
     var lr = '<table><tr><th>' + t('ruleCol') + '</th><th>' + t('estCol') + '</th><th>' + t('daysCol') + '</th><th>' + t('usedCol') + '</th></tr>' +
-      learned.map(function (x) { return '<tr><td>' + t('k_' + x.key) + '</td><td>×' + x.factor.toFixed(2) + '</td><td>' + x.days + '</td><td>×' + x.rule.toFixed(2) + '</td></tr>'; }).join('') + '</table>';
+      learned.map(function (x) { return '<tr><td>' + t('k_' + x.key) + '</td><td class="num">×' + x.factor.toFixed(2) + '</td><td class="num">' + x.days + '</td><td class="num">×' + x.rule.toFixed(2) + '</td></tr>'; }).join('') + '</table>';
     var sc = '<table><tr><th>' + t('reasonCol') + '</th><th>' + t('nCol') + '</th><th>' + t('closerCol') + '</th><th>' + t('liftCol') + '</th><th>' + t('nextCol') + '</th></tr>' +
       score.map(function (b) {
-        var lift = (b.avgLift >= 0 ? '+' : '') + Math.round(b.avgLift * 100) + '%';
-        return '<tr><td>' + t('r_' + b.reason) + '</td><td>' + b.n + '</td><td>' + b.chiefCloser + ' / ' + b.n + '</td><td>' + lift + '</td><td>' + (b.becomesRule ? t('becomes', { x: lift }) : t('watch')) + '</td></tr>';
+        var lift = (b.avgLift >= 0 ? '+' : '−') + Math.abs(Math.round(b.avgLift * 100)) + '%';
+        return '<tr><td>' + t('r_' + b.reason) + '</td><td class="num">' + b.n + '</td><td class="num">' + b.chiefCloser + ' / ' + b.n + '</td><td class="num">' + lift + '</td><td>' + (b.becomesRule ? '<b class="ok">' + t('becomes', { x: lift }) + '</b>' : t('watch')) + '</td></tr>';
       }).join('') + '</table>';
     var shared = state.plan.shared.length ? state.plan.shared.map(function (r) { return '<span class="chip on">' + t('r_' + r) + '</span>'; }).join(' ') : t('sharedNone');
-    return '<h2>' + t('rulesTitle') + '</h2><h3>' + t('learnedTitle') + '</h3>' + lr + '<p class="vnote">' + t('learnedNote') + '</p>' +
-      '<h3>' + t('scoreTitle') + q('q3') + '</h3>' + sc + '<h3>' + t('sharedTitle') + '</h3><p>' + shared + '</p>';
+    return '<h2>' + t('rulesTitle') + '</h2><h3>' + t('learnedTitle') + q('q4') + '</h3>' + lr + '<p class="vnote">' + t('learnedNote') + '</p>' +
+      '<h3>' + t('scoreTitle') + q('q3') + q('q6') + '</h3>' + sc + '<h3>' + t('sharedTitle') + '</h3><p>' + shared + '</p>';
   }
 
   // ---------- render ----------
-  function render() {
+  var lastView = null;
+  function render(scroll) {
     document.documentElement.lang = FF.i18n.lang;
     var nav = VIEWS.map(function (v) { var k = 'nav' + v.charAt(0).toUpperCase() + v.slice(1); return '<button class="nav' + (state.view === v ? ' on' : '') + '" data-a="view" data-v="' + v + '">' + t(k) + '</button>'; }).join('');
     var body = { plan: planScreen, count: countScreen, night: nightScreen, value: valueScreen, rules: rulesScreen }[state.view]();
+    var dots = SCRIPT.map(function (_, i) { return '<span class="dot' + (i === state.step ? ' on' : '') + '"></span>'; }).join('');
+    var toastHtml = state.toast ? '<div class="toast">' + state.toast.map(function (m) { return '<div>✓ ' + m + '</div>'; }).join('') + '</div>' : '';
     app.innerHTML = '<header><div class="logo">Fresh<span>Flow</span></div><div class="store">' + t('store') + ' <span class="mock">' + t('mock') + '</span></div>' +
       '<div class="tools"><button data-a="q" class="' + (state.showQ ? 'on' : '') + '">' + t('qBtn') + '</button><button data-a="lang">' + t('langBtn') + '</button><button data-a="reset">' + t('reset') + '</button></div></header>' +
-      '<nav>' + nav + '</nav><main>' + body + '</main><footer>' + t('hint') + ' · ' + (state.step + 1) + '/' + SCRIPT.length + '</footer>';
+      '<nav>' + nav + '</nav><main>' + body + '</main>' + toastHtml +
+      '<footer><span class="dots">' + dots + '</span><b>' + (state.step + 1) + '. ' + t('s' + state.step) + '</b><span class="hint">' + t('hint') + '</span></footer>';
+    if (scroll || state.view !== lastView) {
+      window.scrollTo(0, 0);
+      var target = state.step === 1 ? document.querySelector('.chips') : (state.step === 2 || state.step === 3) ? document.getElementById('band-karaage') : null;
+      if (target) target.scrollIntoView({ block: 'center' });
+      if (target) target.classList.add('hl');
+    }
+    lastView = state.view;
   }
+
+  function pop(id) { var el = document.getElementById(id); if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
 
   // ---------- events ----------
   app.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-a]'); if (!b) return;
     var a = b.dataset.a, id = b.dataset.id;
-    if (a === 'view') state.view = b.dataset.v;
-    else if (a === 'plus' || a === 'minus') { state.plan.chosen[id] = Math.max(0, chosen(id) + (a === 'plus' ? 1 : -1)); if (state.plan.chosen[id] === sugg[id]) delete state.plan.reason[id]; state.plan.decided = false; }
-    else if (a === 'reason') { state.plan.reason[id] = b.dataset.r; if (state.plan.shared.indexOf(b.dataset.r) < 0) state.plan.shared.push(b.dataset.r); }
-    else if (a === 'decide' && state.view === 'plan') state.plan.decided = true;
-    else if (a === 'actual') state.count.actual = b.dataset.w;
-    else if (a === 'count') { var c = counts(); c[id] = +b.dataset.n; state.count.counts = c; }
-    else if (a === 'close') state.count.closed = true;
+    if (a === 'view') { state.view = b.dataset.v; state.step = VIEW_FIRST_STEP[state.view]; }
+    else if (a === 'plus' || a === 'minus') {
+      state.plan.chosen[id] = Math.max(0, chosen(id) + (a === 'plus' ? 1 : -1));
+      if (state.plan.chosen[id] === sugg[id]) delete state.plan.reason[id];
+      state.plan.decided = false; render(); pop('big-' + id); return;
+    }
+    else if (a === 'reason') { state.plan.reason[id] = b.dataset.r; state.plan.decided = false; }
+    else if (a === 'decide' && state.view === 'plan') {
+      state.plan.decided = true;
+      var msgs = [t('toastPlan', { i: name(M.item('karaage')), c: chosen('karaage') })];
+      Object.keys(state.plan.reason).forEach(function (k) {
+        var r = state.plan.reason[k];
+        if (state.plan.shared.indexOf(r) < 0) state.plan.shared.push(r);
+        msgs.push(t('toastShare', { r: t('r_' + r), n: nearbyN }));
+      });
+      toast(msgs);
+    }
+    else if (a === 'actual') { state.count.actual = b.dataset.w; state.count.printed = false; render(); pop('band-karaage'); return; }
+    else if (a === 'cplus' || a === 'cminus') { state.count.counts[id] = Math.max(0, leftAt1830(id) + (a === 'cplus' ? 1 : -1)); state.count.printed = false; }
+    else if (a === 'print') state.count.printed = true;
     else if (a === 'nstep') state.night.step = +b.dataset.n;
     else if (a === 'another') { state.night.past = M.pastNight(Math.floor(Math.random() * 100000)); state.night.step = 2; }
     else if (a === 'scene') state.night.past = null;
     else if (a === 'q') state.showQ = !state.showQ;
-    else if (a === 'lang') { FF.i18n.lang = FF.i18n.lang === 'ja' ? 'en' : 'ja'; }
+    else if (a === 'lang') {
+      FF.i18n.lang = FF.i18n.lang === 'ja' ? 'en' : 'ja';
+      history.replaceState(null, '', FF.i18n.lang === 'en' ? '?lang=en' : location.pathname);
+    }
     else if (a === 'reset') return goStep(0);
     render();
   });

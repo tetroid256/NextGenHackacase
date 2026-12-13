@@ -145,6 +145,12 @@
     return { today: p.todayStickerMinutes, freshflow: p.freshflowFixedMinutes + stickersFreshflow * p.secondsPerSticker / 60 };
   }
 
+  // Minutes for the 18:30 task on screen B: counting items plus stickers
+  function countTaskMinutes(itemsCounted, stickers) {
+    var p = P();
+    return (itemsCounted * p.countSecondsPerItem + stickers * p.secondsPerSticker) / 60;
+  }
+
   // Deck-formula value calculator (deck slide 5)
   function valueCalc(opts) {
     var v = P().value; opts = opts || {};
@@ -165,5 +171,5 @@
 
   FF.engine = { roundHalfUp: roundHalfUp, mean: mean, rng: rng, usualEstimate: usualEstimate,
     suggestCooking: suggestCooking, reasonRule: reasonRule, markdown: markdown, priceAfter: priceAfter,
-    simulateNight: simulateNight, staffMinutes: staffMinutes, valueCalc: valueCalc };
+    simulateNight: simulateNight, staffMinutes: staffMinutes, countTaskMinutes: countTaskMinutes, valueCalc: valueCalc };
 })(window.FF = window.FF || {});
