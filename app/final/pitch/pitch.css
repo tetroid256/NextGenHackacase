@@ -1,0 +1,23 @@
+/* Pitch pages: device frames around the real store app, problem cards, flow. */
+.lead { font-size: 1.15rem; max-width: 60rem; }
+.cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: .8rem 0; }
+.cards4 .vcard b { font-size: 2rem; }
+.who2 { background: var(--card); border-left: 6px solid var(--ink); padding: .5rem .9rem; border-radius: 6px; }
+.flow { display: flex; align-items: stretch; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+.fstep { flex: 1 1 12rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .8rem; display: flex; flex-direction: column; gap: .3rem; }
+.fstep b { font-size: 1.15rem; }
+.farrow { align-self: center; font-size: 1.6rem; color: var(--muted); }
+.framenote { text-align: center; color: var(--muted); margin-bottom: .4rem; }
+.frame iframe { display: block; width: 100%; border: 0; background: var(--paper); border-radius: 12px; }
+.frame.tablet iframe { height: min(70vh, 640px); }
+.frame.phone iframe { height: min(72vh, 720px); border-radius: 26px; }
+.toollink { color: #fff; border: 1px solid #fff6; border-radius: 6px; padding: .3rem .8rem; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: .8rem 0; }
+.kpis .vcard b { font-size: 1.6rem; }
+.rchart { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .6rem .8rem; }
+.legend { display: flex; gap: 1rem; font-size: .9rem; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .3rem; vertical-align: middle; }
+@media (max-width: 900px) { .cards4, .kpis { grid-template-columns: 1fr 1fr; } }
+
+main { padding-bottom: 6rem; }
+.vcard.main .vnote, .vcard.main div { color: #e9e4da; }

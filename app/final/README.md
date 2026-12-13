@@ -1,15 +1,22 @@
-# FreshFlow — final demo / 最終版デモ（作り始め）
+# FreshFlow — final demo / 最終版デモ
 
-Status: **work in progress**, built from the plan in `docs/day2/final-plan.md` (PR #26). The starting point is PR #25 (`app/demos/shun-meme/second/`: tetroid's screens + add-up ±5 buttons + ▶ demo + 12-week proof); this folder adds the jasonpats regression and the audit fixes.
-状態：**作り始め**。設計は `docs/day2/final-plan.md`（PR #26）。出発点は PR #25（`app/demos/shun-meme/second/`：tetroid の画面＋足していく±5ボタン＋▶デモ＋12週の証明）で、ここに jasonpats の回帰と監査の直しを足しています。
+`app/final/` has two parts that share the same calculations and data (`js/`):
+`app/final/` は、同じ計算とデータ（`js/`）を使う2つの部分に分かれています。
 
-## 起動とテスト / Run and test
+| | 店のアプリ `store/` | 発表用 `pitch/` |
+|---|---|---|
+| だれのため | 惣菜チーフと夜の担当（実際に使う道具） | 審査員（発表で見せる資料） |
+| 中身 | 明日の計画（理由の1タップ、製造指示書の印刷）、18:30と20:00の値引き（シールの印刷）、閉店の記録 | 課題、解決の流れ、店のアプリの実演（端末の枠の中に本物を表示）、同じ夜を2回、12週、学んだルール、価値とビジネスモデル、前提と出典 |
+| 入っていないもの | 台本、1日目の質問の札、比較、価値の計算 | 店の操作そのもの（枠の中の店のアプリで行う） |
+| 保存 | この端末に保存（localStorage）。「データを初期状態に戻す」で消える | 保存しない |
 
-- `index.html` を開くだけ（ビルド不要、ライブラリなし、通信なしで動く）。英語は `?lang=en` か右上の「EN」。
-- テスト：`tests/index.html`（22件、すべて通過を確認済み）。
-- 操作：→ / ← で台本を進める・戻す。R で最初から。▶ 80秒デモで自動再生。
+- 入口：`index.html`（2つへのリンク）。どちらもファイルを開くだけで動き、通信は要りません。英語は `?lang=en`。
+- 発表用ページの操作：→ / ← で進む・戻る、R で最初から、▶ で自動再生。アプリの手順では、店のアプリを `#/plan?embed=1&preset=s1` のように開いています（`embed=1` のときは保存しない）。
+- テスト：`tests/index.html`（22件）。
 
-Open `index.html` (no build, no libraries, works offline); `?lang=en` for English; `tests/index.html` runs 22 checks (all pass). Arrow keys step the script, R resets, ▶ plays it.
+The store app is a plain working tool (no script, no judge notes); the pitch pages show it inside device frames and add the problem, comparisons, value, business model and assumptions.
+
+---
 
 ## 中身 / What is in it
 
@@ -22,9 +29,9 @@ Open `index.html` (no build, no libraries, works offline); `?lang=en` for Englis
 | 理由のチップの目安（例：地域の行事 目安 +10個） | cheukman-yang の案 | 成績表から計算 |
 | 昨日の売上を取り消し線で並べる表示 | cheukman-yang の案 | レシートに追加 |
 
-## 台本 / Script (10 steps)
+## 発表用ページの台本 / Pitch script (13 steps)
 
-1 提案とレシート → 2 チーフが運動会で48に（決定と共有） → 3 予報より強い雨で20%引き（S1） → 4 予報どおりなら値引きなし（S2） → 5〜7 同じ夜を2回（18:30・2回目・閉店：12パック → 0） → 8 12週・5店で再現 → 9 ルール帳（回帰、外れ方、成績） → 10 5店・85店の価値。
+1 課題 → 2 解決の流れ → 3 店のアプリ：明日の計画 → 4 チーフが運動会で48に → 5 予報より強い雨で20%引き（S1） → 6 予報どおりなら値引きなし（S2） → 7〜9 同じ夜を2回（12パック → 0） → 10 12週・5店 → 11 学んだルール → 12 価値とビジネスモデル → 13 前提と出典。3〜6 は店のアプリそのものを端末の枠の中に表示します。
 
 ## 監査の直し / Audit fixes done
 
@@ -34,13 +41,18 @@ Open `index.html` (no build, no libraries, works offline); `?lang=en` for Englis
 
 ## 次にやること / Next
 
-- 料理名を押すと根拠が開く画面（jasonpats の `item.js`）
-- シールの印刷プレビュー、アプリの中の「計算チェック」
-- 価値の画面に、お金の内訳の図と1店あたりの回収
-- 回帰が学んだ行事の効き方（弁当 ×1.27）と、作る数の式の行事の倍率（`params.eventFactor` 1.15）がそろっていない。どちらに合わせるかを決める
-- 画面Bで手入力した残り数を、同じ夜の比較にも使う
+- 料理名を押すと根拠が開く画面の拡張（jasonpats の `item.js` の8週グラフ）
+- 回帰が学んだ行事の効き方（弁当 ×1.27）と、作る数の式の行事の倍率（`params.eventFactor` 1.15）をそろえる
+- 店のアプリの「閉店の記録」を、次の日の提案と理由の成績に実際につなぐ（今は記録と表示まで）
 - スクリーンショットを撮り直す（`screenshots/` は PR #25 のもの）
 
 ## ファイル / Files
 
-`js/params.js`（数字）、`js/engine.js`（計算、±Nの足し算）、`js/mock.js`（模擬データとデモの場面）、`js/ff-items.js`・`js/data.js`・`js/model.js`・`js/rules.js`（回帰）、`js/replay.js`（12週の再現）、`js/i18n.js`（日英）、`js/app.js`（画面と台本）、`tests/`。
+```text
+index.html          入口（店のアプリ／発表用）
+store/              店のアプリ：index.html, app.js, strings.js, store.css
+pitch/              発表用：index.html, app.js, strings.js, pitch.css
+js/                 共通：params.js（数字）, engine.js（計算）, mock.js（模擬データ）, ff-items.js・data.js・model.js・rules.js（回帰）, replay.js（12週）, i18n.js（日英）
+css/style.css       共通の見た目
+tests/              計算のテスト（22件）
+```

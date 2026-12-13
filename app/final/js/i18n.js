@@ -54,7 +54,7 @@
       sharedTitle: '今日共有された理由', sharedNone: 'まだありません（画面Aで理由を選んで決定）',
       q1: '1日目Q1：天気は今日？明日？', q2: '1日目Q2：10年分のデータとの違い', q3: '1日目Q3：チーフの作りすぎ',
       q4: 'AIはどこ？', q5: '年配の人が信頼して使えるか', q6: '新しさ',
-      backSugg: '提案に戻す', hint: '目安 {n}個', ydaySales: '昨日の売上', notUsed: '使わない（1日の振れに引っぱられないため）',
+      backSugg: '提案に戻す', focusHint: 'タップすると、この品目の計算のレシートを下に表示します', chipHint: '目安 {n}個', ydaySales: '昨日の売上', notUsed: '使わない（1日の振れに引っぱられないため）',
       regTitle: '学んだルール：{n}行の売上から重回帰で学習', regNote: '模擬の12か月（{s}店×{i}品目×{d}日）。天気・曜日・気温・行事・給料日の効き方を一度学び、店では倍率の式で動かします（計算 {ms}ms）。括弧は95%の範囲。',
       catCol: '料理の種類', effRain: '雨の日', effEvent: '地域の行事の日',
       cat_bento: '弁当・ごはん', cat_sushi: '寿司', cat_fried: '揚げ物', cat_salad: 'サラダ・副菜', cat_noodle: '麺・温かい料理',
@@ -65,7 +65,7 @@
       s4: '18:30', s5: '2回目の確認', s6: '閉店：捨てる量', s7: '12週・5店で再現', s8: 'ルール帳',
       navReplay: '12週の証明', s9: '5店・85店の価値', demoBtn: '▶ 80秒デモ', demoStop: '■ 停止',
       replayTitle: '12週間の証明：同じ需要で2つのやり方', replayFloor: 'ピッチの式（下限）', replayFloorSub: '廃棄2割減・値引き15%減だけを計上。当日はこの数字で話します',
-      replayCeil: '同じ需要の再現（上限）', replayCeilSub: '全店が100%実行した場合の5店・12週（{p}）',
+      replayCeil: '同じ需要の再現（上限）', replayCeilSub: '5店・12週で、全店が提案どおりに100%実行した場合。85店・1年なら{p}',
       kpiWaste: '廃棄率', kpiMd: '値引き率', kpiStaff: 'スタッフ時間/日', kpiSell: '18時前の売り切れ（延べ）',
       reduceTag: '−{n}%', chartT: '週ごとの廃棄ロス（5店合計）', replayNote: '固定シードの模擬需要で5店×12週を計算。数字はすべてブラウザ内の計算から出ています。'
     },
@@ -122,7 +122,7 @@
       sharedTitle: 'Reasons shared today', sharedNone: 'None yet (pick a reason on screen A and confirm)',
       q1: 'Day 1 Q1: today\'s or tomorrow\'s weather?', q2: 'Day 1 Q2: how is this different from 10 years of data?', q3: 'Day 1 Q3: chiefs over-cook',
       q4: 'Where is the AI?', q5: 'Will older staff trust it?', q6: 'What is new?',
-      backSugg: 'Back to suggestion', hint: 'typical {n}', ydaySales: 'Yesterday\'s sales', notUsed: 'not used (one day swings too much)',
+      backSugg: 'Back to suggestion', focusHint: 'Tap to show the calculation receipt of this item below', chipHint: 'typical {n}', ydaySales: 'Yesterday\'s sales', notUsed: 'not used (one day swings too much)',
       regTitle: 'Learned rules: regression on {n} sales rows', regNote: '12 mock months ({s} stores × {i} items × {d} days). Weather, weekday, temperature, events and payday are learned once; stores run the factors as formulas (computed in {ms} ms). Brackets: 95% range.',
       catCol: 'Food type', effRain: 'Rain days', effEvent: 'Local event days',
       cat_bento: 'Bento & rice', cat_sushi: 'Sushi', cat_fried: 'Fried food', cat_salad: 'Salads & sides', cat_noodle: 'Noodles & hot dishes',
@@ -133,7 +133,7 @@
       s4: '18:30', s5: '2nd check', s6: 'Closing: waste', s7: '12 weeks × 5 stores', s8: 'Rule book',
       navReplay: '12-week proof', s9: 'Value: 5 → 85 stores', demoBtn: '▶ 80-sec demo', demoStop: '■ Stop',
       replayTitle: '12-week proof: two ways on the same demand', replayFloor: 'Pitch formula (floor)', replayFloorSub: 'Counts only waste −20% and markdowns −15%. Lead with this number on stage',
-      replayCeil: 'Same-demand replay (ceiling)', replayCeilSub: '5 stores · 12 weeks if every store executes 100% ({p})',
+      replayCeil: 'Same-demand replay (ceiling)', replayCeilSub: '5 stores · 12 weeks if every store follows the suggestions 100%. At 85 stores for a year: {p}',
       kpiWaste: 'Waste rate', kpiMd: 'Markdown rate', kpiStaff: 'Staff time / day', kpiSell: 'Sell-outs before 18:00',
       reduceTag: '−{n}%', chartT: 'Weekly waste loss (5 stores)', replayNote: '5 stores × 12 weeks on fixed-seed mock demand. Every number comes from in-browser calculation only.'
     }
@@ -144,6 +144,8 @@
       var s = (D[FF.i18n.lang] && D[FF.i18n.lang][key]) || D.ja[key] || key;
       if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
       return s;
-    }
+    },
+    // Each page (store/, pitch/) adds its own strings
+    add: function (more) { Object.keys(more).forEach(function (l) { Object.keys(more[l]).forEach(function (k) { D[l][k] = more[l][k]; }); }); }
   };
 })(window.FF = window.FF || {});

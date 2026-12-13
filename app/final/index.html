@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FreshFlow — final demo</title>
+<title>FreshFlow — final</title>
 <link rel="stylesheet" href="css/style.css">
+<style>
+  .launch { max-width: 900px; margin: 3rem auto; padding: 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .launch a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; }
+  .launch a:hover { border-color: var(--ink); }
+  .launch b { display: block; font-size: 1.5rem; margin-bottom: .4rem; }
+  .launch small { color: var(--muted); }
+  @media (max-width: 700px) { .launch { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
-<div id="app"></div>
-<script src="js/params.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/mock.js"></script>
-<script src="js/ff-items.js"></script>
-<script src="js/data.js"></script>
-<script src="js/model.js"></script>
-<script src="js/rules.js"></script>
-<script src="js/replay.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/app.js"></script>
+<header><div class="logo">Fresh<span>Flow</span></div><div class="store">Cook the right amount. Price what's left.</div></header>
+<div class="launch">
+  <a href="store/index.html"><b>店のアプリ / Store app</b>チーフの明日の計画、夜の担当の値引き、閉店の記録。<br><small>The tool the deli chief and the evening worker use: tomorrow's plan, markdowns, closing log.</small></a>
+  <a href="pitch/index.html"><b>発表用 / Pitch</b>課題、店のアプリの実演、同じ夜の比較、12週、学んだルール、価値、前提と出典。<br><small>For judges: problem, the store app in action, comparisons, value, assumptions and sources.</small></a>
+</div>
 </body>
 </html>
